@@ -1,18 +1,25 @@
 # Chapter 33 · Computational Geometry
 
-Part of the [Functional Data Structures and Algorithms in Lean 4](../../README.md) project, following *Introduction to Algorithms* (CLRS), third edition.
+Part of the [Lean 4 project](../../README.md), following CLRS, third edition.
+The project uses Lean and Mathlib v4.19.0.
 
-## Status
+| Section | Verified development |
+| --- | --- |
+| 33.1 | Orientation and polar order, closed segment intersection including collinear and degenerate cases, ray crossings, signed polygon area, and collinear triple detection. |
+| 33.2 | Complete slab sweep using sorted active segments and adjacency tests. A separate endpoint-update implementation has soundness and a local comparison bound. |
+| 33.3 | Executable Graham scan and Jarvis march with exact extreme-vertex specifications. Includes convex and maximal layer peeling and a sorting reduction. |
+| 33.4 | Balanced divide and conquer, 8-cell packing and the seven-successor strip test, exact rational correctness, and a measured comparison bound. |
 
-Pending formalization. This directory is reserved for a standalone Lean 4 and Mathlib development. No proofs or build results are claimed yet.
+The complete slab sweep rebuilds its active order. Its proof does not give
+the textbook balanced-tree runtime. The global planar-region interpretation,
+some layer complexity results, and remaining exercises are outside the checked coverage. The stick-removal problem has a verified
+projected crossing test and a dependency-order algorithm.
 
-## Planned coverage
+Run the commands below from this directory.
 
-- [ ] Line segments and orientation
-- [ ] Segment intersection
-- [ ] Convex hull algorithms
-- [ ] Closest pair of points
-
-## Proof standards
-
-Aim for explicit specifications, machine-checked correctness and applicable complexity bounds, without `sorry`, `admit`, or newly introduced axioms. Document assumptions and remaining limitations.
+```sh
+lake exe cache get
+lake build
+lake env lean Audit.lean
+lake env lean Examples.lean
+```
