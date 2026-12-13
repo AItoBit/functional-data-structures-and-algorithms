@@ -152,6 +152,67 @@ theorem pathTableBudget_exact (adj : Fin n → List (Fin n)) :
   rw [pathTableBudget,work]
   simp [List.length_flatMap,List.map_reverse, (List.reverse_perm _).sum_eq]
 
+/-- A directed path starts at the displayed source, ends at the target, and
+has no interior occurrence of the target. -/
+inductive DirectedPath (adj : Fin n → List (Fin n)) (target : Fin n) :
+    Fin n → List (Fin n) → Prop
+  | endHere : DirectedPath adj target target [target]
+  | step : x ≠ target → y ∈ adj x → DirectedPath adj target y p →
+      DirectedPath adj target x (x :: p)
+
+theorem path_vertices_increase {adj : Fin n → List (Fin n)} (sorted : Forward adj)
+    {t x : Fin n} {p : List (Fin n)} (h : DirectedPath adj t x p) :
+    p.Pairwise (fun a b => a.val < b.val) ∧ ∀ z ∈ p, x.val ≤ z.val := by
+  induction h with
+  | endHere => simp
+  | @step x y p xt xy tail ih =>
+    have lt := sorted x y xy
+    refine ⟨List.pairwise_cons.mpr ⟨fun z hz => lt.trans_le (ih.2 _ hz), ih.1⟩, ?_⟩
+    intro z hz
+    rcases List.mem_cons.mp hz with rfl | hz
+    · exact Nat.le_refl _
+    · exact lt.le.trans (ih.2 _ hz)
+
+theorem paths_include {adj : Fin n → List (Fin n)} {t x : Fin n} {p : List (Fin n)}
+    (h : DirectedPath adj t x p) (k : ℕ) (bound : p.length ≤ k+1) :
+    p ∈ paths adj t k x := by
+  induction h generalizing k with
+  | endHere => cases k <;> simp [paths]
+  | @step x y p xt xy tail ih =>
+    cases k with
+    | zero =>
+      cases tail <;> simp at bound
+    | succ k =>
+      simp only [paths,if_neg xt,List.mem_flatMap,List.mem_map]
+      exact ⟨y,xy,p,ih k (by simp only [List.length_cons] at bound; omega),rfl⟩
+
+theorem paths_sound (adj : Fin n → List (Fin n)) (target : Fin n) (k : ℕ)
+    (x : Fin n) (p : List (Fin n)) (h : p ∈ paths adj target k x) :
+    DirectedPath adj target x p := by
+  induction k generalizing x p with
+  | zero =>
+    by_cases q : x=target
+    · subst x
+      simp [paths] at h
+      subst p
+      exact .endHere
+    · simp [paths,q] at h
+  | succ k ih =>
+    by_cases q : x=target
+    · subst x
+      simp [paths] at h
+      subst p
+      exact .endHere
+    · simp only [paths,if_neg q,List.mem_flatMap,List.mem_map] at h
+      obtain ⟨y,xy,ys,hy,rfl⟩ := h
+      exact .step q xy (ih y ys hy)
+
+theorem table_enumerates_all {adj : Fin n → List (Fin n)} {t x : Fin n}
+    (sorted : Forward adj) (p : List (Fin n)) :
+    p ∈ paths adj t n x ↔ DirectedPath adj t x p := by
+  exact ⟨paths_sound adj t n x p, fun h =>
+    paths_include h n ((increasing_path_length p (path_vertices_increase sorted h).1).trans (Nat.le_succ _))⟩
+
 theorem figure228_paths : pathCount figure228 9 14 3 = 4 := by decide
 
 end CLRS.GraphAlgorithms.Topo
