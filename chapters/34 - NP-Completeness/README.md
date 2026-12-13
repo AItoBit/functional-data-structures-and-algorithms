@@ -16,7 +16,8 @@ proof are outside the checked coverage. The semantic reduction proofs
 establish preservation of yes and no instances.
 The Hamiltonian reduction uses edge costs 1 and 2, with threshold the
 number of vertices. The subset-sum reduction retains item indices when
-different items have the same encoded value.
+different items have the same encoded value. Under the chapter’s variable-occurrence
+and polarity conditions, the encoded items form a set of distinct naturals.
 
 Run `lake exe cache get`, `lake build`, `lake env lean Audit.lean`, and
 `lake env lean Examples.lean` from this directory.

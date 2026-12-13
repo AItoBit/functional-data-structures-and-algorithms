@@ -8,6 +8,7 @@ import NPCompleteness.Complexity
 import NPCompleteness.ComplexitySize
 import NPCompleteness.ComplexityTM
 import NPCompleteness.GraphReductions
+import NPCompleteness.SubsetDistinct
 import NPCompleteness.SubsetItems
 import NPCompleteness.SubsetReduction
 import NPCompleteness.TourReduction
