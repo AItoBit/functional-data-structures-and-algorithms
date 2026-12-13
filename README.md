@@ -18,7 +18,7 @@ This project follows *Introduction to Algorithms*, third edition (CLRS), by Thom
 
 ## Chapter index
 
-At the time this index was created, 31 of 35 chapters contained Lean developments, comprising 920 Lean source files. Source-file availability does not imply complete textbook coverage or a successful build of every theorem.
+All 35 chapters have a Lean development under `chapters/`, with 1,026 `.lean` files in total. The counts include library modules, audit scripts, and examples where present. See each chapter README for verified results, assumptions, and remaining gaps.
 
 | Chapter | Topic | Lean files | Status |
 | --- | --- | ---: | --- |
@@ -53,14 +53,23 @@ At the time this index was created, 31 of 35 chapters contained Lean development
 | 29 | [Linear Programming](chapters/29%20-%20Linear%20Programming/) | 10 | Lean development available |
 | 30 | [Polynomials and the FFT](chapters/30%20-%20Polynomials%20and%20the%20FFT/) | 21 | Lean development available |
 | 31 | [Number-Theoretic Algorithms](chapters/31%20-%20Number-Theoretic%20Algorithms/) | 18 | Lean development available |
-| 32 | [String Matching](chapters/32%20-%20String%20Matching/) | — | Pending |
-| 33 | [Computational Geometry](chapters/33%20-%20Computational%20Geometry/) | — | Pending |
-| 34 | [NP-Completeness](chapters/34%20-%20NP-Completeness/) | — | Pending |
-| 35 | [Approximation Algorithms](chapters/35%20-%20Approximation%20Algorithms/) | — | Pending |
+| 32 | [String Matching](chapters/32%20-%20String%20Matching/) | 28 | Lean development available |
+| 33 | [Computational Geometry](chapters/33%20-%20Computational%20Geometry/) | 39 | Lean development available |
+| 34 | [NP-Completeness](chapters/34%20-%20NP-Completeness/) | 17 | Lean development available |
+| 35 | [Approximation Algorithms](chapters/35%20-%20Approximation%20Algorithms/) | 22 | Lean development available |
+
+## Recent chapters
+
+| Chapter | Verified highlights | Open work |
+| --- | --- | --- |
+| 32 | Naive matching, Rabin–Karp, finite automata, and KMP agree with the shared match specification. | Linear preprocessing for the repetition matcher. |
+| 33 | Exact segment intersection, Graham scan and Jarvis march, and the seven-neighbor closest-pair algorithm. | Completeness and runtime for the textbook balanced-tree sweep implementation. |
+| 34 | TM2 complexity definitions, circuit-to-CNF encoding, and reductions for clique, vertex cover, TSP, and subset-sum. | Unconditional Cook–Levin and the vertex-cover-to-Hamiltonian-cycle reduction. |
+| 35 | Approximation guarantees for vertex cover, metric TSP, set cover, MAX-3-SAT, subset-sum, bin packing, list scheduling, and knapsack. | Polynomial-time MST construction in the standalone metric TSP pipeline. |
 
 ## Repository structure
 
-Each developed chapter is organized as a standalone Lake project.
+Build each chapter from its own Lake project directory. Some chapters import sibling chapters, so keep the full repository checkout.
 
 ```text
 chapters/
@@ -101,7 +110,7 @@ The intended standard is explicit definitions, precise theorem statements, and r
 
 A useful review workflow is to run the chapter build, inspect its audit files where present, and use Lean's `#print axioms` command on important theorems. Distinguish algorithm correctness from complexity guarantees, and distinguish verified results from textbook heuristics or open obligations.
 
-This README records repository structure, not an independent proof audit or a claim that every chapter is fully formalized.
+Chapter READMEs record the scope of each formalization. Coverage varies by theorem, algorithm, and exercise.
 
 ## Contributing
 
