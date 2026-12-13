@@ -21,6 +21,7 @@ import VEB.TreeInsert
 import VEB.TreeInvariant
 import VEB.TreePredecessor
 import VEB.TreeSuccessor
+import VEB.TreeWork
 import VEB.Variants
 import VEB.YFast
 import VEB.YFastBuckets
