@@ -1,0 +1,33 @@
+import Heap.Build
+import Heap.BuildCosts
+import Heap.BuildExamples
+import Heap.BuildShape
+import Heap.Compatibility
+import Heap.Dary
+import Heap.DaryBuild
+import Heap.DaryDown
+import Heap.DaryPerm
+import Heap.DarySpecs
+import Heap.Geometry
+import Heap.LargeLeaves
+import Heap.Levels
+import Heap.Merge
+import Heap.MergeCost
+import Heap.MergeProof
+import Heap.Queue
+import Heap.QueueDelete
+import Heap.Sort
+import Heap.SortBest
+import Heap.SortCore
+import Heap.SortCost
+import Heap.SortLower
+import Heap.SortMarks
+import Heap.SortTime
+import Heap.Tableau
+import Heap.TableauCost
+import Heap.TableauInsert
+import Heap.TableauRepair
+import Heap.TableauSort
+import Heap.Threshold
+
+/-! # CLRS Chapter 6 · Heapsort -/
