@@ -1,0 +1,35 @@
+import HashTables.AffineHash
+import HashTables.Authentication
+import HashTables.Birthday
+import HashTables.ChainCosts
+import HashTables.ChainLimit
+import HashTables.ChainPacked
+import HashTables.ChainProbability
+import HashTables.ChainSamplerCosts
+import HashTables.ChainSampling
+import HashTables.Chaining
+import HashTables.Direct
+import HashTables.DuplicateDirect
+import HashTables.HashMethods
+import HashTables.Occupancy
+import HashTables.OccupancyAsymptotic
+import HashTables.OpenAddress
+import HashTables.PerfectAffine
+import HashTables.PerfectProbability
+import HashTables.PerfectRetry
+import HashTables.PerfectTable
+import HashTables.PolynomialHash
+import HashTables.ProbeBalance
+import HashTables.ProbeCosts
+import HashTables.ProbeLongest
+import HashTables.ProbeLoop
+import HashTables.ProbePermutations
+import HashTables.ProbeProbability
+import HashTables.ProbeSchedules
+import HashTables.Sparse
+import HashTables.UniformAuth
+import HashTables.Universal
+import HashTables.UniversalLower
+import HashTables.UniversalSequence
+
+/-! # CLRS Chapter 11 · Hash Tables -/
