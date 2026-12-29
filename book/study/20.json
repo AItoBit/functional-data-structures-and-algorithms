@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use quotient and remainder. For a width w, let B be two raised to the integer part of w/2. Each natural number x splits uniquely as iB + l with 0 ≤ l < B.",
+  "representation": "The keys are w-bit integers. A nonempty tree caches its minimum and maximum. Above width one the minimum is kept separately. Each other key iB + l stores l in cluster i. A summary tree records the indices of occupied clusters.",
+  "specification": "For a valid tree and any natural query x, return the smallest stored key strictly greater than x, or none if every key is at most x. The query itself need not be stored. A missing cluster behaves like an empty tree.",
+  "pseudocode": "if empty then return none\nif x < minimum then return minimum\nif w <= 1 then return maximum if x < maximum else none\n(i, l) = divmod(x, B)\nif cluster[i] has maximum > l\n  return i*B + successor(cluster[i], l)\nreturn j*B + min(cluster[j]) for j = successor(S, i)",
+  "trace": "Use four bits, B = 4, and keys 2, 4, 7, 13, 14. The summary S holds 1 and 3. Query 6 splits into (1, 2). Cluster 1 contains 0 and 3, so the local answer gives 4 + 3 = 7. Query 8 splits into (2, 0). Cluster 2 is empty. The summary returns 3 and the answer is 12 + 1 = 13.",
+  "invariant": "All caches are exact, the summary describes precisely the nonempty clusters, and each recursive tree is valid at its smaller width. A missing summary successor makes the whole last line return none.",
+  "proof": "Induct on width. An empty tree has no candidate. A minimum above x wins immediately. At width at most one the only remaining possibility is the maximum. Otherwise every candidate belongs to a cluster. Earlier clusters contain only smaller keys. If the current cluster's maximum exceeds l, induction gives its least larger offset. Recombination preserves local order and every later cluster starts above that result. If no larger local offset exists, induction on the summary finds the first occupied later cluster, or proves none exists. In the former case its cached minimum is a stored key smaller than all keys in subsequent clusters. In the latter case every stored key is at most x.",
+  "cost": "Each level descends into one smaller tree. The width drops to at most half, rounded up.",
+  "limits": "The sparse dictionary scans an association list. Counting descents alone omits these lookups.",
+  "hint": "For each query check the separate minimum first, then compare its remainder with the local maximum before consulting the summary."
+}

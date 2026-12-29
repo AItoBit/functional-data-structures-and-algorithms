@@ -20,12 +20,16 @@ Each chosen edge uses two fresh vertices, so the chosen edges form a matching. A
 
 Present the edges AB, BC and CD in that order. The first edge puts A and B into the cover. The second already touches B, so the scan moves on. The third has two fresh endpoints and puts C and D into the cover. The recorded matching consists of AB and CD.
 
-The output has four vertices. Every cover needs at least two because of the recorded matching, and B together with C covers the entire path. The ratio is exactly two. Present BC first instead. Its endpoints already meet both outer edges, so this time the algorithm returns an optimal cover. Both scans obey the same guarantee.
+The output has four vertices. Every cover needs at least two because of the recorded matching, and B together with C covers the entire path. The ratio is exactly two. Present BC first instead. Its endpoints already meet both outer edges, so this time the algorithm returns an optimal cover. This list model checks both orders. The project uses a finite set for the cover.
 
 ```lean
-example :
-  [0, 1, 2, 3].length = 2 * [(0, 1), (2, 3)].length ∧
-    [0, 1, 2, 3].length ≤ 2 * [1, 2].length := by decide
+def coverScan (edges : List (Nat × Nat)) : List Nat :=
+  edges.foldl (fun vs e =>
+    if vs.contains e.1 || vs.contains e.2 then vs
+    else e.1 :: e.2 :: vs) []
+
+example : coverScan [(0,1),(1,2),(2,3)] = [2,3,0,1] ∧
+    coverScan [(1,2),(0,1),(2,3)] = [1,2] := by decide
 ```
 
 # Compare against an arbitrary cover

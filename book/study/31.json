@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Understand ordered pairs, recursion on natural numbers and induction. Write F(n) for the Fibonacci sequence beginning with F(0) = 0 and F(1) = 1, with F(n + 2) = F(n) + F(n + 1).",
+  "representation": "The function rolling returns a pair of natural numbers. For a pair p, the Lean projections p.1 and p.2 select its first and second entries. Writing (a,b) on the left of an assignment gives both entries local names.",
+  "specification": "For every natural number n, return exactly (F(n), F(n + 1)). The first component answers the usual Fibonacci question. The second makes another step possible without evaluating any earlier index again.",
+  "pseudocode": "rolling(n):\n    if n = 0: return (0, 1)\n    (a, b) = rolling(n - 1)\n    return (b, a + b)",
+  "trace": "For rolling(4), the chain of requests descends from 4 to 0. On the way back, the results at indices 0 through 4 are (0,1), (1,1), (1,2), (2,3), (3,5). In the last step the sum uses the old entries 2 and 3. Overwriting 2 before computing it would incorrectly give 6.",
+  "invariant": "At every return, the entries are consecutive Fibonacci numbers with the requested index first. The order matters because the second entry moves to the first position.",
+  "proof": "Prove the two component equalities together by induction. At zero the definition returns (0,1), exactly the two initial values. Assume the specification at n. Expanding the successor case makes one call at n. Replace its result by (F(n), F(n + 1)) using the induction hypothesis. The new first entry is now F(n + 1). The new second entry is F(n) + F(n + 1), which is F(n + 2) by the recurrence. This is the required pair at the successor. Projecting the first component only after induction keeps both equalities available throughout the argument.",
+  "cost": "The definition performs one addition per successor case, hence n additions. Their operands grow. Counting additions alone leaves the cost in bits and the space used by pending calls unspecified.",
+  "limits": "The theorem fixes the seed (0,1). Other seeds define different sequences even when the update rule is identical.",
+  "hint": "Write the new initial pair on row zero. Make each subsequent row from the two entries in the preceding row, stopping at the requested index."
+}

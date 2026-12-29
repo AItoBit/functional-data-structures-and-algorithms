@@ -1,0 +1,10 @@
+cff-version: 1.2.0
+message: "Please cite this study edition and identify the chapter and theorem when referring to a proof."
+type: software
+title: "Functional Data Structures and Algorithms in Lean 4"
+authors:
+  - name: "AItoBit"
+date-released: 2026-12-29
+version: "2026-12-29"
+repository-code: "https://github.com/AItoBit/functional-data-structures-and-algorithms"
+url: "https://aitobit.github.io/functional-data-structures-and-algorithms/"

@@ -1,0 +1,56 @@
+{
+  "path": "Greedy/Activity.lean",
+  "notes": {
+    "11": {
+      "specification": "The first job precedes the second when its finish time is at most the second job's start time. A shared endpoint is allowed."
+    },
+    "13": {
+      "specification": "A list is compatible when each job finishes by the start of every job appearing later in the list."
+    },
+    "15": {
+      "specification": "A list is eligible at threshold t if every job starts at or after t. The empty list qualifies at every threshold."
+    },
+    "17": {
+      "specification": "Require every job to start strictly before it finishes. This excludes jobs of zero or negative duration."
+    },
+    "19": {
+      "specification": "Check that every earlier job finishes no later than each subsequent job. Ties in finish time are allowed."
+    },
+    "21": {
+      "specification": "Scan jobs in the supplied order. Keep a job if it starts at or after the current threshold and use its finish as the next threshold. Skip other jobs without changing the threshold, returning the accepted jobs in order."
+    },
+    "26": {
+      "specification": "Carry the jobs already selected in reverse order. Prepend each accepted job to this accumulator, advancing the threshold to its finish, and leave both unchanged on a rejection. Reverse the accumulator when the input ends."
+    },
+    "31": {
+      "statement": "For any threshold, accumulator and remaining jobs, loop returns the reversed accumulator followed by the jobs select would choose from the remaining list.",
+      "proof": "Induct on the remaining list with threshold and accumulator arbitrary. The empty case returns just the reversed accumulator, and skipping a job reduces directly to induction. Accepting a job puts it first in the accumulator, so reversal places it immediately after the earlier selections, before the choices made at its finish time."
+    },
+    "38": {
+      "statement": "If every job has positive duration, select returns a compatible sublist of the input in which every job starts at or after the initial threshold t.",
+      "proof": "Induct on the input, allowing t to vary. An empty input works immediately, and skipping the head preserves the result on the tail. For an accepted head x, induction gives a compatible sublist of the tail starting no earlier than x's finish, so prepending x preserves compatibility and all starts remain at least t since t ≤ start(x) < finish(x)."
+    },
+    "56": {
+      "statement": "For a list sorted by finish time and any threshold t, every compatible sublist eligible at t has at most as many jobs as select chooses.",
+      "proof": "Induct on the input, treating an empty competitor as immediate. A rejected head is ineligible, so the competitor must also skip it and induction applies at t. An accepted head x finishes no later than the competitor's first job, so apply induction to the competitor's tail in the remaining input at x's finish, then add one to both counts."
+    },
+    "86": {
+      "statement": "In a finish-sorted list of positive-duration jobs, if every pair can be scheduled without overlap in some order, the given order is compatible.",
+      "proof": "Induct on the list, with the empty list immediate and the tail compatible by induction. For the head x and any later job y, placing y before x would give finish(y) ≤ start(x) < finish(x), contradicting the finish order. Thus x can precede every later job."
+    },
+    "99": {
+      "specification": "Given jobs in any order, sort them by nondecreasing finish time using merge sort. Apply the greedy scan starting at time zero and return the selected list."
+    },
+    "102": {
+      "statement": "Sorting any list of jobs with this finish-time comparator yields nondecreasing finish times.",
+      "proof": "The merge-sort theorem requires a transitive and total comparison. Both properties follow from the corresponding facts about the natural numbers used for finish times, including equality."
+    },
+    "110": {
+      "specification": "Provide eleven requests in finish order for testing the scan. The jobs (3, 9) and (5, 9) share their finish time, so the example includes a tie."
+    },
+    "113": {
+      "statement": "Starting at zero with an empty accumulator, loop on the sample returns exactly (1, 4), (5, 7), (8, 11) and (12, 16) in that order.",
+      "proof": "The first eligible starts successively advance the threshold from 0 to 4, 7, 11 and 16. All intervening jobs start too early, and reversing the accumulator yields the displayed list, whose equality Lean decides by computation."
+    }
+  }
+}

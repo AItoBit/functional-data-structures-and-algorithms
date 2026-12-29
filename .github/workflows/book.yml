@@ -1,0 +1,82 @@
+name: Book and Lean projects
+
+on:
+  pull_request:
+    paths: ["book/**", "docs/**", "chapters/**", ".github/workflows/book.yml"]
+  workflow_dispatch:
+    inputs:
+      chapters:
+        description: Also build the 35 independent chapter projects and run their checks
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  publication:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: book
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install publication tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          python -m pip install -r requirements.txt
+      - name: Check examples and export the manual
+        run: |
+          lake build Book
+          lake env lean --run Main.lean
+      - name: Compare rendered pages, links, proof excerpts and source listings
+        run: |
+          python edition.py
+          python check_edition.py --published
+      - uses: actions/upload-artifact@v4
+        with:
+          name: portable-editions
+          path: |
+            book/_out/*.pdf
+            book/_out/index.html
+            book/_out/coverage.json
+            book/Verification.md
+
+  chapter:
+    if: github.event_name == 'workflow_dispatch' && inputs.chapters
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix:
+        number: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build and check one project with its siblings in place
+        env:
+          CHAPTER: ${{ matrix.number }}
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y elan
+          cd chapters/"$(printf '%02d' "$CHAPTER") - "*/
+          lake exe cache get
+          lake build
+          if test -f Audit.lean; then lake env lean Audit.lean; fi
+          if test -f Examples.lean; then
+            if grep -q '^def main' Examples.lean; then
+              lake env lean --run Examples.lean
+            else
+              lake env lean Examples.lean
+            fi
+          fi
+          if test "$CHAPTER" = 1; then lake env lean ../../book/practice/Insertion.lean; fi

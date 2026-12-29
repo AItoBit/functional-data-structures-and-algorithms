@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A directed edge has a source, destination and integer weight. A label is an optional integer. Treat none as infinity when comparing labels. Adding any edge weight to none still gives none.",
+  "representation": "A pass visits a fixed list of edges from left to right. Relaxing u to v with weight w replaces the label of v by the smaller of its current label and d[u] + w. Later edges see this update immediately.",
+  "specification": "Given any starting labels d, edge list es and natural scan budget m, early returns labels and the number of completed scans. Its labels must agree with the result of performing exactly m ordinary passes from d in the same edge order.",
+  "pseudocode": "scans = 0\nwhile scans < m\n  changed = false\n  for e in es, in order\n    d, changed = relax(d, e), changed or improves(d, e)\n  add one to scans and stop if changed is false\nreturn (d, scans)",
+  "trace": "Start with labels (0, none, none) for (S, A, B). Scan A to B at −2, S to A at 4, then S to B at 7. With budget four, the first scan ends at (0, 4, 7). The second reaches (0, 4, 2). The third leaves that triple unchanged, so early returns it with count three. A fourth ordinary pass gives the same triple.",
+  "invariant": "Both right-hand expressions in the paired assignment use the labels before the edge. After each prefix the labels agree with ordinary relaxation and the flag records whether any destination changed along that prefix.",
+  "proof": "Induct on the remaining budget, keeping the starting labels arbitrary. At zero both procedures return their input labels. Otherwise the first watched pass produces exactly the first ordinary pass's labels. A true flag leaves the same starting point for both remaining computations, so induction applies. If the flag is false, no relaxation changed its destination, since a true flag would have persisted. Each edge therefore saw the original labels and left them unchanged. Running the same list from those labels again has the same effect. Induction on the number of additional passes shows they all preserve the labels. The early return consequently agrees with the complete run.",
+  "cost": "Each completed scan inspects every edge once. The scan that establishes stability counts toward the budget.",
+  "limits": "Agreement holds even with a budget too small for shortest paths. Detecting reachable negative cycles requires a separate argument.",
+  "hint": "Mark which scans actually improve B. Include the first scan that detects no change before subtracting from the budget."
+}

@@ -1,0 +1,77 @@
+{
+  "path": "ApproximationAlgorithms/VertexCover.lean",
+  "notes": {
+    "6": {
+      "specification": "Represent an edge as a pair of vertices. Its two positions identify the endpoints. The type itself permits a loop, so distinctness is an explicit hypothesis where needed."
+    },
+    "8": {
+      "specification": "Given decidable vertex equality, a finite set C and an edge list E, require at least one endpoint of each edge in E to belong to C. Both endpoints may belong, and repeated edges impose the same condition each time."
+    },
+    "11": {
+      "specification": "Two edges are independent when they share no vertex. Compare each of the first edge's two endpoints with each of the second edge's endpoints. All four pairs must differ."
+    },
+    "18": {
+      "specification": "Initialize the scan with an empty finite set of covered vertices and an empty list of chosen edges. These two components form the state passed from one step to the next."
+    },
+    "22": {
+      "specification": "Given a state and an edge, use decidable vertex equality to test whether either endpoint is in the cover. If so, return the original state. Otherwise insert both endpoints into the cover and put the edge at the front of the chosen list."
+    },
+    "26": {
+      "specification": "Start with the empty state and process the input edges from left to right, passing each updated state to the next step. Return both the final cover and the chosen edges in reverse order of acceptance."
+    },
+    "29": {
+      "specification": "A valid state satisfies three conditions. Its cover consists exactly of the endpoints of chosen edges, those edges are pairwise independent, and the number of covered vertices equals twice the number of chosen edges."
+    },
+    "33": {
+      "statement": "The empty state satisfies all three validity conditions.",
+      "proof": "Neither the cover nor the list of endpoints contains a vertex. The empty list has no conflicting pair of edges, and its length and the cover size are both zero."
+    },
+    "36": {
+      "statement": "Processing any single edge preserves every vertex already in the cover, regardless of the initial state.",
+      "proof": "If an endpoint is already covered, the state stays unchanged. Otherwise each of the two set insertions keeps all previous members."
+    },
+    "44": {
+      "statement": "Immediately after processing an edge, the cover contains at least one of its endpoints.",
+      "proof": "A skipped edge already had a covered endpoint, and the state stays unchanged in that branch. For an accepted edge the update inserts both endpoints."
+    },
+    "51": {
+      "statement": "If the current state is valid and the next edge has distinct endpoints, processing that edge produces another valid state.",
+      "proof": "Skipping the edge leaves the invariant intact. On acceptance the two new vertices are exactly the endpoints of the new list head, and their absence from the old cover makes them disjoint from every previously chosen edge. Since they are distinct, the cover gains two vertices while the chosen list gains one edge."
+    },
+    "82": {
+      "statement": "Starting from any valid state, scanning a list of edges with distinct endpoints on each edge preserves validity.",
+      "proof": "Induct on the input list, allowing the starting state to vary. An empty list changes nothing. For a nonempty list the first update preserves validity by the single-edge result, and the remaining edges still satisfy the distinctness hypothesis."
+    },
+    "90": {
+      "statement": "For every initial state and every edge list, the initial cover is a subset of the cover after the whole scan.",
+      "proof": "The empty scan gives equality. For a nonempty list, the first step preserves the initial cover and the induction hypothesis preserves the resulting cover through the tail. Compose the two inclusions."
+    },
+    "96": {
+      "statement": "From any starting state, the scan finishes with a cover of every edge in the input list, even when the list contains loops or repeated edges.",
+      "proof": "Induct on the list and fix an edge in it. If it is the first edge, that step covers it and the remaining scan retains its covered endpoint. If it belongs to the tail, apply induction from the updated state."
+    },
+    "106": {
+      "statement": "Any edge in the final chosen list came from the input or already belonged to the initial chosen list.",
+      "proof": "An empty scan keeps the original list. For a nonempty scan, induction on the tail locates the edge either in the tail or in the list just after the first update. That update could only keep the old list or prepend the first input edge."
+    },
+    "122": {
+      "statement": "If the edges in a list M are pairwise independent and a finite set C covers M, then the length of M is at most the size of C.",
+      "proof": "The empty list needs no vertices. Otherwise choose an endpoint of the first edge in C and erase it. Disjointness leaves every later edge covered, so induction bounds the tail length by the reduced size of C, exactly one less than before."
+    },
+    "148": {
+      "statement": "When every input edge has distinct endpoints, the chosen list is a maximal matching. Its edges are pairwise independent, all come from the input, and every input edge shares an endpoint with a chosen edge.",
+      "proof": "Validity of the final state gives pairwise independence, and the initially empty chosen list forces each selection to come from the input. Every input edge has a covered endpoint. Validity identifies that vertex as an endpoint of a chosen edge, proving the required intersection."
+    },
+    "162": {
+      "statement": "Assume decidable vertex equality and distinct endpoints on each input edge. For any finite cover C of the input, the scan covers the whole input using at most twice as many vertices as C.",
+      "proof": "The scan covers every processed edge. Its chosen edges form a matching drawn from the input, so C also covers this matching and must contain at least as many vertices as there are chosen edges. Validity gives exactly two output vertices per chosen edge, yielding the bound."
+    },
+    "171": {
+      "specification": "Count one inspection per edge encountered in a list, including repeated or skipped edges. The empty list costs zero, and a nonempty list costs one more than its tail. Membership and insertion costs are outside this count."
+    },
+    "175": {
+      "statement": "For every edge list, the inspection count equals its length.",
+      "proof": "Both quantities are zero for the empty list. Prepending one edge increases both by one, preserving the equality established for the tail."
+    }
+  }
+}

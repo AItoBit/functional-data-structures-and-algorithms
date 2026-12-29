@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A prefix begins at the first symbol and a suffix ends at the last. A border is a proper prefix that is also a suffix. Symbols admit decidable equality. All reported starting shifts are zero based.",
+  "representation": "For a pattern p of length m, f[i] stores the longest border length of its prefix of length i, for 1 through m. Best p t b r means r is the greatest length at most b whose pattern prefix ends the text t.",
+  "specification": "Suppose m is positive, the table is correct and advance has produced the best length r with bound m. The reset step must produce the best length with bound m - 1, preserving all possible overlaps for the next symbol.",
+  "pseudocode": "q = 0\nfor each text symbol x at index i:\n    r = length returned by advance(q, x)\n    if r = m: record exclusive end i + 1\n    q = f[r] if r = m else r\nreturn each recorded end minus m",
+  "trace": "For abab, the border lengths for prefixes of lengths 1 through 4 are 0, 0, 1, 2. Reading ababab produces advance lengths 1, 2, 3, 4, 3, 4. Reset changes both fours to twos. The exclusive ends are 4 and 6, yielding shifts 0 and 2.",
+  "invariant": "Before each symbol, q measures the longest proper prefix of the pattern that ends the text read so far. The temporary value r may reach the full length.",
+  "proof": "If r differs from m, the old bound forces r at most m - 1. Its suffix witness still works, and every competitor under the smaller bound was already a competitor under the larger one. If r equals m, the entire pattern ends the text. The correct table supplies its longest border. This border also ends the text by transitivity. Conversely, any shorter pattern prefix ending the text must end the matched copy of p, since the two suffixes share a right endpoint. It is therefore a border, and its length is bounded by f[m]. This proves maximality in both cases.",
+  "cost": "The separate search_cost theorem bounds the recorded symbol comparisons by 2(m - 1) + 2n for text length n and positive m, including table preparation.",
+  "limits": "An empty pattern follows a separate branch returning all n + 1 boundaries. Calling reset on that case would miss the purpose of the nonempty hypothesis.",
+  "hint": "List the proper prefixes of aaa and compare them with its suffixes. After the first full match, follow the retained length through the two remaining symbols."
+}

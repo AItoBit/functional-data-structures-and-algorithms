@@ -1,0 +1,12 @@
+{
+  "prerequisites": "You need binary trees and induction on their construction. Count a path by the internal nodes it visits before reaching an empty child. A path starting in an empty tree has length zero.",
+  "representation": "A node stores a color, two subtrees and a key of any type. An empty child counts as black for the color rule, yet contributes zero to the count of black internal nodes. Distinct empty children can lie at the same depth.",
+  "specification": "For any tree, leafDepths lists the depths of all its empty children from left to right, retaining repetitions. For a tree satisfying Balanced t n, any two entries d and e satisfy d ≤ 2e, even when the subtree root is red.",
+  "pseudocode": "depths(empty) = [0]\ndepths(node with children L and R)\n  left  = depths(L)\n  right = depths(R)\n  return [d + 1 for d in left ++ right]",
+  "trace": "Make 5 a black root with an empty left child and a red right child 9. The two empty children of 9 give depths [1, 1] below 9. At 5, append these to [0] and increment each entry to get [1, 2, 2]. The black count is one on all three paths.",
+  "invariant": "Both children have the same black count. A black parent increases that count by one. A red parent keeps it unchanged and must have two black child roots.",
+  "proof": "Write r = 1 for a red root and r = 0 otherwise. Every path visits n black nodes and, when r = 1, the red root as well. Thus e ≥ n + r. To bound d, induct on the balance construction. An empty tree has height zero. At a red node the black children each have height at most 2n by induction, giving height at most 2n + 1. At a black node each child has black count n − 1 and height at most 2(n − 1) + 1. Adding the parent gives at most 2n. Hence d ≤ height ≤ 2n + r ≤ 2(n + r) ≤ 2e.",
+  "cost": "The bound compares internal visits on two complete descents. Computing the entire list also traverses and transforms intermediate lists.",
+  "limits": "No comparison of keys occurs. Search correctness requires an ordering condition on the inorder traversal.",
+  "hint": "Write the black counts for the two subtrees directly below 8 before recoloring. Change only the count affected by the new color."
+}

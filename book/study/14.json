@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Recall inorder traversal and zero-based list indexing. The expression xs[i]? returns some x if position i contains x, and none if the list ends first.",
+  "representation": "Each node carries its key, color, children and a cached subtree size. The empty tree has size zero. To read the mathematical sequence of keys, ignore the colors and caches and visit the left subtree, root, then right subtree.",
+  "specification": "Given a tree t with sound caches and any natural index i, select returns an optional key and a count of visited nodes. Its first component must equal safe lookup at i in the inorder sequence. This includes every out-of-range index.",
+  "pseudocode": "select(empty, i) = (none, 0)\nselect(node(L, x, R), i)\n  k = cachedSize(L)\n  if i = k then return (some x, 1)\n  if i < k then (v, c) = select(L, i)\n  else (v, c) = select(R, i - (k + 1))\n  return (v, c + 1)",
+  "trace": "Use root 7 with left leaf 2 and right leaf 9. For i = 2 the root skips 2 and 7, so the query at 9 has index 0. It returns (some 9, 1), giving (some 9, 2) at the root. Index 3 instead reaches the empty right child of 9, producing (none, 2).",
+  "invariant": "Sound requires both subtrees to be sound and their sizes plus one to equal the parent cache. Each recursive query uses the index relative to its current subtree.",
+  "proof": "First prove by structural induction that every sound cache equals the length of the corresponding inorder list. The empty length is zero, and concatenating the two child lists with the root adds exactly one to their combined lengths. Now induct on t with the index arbitrary. The empty case returns none. At a node, write k for the actual left length, which the cache supplies by the first result. Index k names the root. Below k, list lookup stays on the left, where induction applies at i. Above k, lookup skips the entire left list and the root. Induction on the right at i − (k + 1) gives exactly the required option.",
+  "cost": "The visit count is at most the height because each call chooses at most one child. A valid red-black tree has logarithmic height.",
+  "limits": "Only sorted inorder contents justify describing the result as the key of a given rank.",
+  "hint": "At the first comparison, use the stored size, even if you know it is wrong. Which branch can return without visiting a child?"
+}

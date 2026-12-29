@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A permutation lists every rank exactly once. A uniform average gives each of the n! permutations the same weight. An indicator contributes one when an event happens and zero otherwise.",
+  "representation": "Positions and ranks range from 0 to n - 1. Higher ranks win. The initial best code is zero. After a hire, the code is one more than the winning rank, keeping the initial state distinct from a hire of rank zero.",
+  "specification": "For a fixed order, count each applicant who beats every earlier applicant. For a uniform order of n distinct ranks, the average count equals the harmonic sum H(n) = 1 + 1/2 + ... + 1/n, with H(0) = 0.",
+  "pseudocode": "bestCode = 0, hires = 0\nfor each rank r in arrival order\n  if bestCode <= r\n    bestCode = r + 1\n    hires += 1\nreturn hires",
+  "trace": "Feed the loop [1, 0, 3, 2]. The state (bestCode, hires) moves from (0, 0) to (2, 1), stays there, moves to (4, 2) and stays there. The four indicators are [1, 0, 1, 0].",
+  "invariant": "At each interview, the test succeeds exactly when every earlier rank is smaller than the new rank. The count is the sum of the indicators so far.",
+  "proof": "Describe an order of size m + 1 by its final rank and the relative order of the first m ranks. This description is reversible. Given the last rank, relabel the earlier ranks in increasing order to skip that rank. Each earlier order therefore occurs equally often, and its record positions survive relabeling. Exactly one of the m + 1 possible final ranks gives a record, the largest. Removing later positions repeatedly shows that position i, numbered from zero, has mean indicator 1/(i + 1). Average the sum of indicators by interchanging the two finite sums over orders and positions. Their contributions add to H(n), including the empty sum.",
+  "cost": "For a charge c per interview and d per hire, the mean bill is cn + dH(n). All applicants are interviewed even when very few are hired.",
+  "limits": "The average depends on uniform arrival order. A schedule that puts the highest rank first forces a single hire whenever n is positive.",
+  "hint": "Fix the final rank that would trigger a hire. Count the ways to order the remaining applicants, then use that fraction as the increment to the previous mean."
+}

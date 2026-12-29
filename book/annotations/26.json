@@ -1,0 +1,63 @@
+{
+  "path": "MaximumFlow/Network.lean",
+  "notes": {
+    "10": {
+      "specification": "Represent a directed network by a function taking two vertices u and v and returning a quantity of type R for the arc from u to v. The reverse arc has its own entry."
+    },
+    "15": {
+      "specification": "Given a flow matrix f on a finite vertex set, return the net outflow at u. For each vertex v, subtract the flow from v to u from the flow from u to v, then add the differences. The quantities form an additive commutative group."
+    },
+    "17": {
+      "specification": "Measure the value of a flow by its net outflow at the designated source s. Any flow entering s reduces this value."
+    },
+    "26": {
+      "specification": "A feasible flow lies between zero and capacity on every directed arc and has zero net outflow away from the two terminals. Call it maximum if every feasible flow with the same capacities, source and sink has value at most its value."
+    },
+    "29": {
+      "statement": "For any flow matrix and vertex u, net outflow at u equals the whole outgoing row sum minus the whole incoming column sum.",
+      "proof": "Expand the definition of net outflow. Distributing the finite sum over subtraction groups all outgoing entries in the first sum and all incoming entries in the second."
+    },
+    "33": {
+      "statement": "For every flow matrix on a finite vertex set, the sum of net outflows over all vertices is zero, even without conservation at individual vertices.",
+      "proof": "Write each net outflow as a row sum minus a column sum. Interchanging the two finite summations shows that the total of all rows equals the total of all columns. Their difference vanishes."
+    },
+    "37": {
+      "statement": "Adding two flow matrices entry by entry adds their net outflows at every vertex.",
+      "proof": "Separate the combined row and column sums into contributions from the two matrices. Regroup each outgoing sum with its own incoming sum using commutativity and associativity of addition."
+    },
+    "42": {
+      "statement": "With a preorder on the flow quantities and nonnegative capacities on all arcs, assigning zero everywhere gives a feasible flow for any source and sink.",
+      "proof": "Every entry is at least zero by reflexivity and at most its capacity by hypothesis. At each vertex all outgoing and incoming terms are zero, so conservation holds."
+    },
+    "48": {
+      "statement": "In a feasible flow with partially ordered quantities, every directed arc of zero capacity carries zero flow.",
+      "proof": "The capacity constraint bounds the entry above by zero, while nonnegativity bounds it below by zero. Antisymmetry forces equality."
+    },
+    "54": {
+      "specification": "Given capacities c and a finite vertex set S, return the sum of c(u,v) over all u inside S and v outside S. This counts only arcs pointing out of S. Decidable vertex equality lets us form the complement."
+    },
+    "58": {
+      "specification": "For a flow f and a set S, return the signed flow across the boundary. For each pair with u inside and v outside, count f(u,v) positively and f(v,u) negatively."
+    },
+    "61": {
+      "statement": "For every flow matrix and every vertex set S, the signed flow across its boundary equals the sum of net outflows at the vertices of S.",
+      "proof": "Split the neighbors of each vertex in S into those inside and those outside. On the internal pairs, exchanging the order of summation identifies the positive and negative totals, so they cancel. The outside terms give precisely the signed boundary flow."
+    },
+    "77": {
+      "statement": "If a flow is feasible and S contains the source but excludes the sink, the signed flow out of S equals the value of the flow.",
+      "proof": "Replace the boundary sum by the sum of net outflows inside S. Every vertex there except the source is an intermediate vertex, so conservation leaves just the source term."
+    },
+    "83": {
+      "statement": "For a feasible flow with distinct source and sink, net outflow at the sink is the negative of the flow value.",
+      "proof": "Remove the source from the sum over all vertices. The sink remains, and conservation makes every other remaining term zero. Adding back the source gives zero total net outflow, so the two terminal terms are opposites."
+    },
+    "98": {
+      "statement": "When addition preserves the partial order, every feasible flow has value at most the capacity of every cut containing the source and excluding the sink.",
+      "proof": "Express the value as signed flow across the cut. At each crossing pair, subtracting a nonnegative return flow leaves at most the forward flow, which is bounded by its capacity. Sum these inequalities over the boundary."
+    },
+    "109": {
+      "statement": "In an ordered additive commutative group, suppose a feasible flow fills every arc leaving a set S containing the source and excluding the sink, and sends nothing back. Its value equals the capacity of S, the flow is maximum and S has minimum capacity among all such cuts.",
+      "proof": "The cut identity expresses the value as a sum whose terms now equal the outward capacities. Weak duality bounds every competing flow by this cut's capacity and bounds this flow by every competing cut's capacity. Substituting the equality gives both optimality claims."
+    }
+  }
+}

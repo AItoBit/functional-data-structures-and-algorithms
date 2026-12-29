@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A partition assigns every element to exactly one group. For positive n, write L(n) for the integer part of the base-two logarithm, so that 2^L(n) ≤ n < 2^(L(n) + 1).",
+  "representation": "Each handle is a natural number indexing a table of representatives. A live representative indexes a group with a member list and a cached size. Making a singleton gives the new handle its own representative.",
+  "specification": "For distinct live representatives with accurate sizes a and b, weighted union redirects the smaller group's members, charging min(a, b) rewrites. The numerical theorem says that for positive sizes, the two old budgets plus this charge fit inside the new budget, where a group of size n gets n × L(n).",
+  "pseudocode": "a, b = representatives of x, y\nif a = b or any lookup fails, return (state, 0)\nif size(a) < size(b) then swap a and b\ncost = length(members(b))\nredirect every member of b to a\nappend b's list to a, add sizes and clear b\nreturn (updated state, cost)",
+  "trace": "Create singletons 0, 1, 2 and 3. Union(0, 1) and union(2, 3) produce representatives [0, 0, 2, 2] after two rewrites. Union(3, 1) sees two groups of size two. The first representative, 2, survives the tie. Two more rewrites give [2, 2, 2, 2]. Total work is four against a final budget of eight.",
+  "invariant": "Each time an element changes representative, its group size at least doubles. Between such changes its group can only grow.",
+  "proof": "Suppose a ≤ b. Then a + b ≥ 2a. The integer logarithm is monotone and doubling a positive integer raises its integer logarithm by one, so L(a + b) ≥ L(a) + 1. Also L(a + b) ≥ L(b). Multiply the first inequality by a and the second by b. Adding gives (a + b)L(a + b) ≥ aL(a) + bL(b) + a. Here a is the smaller size. When b < a exchange their roles. This proves the charge inequality for every pair of positive sizes.",
+  "cost": "A singleton costs zero rewrites. Applying the inequality at each merge bounds history work by n × L(n) for n final members.",
+  "limits": "This accounting omits the work of rebuilding persistent lists. The executable rewrite count also relies on successful group lookups and accurate sizes.",
+  "hint": "For each attachment record just the smaller group size. Does the growing group's eventual size change that charge?"
+}

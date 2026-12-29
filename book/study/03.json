@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use inequalities of real numbers and the meaning of a threshold. A property holds eventually if some natural number N makes it true for every n at least N.",
+  "representation": "Let f and g assign a real cost to each natural input size. Write S for their sum and M for their maximum at the same size. BigTheta(M, S) asks for fixed positive factors a and b with 0 <= aS <= M <= bS eventually.",
+  "specification": "Given thresholds beyond which f and g are respectively nonnegative, construct a common threshold and two factors certifying that M has the same growth as S. The following procedure takes those thresholds as inputs.",
+  "pseudocode": "N = max(threshold for f, threshold for g)\na = 1/2\nb = 1\nreturn (N, a, b)",
+  "trace": "Take f(n) = n - 2 and g(n) = 6, with subtraction in the reals. Use thresholds 2 and 0. At n = 2 the bounds read 3 <= 6 <= 6. At n = 8 they read 6 <= 6 <= 12. At n = 10 the first cost leads and 7 <= 8 <= 14.",
+  "invariant": "Beyond the common threshold, each term lies between zero and M. Changing which term attains M leaves both inequalities available.",
+  "proof": "Take any n at least N. Both values are nonnegative, so half their sum is nonnegative too. Add f(n) <= M and g(n) <= M to get S <= 2M. Dividing by two gives the required lower estimate. Next, adding g(n) to f(n) can only increase it, so f(n) <= S. The same argument gives g(n) <= S. Their maximum is therefore at most S. These comparisons use the same positive factors at every eligible size, which proves the eventual claim. They even apply when both costs vanish.",
+  "cost": "If a model charges both stages, replacing their sum by the larger charge loses at most a factor of two on the specified range.",
+  "limits": "The proof assumes eventual nonnegativity. For costs n and -n the sum vanishes while the maximum grows. Finite samples alone cannot certify a threshold.",
+  "hint": "Bound each of the three costs by the same maximum. To test sharpness, choose inputs for which all of those bounds become equalities."
+}

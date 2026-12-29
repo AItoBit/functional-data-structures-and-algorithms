@@ -1,0 +1,212 @@
+{
+  "01": {
+    "path": "Role/Algorithms.lean",
+    "first": 129,
+    "last": 130,
+    "explanation": "Lean simplifies merge sort on six keys and checks the entire sorted list, including both copies of 41. The insertion machine and its fuel are separate."
+  },
+  "02": {
+    "path": "GettingStarted/Insertion.lean",
+    "first": 365,
+    "last": 368,
+    "explanation": "The equality checks the sorted prefix after each of five passes, including the insertion of 26 ahead of three larger keys. Shift counts are outside this test."
+  },
+  "03": {
+    "path": "Growth/Iteration.lean",
+    "first": 93,
+    "last": 103,
+    "explanation": "Lean proves five exact iterated logarithm values, ending with five steps for 2^65536. This is a symbolic calculation using the tower theorem, with no floating-point evaluation."
+  },
+  "04": {
+    "path": "Divide/Subarray.lean",
+    "first": 401,
+    "last": 409,
+    "explanation": "Three implementations must return the same interval [7,11) and gain 43 on these price changes. The equality compares endpoints and value on this input only."
+  },
+  "05": {
+    "path": "Examples.lean",
+    "first": 9,
+    "last": 12,
+    "explanation": "The hiring simulation must report three hires for ten fixed ranks. The successive records are 5, 8 and 10. This one ordering gives no estimate of the expectation."
+  },
+  "06": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 10,
+    "explanation": "The example converts a list to the heap representation, runs heapsort and checks all nine output keys in order. It makes no assertion about comparisons."
+  },
+  "07": {
+    "path": "Examples.lean",
+    "first": 15,
+    "last": 18,
+    "explanation": "Three-way quicksort uses a fixed choice of pivots and must return all seven keys with their multiplicities. Sorting bare numbers cannot distinguish the order of equal records."
+  },
+  "08": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 10,
+    "explanation": "Counting sort processes eleven keys from 0 through 6. The assertion checks their exact sorted values after conversion to natural numbers. Stability would require distinguishing records with equal keys."
+  },
+  "09": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 8,
+    "explanation": "The example checks three outputs together for ten keys. The minimum must be 0, the maximum 9 and the modeled comparison count 13. It omits the empty case."
+  },
+  "10": {
+    "path": "Elementary/Queue.lean",
+    "first": 121,
+    "last": 123,
+    "explanation": "Lean checks the one-based head and tail positions and the queue contents after every command. The final contents are [3,8]. This trace never wraps around or overflows."
+  },
+  "11": {
+    "path": "HashTables/ProbeSchedules.lean",
+    "first": 208,
+    "last": 215,
+    "explanation": "Nine insertions into eleven slots produce three exact layouts under linear probing, quadratic probing and double hashing. This checks insertion collisions. Deleting a key and reusing its slot are separate operations."
+  },
+  "12": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 13,
+    "explanation": "The test builds a tree, checks its inorder traversal, finds 5 and removes 10 using the successor rule. The final assertion compares the remaining keys in order, leaving tree shape unconstrained."
+  },
+  "13": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 10,
+    "explanation": "After six insertions and again after deleting 31, the program checks the complete inorder list. These checks inspect keys only. Color and black height require separate invariants."
+  },
+  "14": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 12,
+    "explanation": "The test checks size 10 and key 19 at zero-based index 2. After erasing 19 it checks size 9 and key 21 at that index. It leaves the selection cost unchecked."
+  },
+  "15": {
+    "path": "DynamicProgramming/Rod.lean",
+    "first": 185,
+    "last": 188,
+    "explanation": "Using the displayed price table, Lean checks every optimal revenue returned for lengths 0 through 10. At length 7 the target is 18. The example omits the actual cut sequence."
+  },
+  "16": {
+    "path": "Greedy/Activity.lean",
+    "first": 110,
+    "last": 113,
+    "explanation": "The finish-ordered input has eleven jobs. Lean checks the exact list of four selected intervals. The claim that no larger compatible selection exists needs the separate optimality proof."
+  },
+  "17": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 7,
+    "explanation": "The program prints the increment of 3 in four bits, least significant first. Expect [false,false,true,false] and three flips. The printout has no assertion or aggregate cost check."
+  },
+  "18": {
+    "path": "BTrees/InsertExamples.lean",
+    "first": 8,
+    "last": 12,
+    "explanation": "The degree-two insertion run uses the letters FSQKCLHTVWMRNPABXYDZE. Lean checks all twelve pages in preorder, beginning with root keys K and Q. The test omits disk costs."
+  },
+  "19": {
+    "path": "FibHeap/Updates.lean",
+    "first": 391,
+    "last": 399,
+    "explanation": "Two successive decreases on a four-node tree must report one cut and then two. This exercises a cascading cut. The example tests counts only, leaving the general degree bound to its proof."
+  },
+  "20": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 10,
+    "explanation": "The program prints the strict successor of 7 and predecessor of 14, expected to be 14 and 7. Deleting 2 should move the minimum to 3. The values are displayed without assertions."
+  },
+  "21": {
+    "path": "DisjointSets/WeightedList.lean",
+    "first": 135,
+    "last": 143,
+    "explanation": "After fifteen unions, Lean checks that 2 and 9 both have representative 1. The equality tests two queries, leaving the total number of representative changes unmeasured."
+  },
+  "22": {
+    "path": "GraphAlgorithms/BFSExamples.lean",
+    "first": 34,
+    "last": 36,
+    "explanation": "Breadth-first search from index 2 must reproduce both distances and parents for all six vertices. Vertex 0 is unreachable. The parent choices depend on this graph's adjacency order."
+  },
+  "23": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 8,
+    "explanation": "Kruskal and Prim print the chosen edge indices and their weights for one nine-vertex graph. Compare the two totals, both expected to be 37. The script does not assert equality or uniqueness."
+  },
+  "24": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 8,
+    "explanation": "Bellman-Ford runs from 0 with a negative edge. Expect success and distances 0, 4 and 2 because going through 1 beats the direct cost 7. This is printed without an assertion."
+  },
+  "25": {
+    "path": "Examples.lean",
+    "first": 5,
+    "last": 13,
+    "explanation": "The program compares the final Floyd, Johnson and repeated-squaring matrices for the same six-vertex graph. It rejects disagreement. Agreement alone supplies no independent shortest-path witness."
+  },
+  "26": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 8,
+    "explanation": "Lean reuses luckyFront to certify that this relabel-to-front run returns a flow of value 23 within the supplied fuel. This equality checks neither a cut nor success for arbitrary fuel."
+  },
+  "27": {
+    "path": "Examples.lean",
+    "first": 5,
+    "last": 7,
+    "explanation": "A guarded evaluation checks the exact output of parallel merge sort, including both copies of 3. The result contains no information about processor utilization or scheduling."
+  },
+  "28": {
+    "path": "Examples.lean",
+    "first": 21,
+    "last": 26,
+    "explanation": "For a five-row tridiagonal system over the rationals, the guard expects [3,-2,2,-1,1]. This checks the solver's output for that system. Least-squares optimality is a separate result."
+  },
+  "29": {
+    "path": "Examples.lean",
+    "first": 7,
+    "last": 18,
+    "explanation": "With fuel 3, the simplex iterator must reach an optimum with x = 3 and value 6. The guard checks one bounded program. It gives no general termination guarantee."
+  },
+  "30": {
+    "path": "Examples.lean",
+    "first": 7,
+    "last": 13,
+    "explanation": "The first guard checks eight transform values modulo 17 at root 9. The second checks that the inverse recovers [0,5,3,7,7,2,1,6]. Both use exact arithmetic."
+  },
+  "31": {
+    "path": "Examples.lean",
+    "first": 13,
+    "last": 15,
+    "explanation": "The guard expects 55 at row 1, column 0 of the tenth power of the Fibonacci step matrix. This exercises repeated squaring. The rolling-pair implementation has its own proof."
+  },
+  "32": {
+    "path": "Examples.lean",
+    "first": 21,
+    "last": 23,
+    "explanation": "For pattern 0001 in 000010001010001, the KMP guard expects zero-based shifts [1,5,11]. It selects only the first result component, leaving the comparison count unchecked."
+  },
+  "33": {
+    "path": "Examples.lean",
+    "first": 15,
+    "last": 17,
+    "explanation": "The segment intersection guard expects true for two diagonals crossing at (1,1). It checks a Boolean result only. The crossing coordinates and degenerate cases are outside this example."
+  },
+  "34": {
+    "path": "Examples.lean",
+    "first": 6,
+    "last": 8,
+    "explanation": "The guard checks a decimal representation convention. Packing [2,3,4] gives 432 because the units digit comes first. This calculation checks neither a graph witness nor a complexity bound."
+  },
+  "35": {
+    "path": "ApproximationAlgorithms/VertexCoverExercises.lean",
+    "first": 23,
+    "last": 27,
+    "explanation": "On a single edge the scan chooses two vertices, while the singleton {0} also covers it. These checks exhibit the sharp ratio of two on one input. The general guarantee needs the matching argument."
+  }
+}

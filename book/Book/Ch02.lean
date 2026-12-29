@@ -20,13 +20,19 @@ An inversion is a pair of positions in the original input whose earlier key stri
 
 Label the records `[3a, 1, 3b, 2]`. Inserting 1 shifts 3a once. Inserting 3b leaves 3a where it is. Inserting 2 shifts 3b and then 3a, stopping at 1. The result is `[1, 2, 3a, 3b]` after three shifts. The letters are labels for our eyes and play no role in the comparison.
 
-Count again by the earlier endpoint of each inversion. The record 3a sees two smaller keys to its right, 1 sees none, and 3b sees just 2. The check below computes the two nonzero contributions. Grouping the same pairs by later endpoint gives the insertion trace instead.
+Count again by the earlier endpoint of each inversion. The record 3a sees two smaller keys to its right, 1 sees none, and 3b sees just 2. Encode the records as 30, 10, 31 and 20. Compare only tens digits. The length of the displaced suffix counts shifts.
 
 ```lean
-example :
-    ([1, 3, 2].filter (fun y => decide (y < 3))).length +
-    ([2].filter (fun y => decide (y < 3))).length = 3 :=
-  by decide
+def move (x : Nat) : List Nat → List Nat × Nat
+  | [] => ([x], 0)
+  | y :: ys =>
+    if x / 10 < y / 10 then (x :: y :: ys, ys.length + 1)
+    else let (zs, k) := move x ys
+         (y :: zs, k)
+
+example : [30,10,31,20].foldl (fun (s : List Nat × Nat) x =>
+    let (ys, k) := move x s.1
+    (ys, s.2 + k)) ([], 0) = ([10,20,30,31], 3) := by decide
 ```
 
 # Grow the input at the right edge

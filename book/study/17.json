@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use natural-number arithmetic. Subtraction stops at zero and division rounds down. An amortized bound limits the sum of costs along any sequence, even one chosen to force frequent resizing.",
+  "representation": "The pair (n, c) records the number of entries and the capacity. Charge one for inserting or removing an entry and one per retained entry copied during resizing. Deleting from an empty table costs zero.",
+  "specification": "Starting at (0, 0), run processes a list of insertions and deletions and returns the final pair and cumulative work. For any list of m operations the work is at most 3m.",
+  "pseudocode": "update(n, c, op) returns (entries, capacity, work)\n  insert when c = 0       -> (1, 1, 1)\n  insert when n = c       -> (n+1, 2*c, n+1)\n  other insert            -> (n+1, c, 1)\n  delete when n <= 1      -> (0, 0, n)\n  delete when 4*(n-1) < c -> (n-1, c/2, n)\n  other delete            -> (n-1, c, 1)",
+  "trace": "Three insertions visit (1, 1), (2, 2), (3, 4) at costs 1, 2, 3. Two deletions reach (2, 4) then (1, 4), each costing one. At exactly one quarter full the table keeps its capacity. The next deletion resets both counts to zero. Total work is 9 over six operations.",
+  "invariant": "Every reachable state satisfies n ≤ c ≤ 4n. Keep a doubled credit balance P = max(4n − 2c, c − 2n). At half capacity this balance is zero.",
+  "proof": "The update cases preserve both occupancy inequalities. For each move of cost w, twice the cost plus the new balance is at most the old balance plus six. To see this, an ordinary insertion raises P by at most four and an ordinary deletion by at most two. Doubling changes P from 2n to 4 and costs n + 1. For contraction put k = n − 1. Then 4k < c ≤ 4k + 4, so the new balance is at most two and the old balance is at least 2k − 1. This covers the cost k + 1. Empty and singleton exceptions satisfy the inequality directly. Summing over all moves cancels intermediate balances. The initial balance is zero and the final one is nonnegative, so twice the total work is at most 6m.",
+  "cost": "An individual expansion can copy every existing entry. The bound averages those charges over the entire sequence.",
+  "limits": "The model omits allocator overhead and machine timings.",
+  "hint": "Write the new occupancy after each deletion and test the strict inequality before changing capacity."
+}

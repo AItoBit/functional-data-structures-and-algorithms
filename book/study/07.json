@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use zero-based list indices, remainders and induction on length. A list is pairwise ordered when each entry is at most every later entry.",
+  "representation": "A tape is a function from natural numbers to natural numbers. A call at position j takes its choice from tape(j). Its two child calls read at 2j and 2j + 1. The input is a list of keys in a linear order.",
+  "specification": "Given any tape, any starting position and any list, return a nondecreasing permutation of the input. The choice may vary at every call. The procedure must retain every occurrence of the chosen pivot value.",
+  "pseudocode": "quick(j, xs) returns [] if xs is empty\ni = tape(j) mod length(xs)\np = xs[i], rest = remove position i from xs\nL, E, H = split rest into keys below, equal to, above p\nreturn quick(2j, L) ++ [p] ++ E ++ quick(2j + 1, H)",
+  "trace": "Start at j = 1 with [3, 5, 1, 3, 2] and tape(1) = 8. Index 3 selects the last 3. Partitioning yields [1, 2], [3, 3] including the pivot, and [5]. If tape(2) = 1 the left pivot is 2. Joining the results gives [1, 2, 3, 3, 5].",
+  "invariant": "The three blocks together permute the current input. Every middle entry equals the pivot. All entries on either side satisfy the corresponding strict inequality.",
+  "proof": "Induct on the list length. The empty list already meets both conditions. Otherwise the remainder gives a valid index. Removing that occurrence and putting it back with the equal keys preserves the multiset. The middle block contains at least the pivot, so each outer block is shorter. By induction each recursive result is ordered and permutes its block. Concatenation and composition of these permutations recover the original occurrences. For order, the middle block is constant. Permutations preserve membership, so each left key is still below the pivot and each right key above it. Transitivity also orders every left key before every right key.",
+  "cost": "A split of n positive entries classifies n - 1 nonpivot keys. A classification can require two comparisons. If all keys agree, both recursive inputs are empty.",
+  "limits": "Arbitrary tape entries need no probability law. Expected comparison bounds require additional assumptions on how pivots are drawn.",
+  "hint": "Remove the selected occurrence before splitting. Classify each remaining key by its relation to the new pivot."
+}

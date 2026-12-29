@@ -1,0 +1,100 @@
+{
+  "path": "DynamicProgramming/Rod.lean",
+  "notes": {
+    "8": {
+      "specification": "A cutting plan for length n is feasible when its pieces sum to n and each piece has positive length. The order of pieces is part of the list."
+    },
+    "10": {
+      "specification": "Given a price function p and a list of piece lengths, add the integer prices of all entries, counting repeated pieces separately. An empty plan earns zero."
+    },
+    "17": {
+      "specification": "Represent the uncut stock of length zero by a row with an empty piece list and zero revenue."
+    },
+    "19": {
+      "specification": "A row is optimal for length n at prices p if its pieces form a feasible plan, its recorded revenue equals their value, and every feasible plan for n earns at most that amount."
+    },
+    "23": {
+      "specification": "Compare the revenues of two rows and keep the entire winning row. On equal revenues keep the second row, including its cutting plan."
+    },
+    "25": {
+      "specification": "Start with the supplied first row and compare it with each remaining row from left to right. Return the last row attaining the highest revenue, even if all revenues are negative."
+    },
+    "27": {
+      "statement": "For any two rows, the comparison returns one of those same rows.",
+      "proof": "When the first revenue is at most the second, the result is the second row. Otherwise it is the first."
+    },
+    "31": {
+      "statement": "The revenue after a comparison is at least the first row's revenue.",
+      "proof": "Choosing the first row leaves its revenue unchanged. The second row is chosen only when its revenue meets or exceeds the first."
+    },
+    "35": {
+      "statement": "The revenue after a comparison is at least the second row's revenue.",
+      "proof": "If the second row wins, the bound is equality. Otherwise the first row has strictly greater revenue."
+    },
+    "39": {
+      "statement": "The result of best belongs to the list consisting of the initial row followed by all remaining rows.",
+      "proof": "Induct on the remaining list, allowing the initial row to vary. With no challengers the initial row wins. After one comparison induction puts the final winner either among the later rows or at the new starting row, which itself is one of the first two."
+    },
+    "49": {
+      "statement": "For any starting row and any list of challengers, the final winner earns at least the starting revenue.",
+      "proof": "With no challengers equality holds. The first comparison preserves or increases the starting revenue, and induction applied to that winner and the remaining list preserves the inequality."
+    },
+    "54": {
+      "statement": "Every row in the full candidate list earns at most the revenue returned by best.",
+      "proof": "Induct on the challengers. The starting row is covered by best_first, including when it stands alone. The first challenger earns at most the new starting revenue by better_right, which best_first bounds by the final revenue, and any later challenger is covered by induction."
+    },
+    "65": {
+      "specification": "Read the row at zero-based index j in the array. Use the zero row when j lies outside the array."
+    },
+    "67": {
+      "specification": "To propose a plan for length n with remainder j, prepend a piece of length n − j to the row read at j and add its price to that row's revenue. The caller uses j < n to keep the new piece positive."
+    },
+    "72": {
+      "specification": "Build the row for length n + 1. Try remainder n first, then all remainders from zero up to but excluding n, keeping the last highest-earning candidate. The first candidate ensures the list is never empty."
+    },
+    "76": {
+      "specification": "Build an array of rows for lengths zero through n. Start with the zero row, then append one new row at a time by choosing among plans that use the shorter rows."
+    },
+    "80": {
+      "specification": "Given prices p and desired length n, build the table through length n and return its row at n, including the pieces and their total revenue."
+    },
+    "82": {
+      "statement": "For any prices p and length n, the table has exactly n + 1 rows.",
+      "proof": "At length zero the table has one row. Each increase of the target by one appends exactly one row, so induction gives the count."
+    },
+    "87": {
+      "statement": "At any prices, the empty row is optimal for length zero.",
+      "proof": "Its list sums to zero and earns zero. Any nonempty feasible list would start with a positive piece, forcing its sum above zero, so the empty list is the only competitor."
+    },
+    "98": {
+      "statement": "If all rows read at indices zero through n are optimal for their respective lengths at prices p, choose returns an optimal row for length n + 1.",
+      "proof": "Every candidate prepends a positive piece of length n + 1 − j to a feasible row for j and adds its price, so best_mem gives a feasible, correctly priced winner. Any competing plan starts with a positive piece x, leaving a tail of length j = n + 1 − x at most n. Its tail earns at most the row for j, so adding the price of x bounds the competitor by that candidate, and best_all bounds the candidate by the winner."
+    },
+    "142": {
+      "statement": "For any price function p and indices j ≤ n, row j of the table built through n is optimal for length j.",
+      "proof": "Induct on n with j arbitrary, starting with optimal_zero. Appending a row leaves all earlier indices unchanged, so induction still applies there. By table_size the new index is exactly n + 1, and choose_spec applied to all the earlier rows proves optimality there."
+    },
+    "158": {
+      "statement": "For any prices and requested length n, solve returns a feasible cutting plan with its true revenue, and no feasible plan earns more.",
+      "proof": "Apply table_correct to the final index j = n. This is exactly the row read by solve."
+    },
+    "162": {
+      "specification": "Count one unit for each candidate considered while building the table through length n. Length zero costs nothing, and each new positive length adds that many candidates."
+    },
+    "166": {
+      "statement": "For every n, twice the number of candidate scans through length n equals n(n + 1).",
+      "proof": "Both sides vanish at zero. To advance from n to n + 1, add 2(n + 1) to the previous doubled count n(n + 1), giving (n + 1)(n + 2)."
+    },
+    "173": {
+      "statement": "Suppose a natural-valued call count T(n) equals one plus the sum of T(j) over all j from zero up to but excluding n. Then T(n) equals 2^n for every n.",
+      "proof": "The empty sum gives T(0) = 1. In the recurrence for n + 1, separate the last summand T(n). The rest, including the initial one, equals T(n) by the recurrence at n, so each step doubles the count and induction gives the power of two."
+    },
+    "185": {
+      "specification": "For lengths zero through ten, use the prices 0, 1, 5, 8, 9, 10, 17, 17, 20, 24 and 30 in order. Give every longer piece price zero."
+    },
+    "187": {
+      "statement": "For lengths zero through ten, the solver's revenues at the sample prices are 0, 1, 5, 8, 10, 13, 17, 18, 22, 25 and 30, respectively.",
+      "proof": "Lean evaluates the finite list of calls and decides equality entry by entry. For example, at length four two pieces of length two earn 5 + 5 = 10, more than the whole piece's price of 9."
+    }
+  }
+}

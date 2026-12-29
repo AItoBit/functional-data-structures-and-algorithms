@@ -20,13 +20,15 @@ Stability asks a finer question. Pick a key and filter both input and output to 
 
 Encode the key as the tens digit of each record in `[21, 10, 22, 11, 23]`. Gather the tail before processing the head and prepend each record to its bucket. We encounter 23 first, then 11, then 22. At this point bucket 2 holds `[22, 23]` and bucket 1 holds `[11]`.
 
-Prepending 10 and then 21 finishes the two buckets. With three buckets, index 0 contributes nothing. The result is `[10, 11, 21, 22, 23]`. The check extracts the records with key 2 on both sides. A forward traversal with the same prepend operation would have reversed their order.
+Prepending 10 and then 21 finishes the two buckets. With three buckets, index 0 contributes nothing. The result is `[10, 11, 21, 22, 23]`. The check builds all three buckets and tests the full output, including the order within each tie. A forward traversal with the same prepend operation would have reversed their order.
 
 ```lean
-example :
-    [10, 11, 21, 22, 23].filter (fun x => x / 10 == 2) =
-    [21, 10, 22, 11, 23].filter (fun x => x / 10 == 2) :=
-  by decide
+def byTens (xs : List Nat) : List Nat :=
+  let buckets := xs.foldr (fun x (b : Array (List Nat)) =>
+    b.modify (x / 10) (fun ys => x :: ys)) #[[], [], []]
+  buckets.toList.flatten
+
+example : byTens [21,10,22,11,23] = [10,11,21,22,23] := by decide
 ```
 
 # Reduce the whole sort to one bucket

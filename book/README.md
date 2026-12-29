@@ -1,8 +1,12 @@
 # Functional Data Structures and Algorithms in Lean 4
 
-[Search the book](https://aitobit.github.io/functional-data-structures-and-algorithms/) · [Read the Verso edition](https://aitobit.github.io/functional-data-structures-and-algorithms/verso/) · [Download the PDF](https://github.com/AItoBit/functional-data-structures-and-algorithms/raw/refs/heads/main/book/Algorithms.pdf) · [Coverage by file](coverage.json)
+[Study guide](StudyGuide.pdf) · [Search the book](https://aitobit.github.io/functional-data-structures-and-algorithms/) · [Source atlas](Algorithms.pdf) · [Verso edition](https://aitobit.github.io/functional-data-structures-and-algorithms/verso/) · [Verification](Verification.md) · [Coverage by file](coverage.json)
 
-The expanded edition includes all **1,026 Lean files** in the 35 chapter projects at [revision e5524e7](https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters). Each chapter opens with a worked example and an exercise with a solution. A reading guide then connects the algorithms, invariants and proof techniques in that chapter. The source collection includes imports, definitions, implementations, theorem statements, full proof terms and tactics, examples and audit scripts.
+The **study guide** follows one result per chapter. Start with the notation in Part 0. The three columns in the contents lead to a walkthrough, its hints and solutions, and the chapter's coverage and limitations. The last section incorporates the project READMEs, with lengthy cache requests shortened to the full-cache command. The traces are worked by hand. The Lean blocks distinguish small local checks from runnable models, featured theorem proofs and excerpts from the original projects.
+
+The **source atlas** includes all 1,026 Lean files in the 35 chapter projects at [revision e5524e7](https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters). The featured file comes first in each portable chapter. Other files retain their relative order. The original Verso collection retains its import order and module IDs.
+
+The **offline reader** combines the two paths. Open the coverage panel to see each project's scope or use the next chapter link to continue reading. Search for `insertionRun` to see how an explanation fits above a Lean declaration. Six modules have notes for every explicit definition, abbreviation, theorem and lemma. The other walkthroughs have notes at the featured theorems. You can hide notes or copy the original Lean file. Explanatory coverage is selective.
 
 ## Find an implementation or proof
 
@@ -28,16 +32,20 @@ python -m pip install -r requirements.txt
 python edition.py
 ```
 
-The renderer checks every exported listing against the corresponding Lean file after normalizing line endings. It stops on a missing, duplicated or changed file. It writes `_out/Algorithms.pdf`, `_out/index.html` and `_out/coverage.json`. The coverage report records file hashes, source lines, PDF page ranges and the number of explicit `def`, `abbrev`, `theorem` and `lemma` declarations found by the search index. These counts describe written declarations, not independent verification results.
+The renderer checks every exported listing against the corresponding Lean file after normalizing line endings. It stops on a missing, duplicated or changed file. It writes `_out/StudyGuide.pdf`, `_out/Algorithms.pdf`, `_out/index.html` and `_out/coverage.json`. The coverage report records file hashes, source lines, atlas page ranges and counts of explicit `def`, `abbrev`, `theorem` and `lemma` declarations found by the search index.
 
-For a separate publication check, install `lxml` and `pymupdf`, then run `python check_edition.py`. This compares the complete HTML listings to the files, compares non-whitespace characters in every PDF listing with the corresponding source, and checks bookmarks, internal destinations and source URLs.
+Run `python check_edition.py` to compare all listings, check guide passages and exercises, and validate links and bookmarks. Add `--published` to compare against the tracked editions. The PDF comparison uses page text, outlines and link targets so compression differences between machines are harmless.
 
 ## Edit or verify the source
+
+Edit [Foundations.md](study/Foundations.md) for Part 0. Each numbered [study file](study/) contains the chapter's walkthrough. The four shared JSON files supply statements, trace tables, project excerpts and practice. Excerpt line ranges are one-based and inclusive. Keep `study.py` in sync when adopting a new snapshot. It locates whole featured proofs from the source links and includes their termination clauses.
+
+Each file in [annotations](annotations/) names one chapter module and maps original declaration lines to a specification or to a statement and proof. The generator checks the line inventory against the source index. To run the [insertion exercises](practice/Insertion.lean), change to the Chapter 1 directory, run `lake build Role.Algorithms` and then `lake env lean ../../book/practice/Insertion.lean`.
 
 Edit [Book.lean](Book.lean) and [Book/](Book/) for the introductory text, [chapters.json](chapters.json) for reading guides and the corresponding chapter project for an implementation or proof. The catalogue orders modules by local import dependencies. Run `python library.py` before the build to refresh its file list if paths change. Update the source revision and links together when adopting a new snapshot.
 
 To check a full proof with its actual dependencies, follow the build instructions in that chapter's README. Each chapter is its own Lake project and some import siblings. The Verso build checks the examples in the explanatory text. It does not rebuild the 35 Mathlib projects or resolve open questions documented in their READMEs.
 
-For publication, copy the PDF and coverage report to `book/`, the portable reader to `docs/index.html`, and the contents of `_out/html-single/` to `docs/verso/`. Retain `docs/verso/NOTICE.txt`. The PDF uses ReportLab with DejaVu and STIX fonts distributed with Matplotlib.
+For publication, copy both PDFs and the coverage report to `book/`, the portable reader to `docs/index.html`, and the contents of `_out/html-single/` to `docs/verso/`. Retain `docs/verso/NOTICE.txt`. The PDFs use ReportLab with DejaVu and STIX fonts distributed with Matplotlib.
 
 The chapter order follows Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein, *Introduction to Algorithms*, third edition, MIT Press, 2009. This book documents the AItoBit Lean formalization.

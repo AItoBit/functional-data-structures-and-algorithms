@@ -1,0 +1,161 @@
+{
+  "path": "GettingStarted/Insertion.lean",
+  "notes": {
+    "15": {
+      "specification": "Given a record x and a function assigning linearly ordered keys, scan the list until the first key strictly larger than the key of x. Insert x just before that record, or at the end if the scan finds none. On an ordered list this puts x after all existing ties."
+    },
+    "19": {
+      "statement": "For any list of records, inserting x by key produces a permutation of x followed by the original list.",
+      "proof": "Induct on the list. With an empty list or an immediate insertion the lists coincide. Otherwise keep the old head, apply the permutation from induction to the tail and swap that head with x to put x first."
+    },
+    "29": {
+      "statement": "Inserting any record x into a list with nondecreasing keys preserves nondecreasing key order.",
+      "proof": "Induct on the list, starting with a singleton result for empty input. If x belongs before the head, transitivity puts its key below every later key as well. Otherwise the key of the old head is bounded by the key of x and all old tail keys, which by the permutation theorem account for every member of the recursively ordered tail."
+    },
+    "52": {
+      "specification": "Sort a list of records by a linearly ordered key. Start with an empty list and insert each incoming record into the accumulated result, reading the input from left to right. Keep earlier records ahead of later ties."
+    },
+    "55": {
+      "statement": "Starting from any accumulator, the insertion fold returns a permutation of the initial accumulator followed by the input records.",
+      "proof": "Induct on the input with the accumulator arbitrary. The empty input leaves it alone. For a first record x, apply induction after inserting x, undo the insertion permutation while retaining the remaining input, and move x past the old accumulator to the start of the input."
+    },
+    "64": {
+      "statement": "If the initial accumulator has nondecreasing keys, the insertion fold finishes with nondecreasing keys for every input.",
+      "proof": "Induct on the remaining input. With no records the original order assumption suffices. Otherwise one insertion preserves order, so the induction hypothesis applies to the updated accumulator and the remaining records."
+    },
+    "71": {
+      "statement": "Sorting records by key preserves every occurrence of the original records.",
+      "proof": "Start the fold permutation theorem with the empty list. Placing this accumulator before the input leaves the input itself."
+    },
+    "74": {
+      "statement": "In the result of sorting by key, each record has key at most that of any later record.",
+      "proof": "The empty initial accumulator has no pair that could violate the order condition. The fold ordering theorem therefore applies to the entire input."
+    },
+    "80": {
+      "specification": "Given an input list and a natural number of passes, return the sorted prefix of that length together with the untouched suffix. If the requested count exceeds the length, the prefix is the entire input and the suffix is empty."
+    },
+    "83": {
+      "statement": "After any number of passes the first list has nondecreasing keys and permutes the original prefix. The second list is exactly the remaining suffix in its original order.",
+      "proof": "Apply the sorting and permutation results to the prefix taken from the input. The second component is the suffix by the definition of the state."
+    },
+    "89": {
+      "statement": "Sorting a list after appending a single record x yields exactly the result of inserting x into the sorted old list.",
+      "proof": "A left fold over concatenation finishes the first list before processing the second. The second list contains just x, so its fold performs precisely one insertion."
+    },
+    "93": {
+      "statement": "With zero passes the processed list is empty and the entire input remains pending.",
+      "proof": "Taking zero records gives an empty prefix, whose insertion fold stays empty. Dropping zero records leaves the input unchanged."
+    },
+    "96": {
+      "statement": "If the zero-based index i is below the input length, pass i + 1 inserts the record at i into the processed list after i passes and removes the first record of the pending list.",
+      "proof": "The longer prefix is the old prefix followed by the record at i. The singleton append identity turns sorting this longer prefix into a single insertion. Dropping i + 1 entries takes the tail of the suffix left after dropping i."
+    },
+    "103": {
+      "statement": "After as many passes as there are input records, the state consists of the full insertion sort result and an empty pending list.",
+      "proof": "Taking the full length returns the original list, and dropping that length leaves the empty list. Substitution into the two components gives the claimed state."
+    },
+    "107": {
+      "statement": "In an ordered list, filter for a fixed key k after inserting x. The result is the original filtered list with x appended if its key is k, and the original filtered list otherwise.",
+      "proof": "Induct on the list, treating the empty list directly. When x goes before the head, either the filter drops x or every old key exceeds k, leaving x as the only match. Otherwise the old head is kept or dropped identically on both sides, and induction on the ordered tail puts any new match last."
+    },
+    "130": {
+      "statement": "Starting from an ordered accumulator, filtering the completed insertion fold for key k yields the accumulator's original matches followed by the input matches in arrival order.",
+      "proof": "Induct on the input, allowing any ordered accumulator. An empty input contributes no matches. After inserting the first record, order is preserved, so induction handles the tail and the single-insertion filter identity places this record between the two filtered lists exactly when it matches."
+    },
+    "142": {
+      "statement": "For every key k, the subsequence of records with that key is identical before and after insertion sort, including the order of their payloads.",
+      "proof": "Use the filter identity for the insertion fold with the empty ordered accumulator. Its filtered list is empty, leaving precisely the original input matches."
+    },
+    "150": {
+      "specification": "Count the entries in the processed list whose keys strictly exceed the incoming key. On a nondecreasing prefix these entries form the suffix shifted by an array insertion. Equal keys contribute zero."
+    },
+    "153": {
+      "specification": "Given a list of records, return the sorted records and the accumulated insertion shifts. Start empty with count zero. For each new record insert it by key and add the number of strictly larger keys in the old processed list."
+    },
+    "156": {
+      "specification": "Return just the total number of shifts charged by the counted insertion sort of the input. Each pass charges one unit per earlier record with a strictly larger key."
+    },
+    "158": {
+      "statement": "For any initial list and counter, the list component of the counted fold equals the ordinary insertion fold starting from that same list.",
+      "proof": "Induct on the input with the entire starting state arbitrary. The empty case returns its initial list, and both nonempty folds perform the same first insertion. The next counter may change freely because induction applies to any initial counter."
+    },
+    "165": {
+      "statement": "Discarding the counter from counted insertion sort leaves exactly the ordinary sort by key.",
+      "proof": "Apply the preceding fold result to the empty initial list and counter zero. The fold on the list alone is precisely the definition of insertion sort by key."
+    },
+    "168": {
+      "statement": "Appending one record x increases the total shift count by the number of earlier records whose keys exceed the key of x.",
+      "proof": "Split the counted fold at the final singleton. Its last pass counts larger keys in the previously sorted list, which is a permutation of the original prefix. Filtering both lists by the same test preserves that permutation, so their filtered lengths agree."
+    },
+    "179": {
+      "statement": "For any list of length n, twice the number of insertion shifts is at most n(n - 1).",
+      "proof": "Induct by appending a last record, starting from zero shifts on the empty list. An old prefix of length m can add at most m shifts because its filtered list has length at most m. For positive m, adding 2m to m(m - 1) gives (m + 1)m, and an empty prefix adds nothing."
+    },
+    "196": {
+      "statement": "Every list whose keys are already nondecreasing incurs zero insertion shifts.",
+      "proof": "Induct by appending a final record. The prefix is still ordered and contributes zero by induction. Every prefix key is at most the final key, so the filter for larger records is empty and the last pass adds nothing."
+    },
+    "209": {
+      "statement": "If the keys decrease strictly along a list of length n, twice its insertion shift count equals n(n - 1).",
+      "proof": "Induct from the empty list by adjoining a final record. Every earlier key exceeds the last, so a prefix of length m contributes exactly m new shifts on this pass. For positive m the doubled total becomes m(m - 1) + 2m = (m + 1)m, and for an empty prefix both sides vanish."
+    },
+    "232": {
+      "specification": "Scan a reversed processed list from its front, passing records whose keys strictly exceed the incoming key. Insert the new record before the first remaining record, or at the end if all were passed. Return the list in this reversed orientation together with the number passed."
+    },
+    "241": {
+      "specification": "Insert one record by scanning the processed list from right to left. Return the updated list in normal order and the number of strictly larger records passed before the scan stopped. On a sorted prefix this places the new record after existing ties."
+    },
+    "245": {
+      "statement": "If the key of x is strictly below that of y, inserting x into any list ending in an appended y is equivalent to inserting into the preceding list and then appending y.",
+      "proof": "Induct on the preceding list. With an empty prefix the strict inequality places x before y. Otherwise the decision at the head is the same with or without the final y, so immediate insertion agrees directly and later insertion agrees by induction."
+    },
+    "253": {
+      "statement": "If every existing key is at most the key of x, inserting x places it at the end of the list.",
+      "proof": "An empty list returns [x]. In a nonempty list the strict comparison with the head fails, leaving that head in place. The same bound holds throughout the tail, so induction appends x there."
+    },
+    "263": {
+      "statement": "On a nondecreasing processed list, the backward insertion pass returns exactly the stable insertion result and counts exactly the records with strictly larger keys.",
+      "proof": "Induct by removing the last record y, with the empty case giving [x] at zero cost. If y has a larger key than x, the backward scan passes it, induction handles the prefix, and the final y stays last in the forward insertion while adding one to the count. Otherwise all existing keys are at most the key of x, so both procedures append x and charge zero."
+    },
+    "296": {
+      "specification": "Read the records from left to right, starting from an empty list and zero shifts. Run the backward insertion pass on each record, retaining its updated list and adding its reported shifts. Return the final list and total shifts."
+    },
+    "301": {
+      "statement": "Starting from any nondecreasing list and any initial count, folding backward insertion passes over the input produces the same list and total as folding stable insertion with the larger-key count.",
+      "proof": "Induct on the input with the starting state arbitrary. Empty input leaves both states unchanged. The single-pass theorem identifies both updates on the first record, and order preservation lets induction handle the remaining records from their common new state."
+    },
+    "314": {
+      "statement": "For every input, counted backward insertion and counted insertion by key return identical ordered records and identical shift totals.",
+      "proof": "Apply the equality of folds with the empty initial list and zero counter. The required starting order holds because the empty list contains no pair of records."
+    },
+    "323": {
+      "specification": "Sort a list of linearly ordered values by using each value as its own key. The result lists the values in nondecreasing order and retains every occurrence."
+    },
+    "325": {
+      "statement": "Ordinary insertion sort returns a permutation of the input list.",
+      "proof": "Take the identity function as the key in the permutation theorem for sorting records. With that key the records are the input values themselves."
+    },
+    "328": {
+      "statement": "Every earlier value in the ordinary insertion sort result is at most every later value.",
+      "proof": "Apply the key ordering theorem with the identity key. Comparing two keys then compares the values themselves."
+    },
+    "332": {
+      "specification": "Return the input values in nonincreasing order. Use stable insertion with the comparison reversed, so a new value goes before the first strictly smaller value and after previous equals."
+    },
+    "335": {
+      "statement": "Descending insertion sort preserves every occurrence of the input values.",
+      "proof": "The permutation theorem works for any linear order on keys. Apply it with the identity key and the reversed order, which changes the comparison while keeping the underlying list elements."
+    },
+    "338": {
+      "statement": "Every earlier value in the descending insertion sort result is at least every later value.",
+      "proof": "Apply the ordered-key theorem in the reversed linear order. Its less-than-or-equal comparison reads as greater than or equal in the original order."
+    },
+    "343": {
+      "specification": "Sort a list by recursively sorting all but the final value and then inserting that value into the result. Return the empty list for empty input. Reversing the list exposes the last value and leaves a recursive input shorter by one."
+    },
+    "353": {
+      "statement": "For every input list, recursive insertion sort and the left-to-right insertion fold give exactly the same list.",
+      "proof": "Induct by appending the last value, with both procedures returning the empty list at the base. Reversing the extended list exposes that value, and reversing the remaining part again restores the prefix. Induction identifies its recursive result with the fold, and the singleton append identity gives the same final insertion."
+    }
+  }
+}

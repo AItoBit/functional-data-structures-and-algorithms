@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A record has a key for comparison and may carry other data. Two distinct positions can hold the same key. A strict inversion is a pair of positions in which the earlier key is larger.",
+  "representation": "The insertion pass keeps an ordered list of the records seen so far and a running shift count. The independent inversion counter works on keys alone. It takes each key in turn and counts smaller keys to its right.",
+  "specification": "Given any list of records and any key function into a linear order, return the number of shifts charged by stable insertion. This number must equal the strict inversion count of the original key list, including inputs with ties.",
+  "pseudocode": "done = [], shifts = 0\nfor each record x in arrival order\n  shifts += number of records in done with key > key(x)\n  insert x before the first larger key, or at the end\nreturn shifts",
+  "trace": "For [2a, 2b, 0, 1], the first two insertions add zero shifts. Inserting 0 gives [0, 2a, 2b] and costs two. Inserting 1 gives [0, 1, 2a, 2b] and costs two more. Counting by earlier position gives 2 + 2 + 0 + 0, again four.",
+  "invariant": "After each prefix, done permutes that prefix and preserves the arrival order of ties. The count includes exactly the inversions with both endpoints in the prefix.",
+  "proof": "Induct by appending one last record x. On the empty list both counts vanish. Assume the counts agree on the old prefix. The new pass adds the number of larger keys in the ordered prefix. Reordering cannot change this number, so count them in the original prefix instead. Now split the inversions of the extended list by their endpoints. Pairs wholly inside the prefix contribute the old count. The singleton contributes no internal pair. Each crossing pair ends at x and starts at one of precisely those larger keys. Adding the identical increments proves the equality.",
+  "cost": "At most n(n - 1)/2 shifts are possible, since each pair of positions contributes at most one. Strictly decreasing keys attain the bound.",
+  "limits": "The counter charges record movements in the insertion model. Testing a stopping key or traversing the functional list can take additional work.",
+  "hint": "Mark only the earlier keys strictly greater than the arriving key. Then locate the last earlier record with the same key."
+}

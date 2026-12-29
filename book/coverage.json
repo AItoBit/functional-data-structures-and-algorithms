@@ -98,6 +98,17 @@
       "page": 37,
       "modules": [
         {
+          "path": "GettingStarted/Inversions.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/02%20-%20Getting%20Started/GettingStarted/Inversions.lean",
+          "id": "m02-010",
+          "defs": 7,
+          "proofs": 26,
+          "lines": 387,
+          "sha256": "a0c8ea41812161258d5da0c63c43ff0774d2e1555328d66174bd7f3975fa7a82",
+          "page": 40,
+          "pages": 8
+        },
+        {
           "path": "GettingStarted/Analysis.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/02%20-%20Getting%20Started/GettingStarted/Analysis.lean",
           "id": "m02-001",
@@ -105,7 +116,7 @@
           "proofs": 4,
           "lines": 73,
           "sha256": "8e548a0450a4ac66e4a26d07c312a93cac3c552d205377d9d087a1aecd6802f2",
-          "page": 40,
+          "page": 48,
           "pages": 2
         },
         {
@@ -116,7 +127,7 @@
           "proofs": 30,
           "lines": 370,
           "sha256": "86680183fff0e2ded2463091e45c11c7e462e7448e36a16fb8b7e002920907f8",
-          "page": 42,
+          "page": 50,
           "pages": 8
         },
         {
@@ -127,7 +138,7 @@
           "proofs": 16,
           "lines": 220,
           "sha256": "868ba142b78534fa545cb359eba226e7f3c2e9c5b357b6b18ea98ab00d0cf16d",
-          "page": 50,
+          "page": 58,
           "pages": 5
         },
         {
@@ -138,7 +149,7 @@
           "proofs": 13,
           "lines": 196,
           "sha256": "5726763cbe63926e0fc5abe69fdd3e25440608e74e6cfb43e815d6d07772a19a",
-          "page": 55,
+          "page": 63,
           "pages": 4
         },
         {
@@ -149,7 +160,7 @@
           "proofs": 44,
           "lines": 545,
           "sha256": "03925a12d47fbfa8fa076690543c93f6f43a6f6c4e7715708db73ba909135b4e",
-          "page": 59,
+          "page": 67,
           "pages": 11
         },
         {
@@ -160,7 +171,7 @@
           "proofs": 16,
           "lines": 318,
           "sha256": "549e06724960d4b2ac99dd8d693b32b731085c7d234f9a03ba9202dddcf79445",
-          "page": 70,
+          "page": 78,
           "pages": 7
         },
         {
@@ -171,7 +182,7 @@
           "proofs": 32,
           "lines": 526,
           "sha256": "274c6204d54550d613af0c2274f8e8963eb8d25e5e10e90bc0bee848139777f8",
-          "page": 77,
+          "page": 85,
           "pages": 11
         },
         {
@@ -182,7 +193,7 @@
           "proofs": 11,
           "lines": 198,
           "sha256": "776f543fd0c4ddafa86dc1b88aa42e1cc6cd59c85cdb366e319e1e7b604c9cc2",
-          "page": 88,
+          "page": 96,
           "pages": 4
         },
         {
@@ -193,19 +204,8 @@
           "proofs": 14,
           "lines": 132,
           "sha256": "d904bd5ed82f8da1fb49b139f6dc63ca7754d7665e86a543cfbc2486e21946cb",
-          "page": 92,
+          "page": 100,
           "pages": 3
-        },
-        {
-          "path": "GettingStarted/Inversions.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/02%20-%20Getting%20Started/GettingStarted/Inversions.lean",
-          "id": "m02-010",
-          "defs": 7,
-          "proofs": 26,
-          "lines": 387,
-          "sha256": "a0c8ea41812161258d5da0c63c43ff0774d2e1555328d66174bd7f3975fa7a82",
-          "page": 95,
-          "pages": 8
         },
         {
           "path": "GettingStarted/AverageInsertion.lean",
@@ -237,17 +237,6 @@
       "page": 106,
       "modules": [
         {
-          "path": "Growth/Bounds.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/03%20-%20Growth%20of%20Functions/Growth/Bounds.lean",
-          "id": "m03-001",
-          "defs": 5,
-          "proofs": 12,
-          "lines": 94,
-          "sha256": "5f55b895c1fbbdae4a47bbcf1de13c4521807dedc6e9d0d0be618a43cf19c270",
-          "page": 109,
-          "pages": 2
-        },
-        {
           "path": "Growth/Notation.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/03%20-%20Growth%20of%20Functions/Growth/Notation.lean",
           "id": "m03-002",
@@ -255,8 +244,19 @@
           "proofs": 27,
           "lines": 360,
           "sha256": "1d56414cfab4f82ad3f7821d53b59d2103c621c43d2fd62e31e55033a714e96f",
-          "page": 111,
+          "page": 109,
           "pages": 8
+        },
+        {
+          "path": "Growth/Bounds.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/03%20-%20Growth%20of%20Functions/Growth/Bounds.lean",
+          "id": "m03-001",
+          "defs": 5,
+          "proofs": 12,
+          "lines": 94,
+          "sha256": "5f55b895c1fbbdae4a47bbcf1de13c4521807dedc6e9d0d0be618a43cf19c270",
+          "page": 117,
+          "pages": 2
         },
         {
           "path": "Growth/Rates.lean",
@@ -442,6 +442,17 @@
       "page": 175,
       "modules": [
         {
+          "path": "Divide/Subarray.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/04%20-%20Divide-and-Conquer/Divide/Subarray.lean",
+          "id": "m04-022",
+          "defs": 23,
+          "proofs": 27,
+          "lines": 423,
+          "sha256": "733fc8d9ba463ec4ebdee68a58aeea2cfd5b5a00cf3b540811d2ab307c35cd2a",
+          "page": 179,
+          "pages": 9
+        },
+        {
           "path": "Divide/Transform.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/04%20-%20Divide-and-Conquer/Divide/Transform.lean",
           "id": "m04-001",
@@ -449,7 +460,7 @@
           "proofs": 7,
           "lines": 150,
           "sha256": "b41e60c67530d688a2f63e38fac4873c31849616f53b1f609f4be9a9a5462a8d",
-          "page": 179,
+          "page": 188,
           "pages": 3
         },
         {
@@ -460,7 +471,7 @@
           "proofs": 1,
           "lines": 39,
           "sha256": "ec306259f0c88734dbc56df692cdd4c967be3c9ce0cabf4a913cd042e2614207",
-          "page": 182,
+          "page": 191,
           "pages": 1
         },
         {
@@ -471,7 +482,7 @@
           "proofs": 3,
           "lines": 65,
           "sha256": "e3e86003a8620c5152721a5cd76a435d342e681be8a230d521d9052c4539cde9",
-          "page": 183,
+          "page": 192,
           "pages": 2
         },
         {
@@ -482,7 +493,7 @@
           "proofs": 3,
           "lines": 76,
           "sha256": "6db6befe50db7b3dae19f4a6df8cbbc35f8d8539b3e12d4db5c2e250c8b44ac6",
-          "page": 185,
+          "page": 194,
           "pages": 2
         },
         {
@@ -493,7 +504,7 @@
           "proofs": 15,
           "lines": 182,
           "sha256": "2fca3c6d070501f0177e85d49d802ff337055037d7e1c2d44cb6347c1886d74b",
-          "page": 187,
+          "page": 196,
           "pages": 4
         },
         {
@@ -504,7 +515,7 @@
           "proofs": 16,
           "lines": 199,
           "sha256": "a3def22be43776ed8876e645c0bddaff9bef63e9c52c32e30518408cd647a7fc",
-          "page": 191,
+          "page": 200,
           "pages": 4
         },
         {
@@ -515,7 +526,7 @@
           "proofs": 5,
           "lines": 60,
           "sha256": "37bbc97e23fc83be12fd825807a5a1aa31170b63d0e3587a763de607177fca8d",
-          "page": 195,
+          "page": 204,
           "pages": 2
         },
         {
@@ -526,7 +537,7 @@
           "proofs": 32,
           "lines": 217,
           "sha256": "c63abd216751e39ea4a9a87f4e2fe17bfe7b5b946498aeda45a083f955074fc5",
-          "page": 197,
+          "page": 206,
           "pages": 5
         },
         {
@@ -537,7 +548,7 @@
           "proofs": 13,
           "lines": 244,
           "sha256": "d989786b2a7eb733204248c9c14ef3f989036137265c12de58883d5235a97c5d",
-          "page": 202,
+          "page": 211,
           "pages": 5
         },
         {
@@ -548,7 +559,7 @@
           "proofs": 24,
           "lines": 445,
           "sha256": "6b6ca8e7591c0c474d4347fccaf38d701ac957f0d14f6fb81ed5c8f5f6e388f1",
-          "page": 207,
+          "page": 216,
           "pages": 9
         },
         {
@@ -559,7 +570,7 @@
           "proofs": 11,
           "lines": 187,
           "sha256": "1f99ec77f30262ea295a24738e1427987a6e67ae00927abdd87480fa0c3e4b27",
-          "page": 216,
+          "page": 225,
           "pages": 4
         },
         {
@@ -570,7 +581,7 @@
           "proofs": 19,
           "lines": 393,
           "sha256": "31f5a60062a3e571e8f7452ef0ec0ac4959d23d529c9f5f946612e933793a6d8",
-          "page": 220,
+          "page": 229,
           "pages": 8
         },
         {
@@ -581,7 +592,7 @@
           "proofs": 12,
           "lines": 119,
           "sha256": "1c52bc5103fc6133a00a010d2bf87cf290bd3eb1d271586f222a5a5086ffb4a6",
-          "page": 228,
+          "page": 237,
           "pages": 3
         },
         {
@@ -592,7 +603,7 @@
           "proofs": 18,
           "lines": 324,
           "sha256": "6cfb22ed542068e02067e100478957808933720f35a06b7c0b7f04174067520d",
-          "page": 231,
+          "page": 240,
           "pages": 7
         },
         {
@@ -603,7 +614,7 @@
           "proofs": 22,
           "lines": 327,
           "sha256": "c2a47f959b5a63dd172b84c39e54b28afb8852eaeff5dbb47492b00206e8f24e",
-          "page": 238,
+          "page": 247,
           "pages": 7
         },
         {
@@ -614,7 +625,7 @@
           "proofs": 4,
           "lines": 100,
           "sha256": "771dac67ab99baa6af1e543ccd42eabddcf22278bda6e4f7b7c9411e42c66c07",
-          "page": 245,
+          "page": 254,
           "pages": 2
         },
         {
@@ -625,7 +636,7 @@
           "proofs": 5,
           "lines": 160,
           "sha256": "081c8a2f9a6172846d58514105847c0ad0750fb7996ca49891bed6d85acada43",
-          "page": 247,
+          "page": 256,
           "pages": 4
         },
         {
@@ -636,7 +647,7 @@
           "proofs": 22,
           "lines": 352,
           "sha256": "89b071a482e8a5226d7305c6e32a06bb7a64c52e0bbb9b77463f2a74a08d7516",
-          "page": 251,
+          "page": 260,
           "pages": 7
         },
         {
@@ -647,7 +658,7 @@
           "proofs": 3,
           "lines": 78,
           "sha256": "15a4abcb21b25cd7a075cb9ad56f9c157d487cd8a53a96b2dda4e2f2d237b1b3",
-          "page": 258,
+          "page": 267,
           "pages": 2
         },
         {
@@ -658,7 +669,7 @@
           "proofs": 6,
           "lines": 158,
           "sha256": "7d90503ee735fe3e10b542efde486394528f5c2517eba79f6b93521a1e507d54",
-          "page": 260,
+          "page": 269,
           "pages": 4
         },
         {
@@ -669,19 +680,8 @@
           "proofs": 10,
           "lines": 211,
           "sha256": "d27b23613a8e3e889f50e0dee50f0bab59c422885df2016e1b2c034f2a375c70",
-          "page": 264,
+          "page": 273,
           "pages": 5
-        },
-        {
-          "path": "Divide/Subarray.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/04%20-%20Divide-and-Conquer/Divide/Subarray.lean",
-          "id": "m04-022",
-          "defs": 23,
-          "proofs": 27,
-          "lines": 423,
-          "sha256": "733fc8d9ba463ec4ebdee68a58aeea2cfd5b5a00cf3b540811d2ab307c35cd2a",
-          "page": 269,
-          "pages": 9
         },
         {
           "path": "Divide/Trees.lean",
@@ -779,6 +779,17 @@
       "page": 305,
       "modules": [
         {
+          "path": "Prob/HiringLaw.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/05%20-%20Probabilistic%20Analysis%20and%20Randomized%20Algorithms/Prob/HiringLaw.lean",
+          "id": "m05-018",
+          "defs": 6,
+          "proofs": 12,
+          "lines": 145,
+          "sha256": "f73525cddb4654e218d8f12422dccbc30b7296a12b1a5c95546170dbe9acfe6d",
+          "page": 309,
+          "pages": 3
+        },
+        {
           "path": "Prob/Retry.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/05%20-%20Probabilistic%20Analysis%20and%20Randomized%20Algorithms/Prob/Retry.lean",
           "id": "m05-001",
@@ -786,7 +797,7 @@
           "proofs": 6,
           "lines": 121,
           "sha256": "1db87a6720b8692a9dc79a7031a6e438684330719e1dddb009b4af313760dd94",
-          "page": 309,
+          "page": 312,
           "pages": 3
         },
         {
@@ -797,7 +808,7 @@
           "proofs": 6,
           "lines": 62,
           "sha256": "c7fc5bdb078320021f1ad9b068ea08693487f0a80bf9cffec2628c4842e44832",
-          "page": 312,
+          "page": 315,
           "pages": 2
         },
         {
@@ -808,7 +819,7 @@
           "proofs": 17,
           "lines": 164,
           "sha256": "668a0efbc4272a3dc14015558ceca30ad65cd88519af2371485ba200db680500",
-          "page": 314,
+          "page": 317,
           "pages": 4
         },
         {
@@ -819,7 +830,7 @@
           "proofs": 17,
           "lines": 141,
           "sha256": "a9276af380dc470995cc07e312d3a567dec2624292da8a4c79ee5f1169288689",
-          "page": 318,
+          "page": 321,
           "pages": 3
         },
         {
@@ -830,7 +841,7 @@
           "proofs": 9,
           "lines": 153,
           "sha256": "51a50870795a1e4cd03ea5ed28b5433838e468bac25cf8c8b165fd03a46481ce",
-          "page": 321,
+          "page": 324,
           "pages": 4
         },
         {
@@ -841,7 +852,7 @@
           "proofs": 5,
           "lines": 62,
           "sha256": "7eda74f422aa935cc92f3f1e8f59830b0778e5bcc79a66b07bf89d0a3a1ff9b6",
-          "page": 325,
+          "page": 328,
           "pages": 2
         },
         {
@@ -852,7 +863,7 @@
           "proofs": 9,
           "lines": 124,
           "sha256": "3ac3ec8fef839997dfafe2937602d0bc39ccbc547e349fffd4bd93bb68d737ab",
-          "page": 327,
+          "page": 330,
           "pages": 3
         },
         {
@@ -863,7 +874,7 @@
           "proofs": 8,
           "lines": 120,
           "sha256": "9a0e643d77da5835555cfa1927ad18235193be980e7255cce2721ac3aa52fa55",
-          "page": 330,
+          "page": 333,
           "pages": 3
         },
         {
@@ -874,7 +885,7 @@
           "proofs": 7,
           "lines": 115,
           "sha256": "172f719b50ef851c8d1b8a34cc72d8180b75dd1b29bbdbeabe846969466dfa2c",
-          "page": 333,
+          "page": 336,
           "pages": 3
         },
         {
@@ -885,7 +896,7 @@
           "proofs": 5,
           "lines": 43,
           "sha256": "ff9a476e424a8af63dae859b74538f141c70b86f8c87d36a7a99b9253b50413e",
-          "page": 336,
+          "page": 339,
           "pages": 1
         },
         {
@@ -896,7 +907,7 @@
           "proofs": 13,
           "lines": 166,
           "sha256": "066551529361ae45c48d149b96b92cdda30c32111ec0c97c3041ff2e6c9c0241",
-          "page": 337,
+          "page": 340,
           "pages": 4
         },
         {
@@ -907,7 +918,7 @@
           "proofs": 18,
           "lines": 215,
           "sha256": "eb5630f673b55722f4e96618b671578fac67821dc7f264707bd85cc1bedb768e",
-          "page": 341,
+          "page": 344,
           "pages": 5
         },
         {
@@ -918,7 +929,7 @@
           "proofs": 12,
           "lines": 174,
           "sha256": "20643103a9437d5d0649cb1fd2194582a01b504a25afe546d07e96f31e0814ca",
-          "page": 346,
+          "page": 349,
           "pages": 4
         },
         {
@@ -929,7 +940,7 @@
           "proofs": 10,
           "lines": 194,
           "sha256": "9133390dc709af51a8f5549db097bd483e925855d011e27c3203d0480707a583",
-          "page": 350,
+          "page": 353,
           "pages": 4
         },
         {
@@ -940,7 +951,7 @@
           "proofs": 15,
           "lines": 137,
           "sha256": "5587a264d0be11c5e6923ac7e1d806c1442abe57be8e3d07810575d4d9595664",
-          "page": 354,
+          "page": 357,
           "pages": 3
         },
         {
@@ -951,7 +962,7 @@
           "proofs": 8,
           "lines": 113,
           "sha256": "50a0f682d874fb647be1c6206703a687323d86edc7d03f1119c5841d78adbdc2",
-          "page": 357,
+          "page": 360,
           "pages": 3
         },
         {
@@ -962,19 +973,8 @@
           "proofs": 11,
           "lines": 160,
           "sha256": "b59289e9958a82e1bb538930f6266761a612f0c538d1386ea458bb5434bc2172",
-          "page": 360,
+          "page": 363,
           "pages": 4
-        },
-        {
-          "path": "Prob/HiringLaw.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/05%20-%20Probabilistic%20Analysis%20and%20Randomized%20Algorithms/Prob/HiringLaw.lean",
-          "id": "m05-018",
-          "defs": 6,
-          "proofs": 12,
-          "lines": 145,
-          "sha256": "f73525cddb4654e218d8f12422dccbc30b7296a12b1a5c95546170dbe9acfe6d",
-          "page": 364,
-          "pages": 3
         },
         {
           "path": "Prob/HiringCost.lean",
@@ -1237,6 +1237,17 @@
       "page": 440,
       "modules": [
         {
+          "path": "Heap/Sort.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/06%20-%20Heapsort/Heap/Sort.lean",
+          "id": "m06-020",
+          "defs": 9,
+          "proofs": 8,
+          "lines": 126,
+          "sha256": "04b4bbe86fa755f157c1d719908ffa2e23a7e322075b9f520d57d5bea38c85e3",
+          "page": 444,
+          "pages": 3
+        },
+        {
           "path": "Heap/Build.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/06%20-%20Heapsort/Heap/Build.lean",
           "id": "m06-001",
@@ -1244,7 +1255,7 @@
           "proofs": 21,
           "lines": 238,
           "sha256": "17f0c896704b2df81b1232d4efea4ed8c96ccb52a33b4dc1ceda7d3607adcb8d",
-          "page": 444,
+          "page": 447,
           "pages": 5
         },
         {
@@ -1255,7 +1266,7 @@
           "proofs": 14,
           "lines": 143,
           "sha256": "85b7595067c5128948f128a52f7f6171132bfd95b5d1a258d7930e22cb9b1a09",
-          "page": 449,
+          "page": 452,
           "pages": 3
         },
         {
@@ -1266,7 +1277,7 @@
           "proofs": 7,
           "lines": 145,
           "sha256": "86994e24c2121ab215917179279bae0ee1f245298a1cd003020455ae231a3b77",
-          "page": 452,
+          "page": 455,
           "pages": 3
         },
         {
@@ -1277,7 +1288,7 @@
           "proofs": 7,
           "lines": 106,
           "sha256": "4a0dce6f6b227b2e0c1eb7a152357eeb3e589a39c0624d419371d14452386dee",
-          "page": 455,
+          "page": 458,
           "pages": 3
         },
         {
@@ -1288,7 +1299,7 @@
           "proofs": 21,
           "lines": 202,
           "sha256": "4ed3922e752e590f7e4d9d0e099aa3debe7a553d20c00871336c0dde5a8e99c3",
-          "page": 458,
+          "page": 461,
           "pages": 4
         },
         {
@@ -1299,7 +1310,7 @@
           "proofs": 15,
           "lines": 237,
           "sha256": "ca858f7d50ea65aa12f8558d93f4ddbcda2998de0735fc116c00997559f7dbfa",
-          "page": 462,
+          "page": 465,
           "pages": 5
         },
         {
@@ -1310,7 +1321,7 @@
           "proofs": 10,
           "lines": 154,
           "sha256": "e641bceb22badc89e64a122a986b523603c20b8af53d2e3237b8c78016fad603",
-          "page": 467,
+          "page": 470,
           "pages": 3
         },
         {
@@ -1321,7 +1332,7 @@
           "proofs": 2,
           "lines": 32,
           "sha256": "a3e4ad99ceb29fa42cd01971daace8d6443522aec6519b8c8bf1b3096dfdb865",
-          "page": 470,
+          "page": 473,
           "pages": 1
         },
         {
@@ -1332,7 +1343,7 @@
           "proofs": 13,
           "lines": 208,
           "sha256": "62696179cc71025bca5bc1acec0a572510d396978a522309258fb217c2e8972d",
-          "page": 471,
+          "page": 474,
           "pages": 4
         },
         {
@@ -1343,7 +1354,7 @@
           "proofs": 10,
           "lines": 194,
           "sha256": "f9ee1d8f104aa768f689278e01cecc9f3ab1ba5f49cbc43aab8411e2275ed2cb",
-          "page": 475,
+          "page": 478,
           "pages": 4
         },
         {
@@ -1354,7 +1365,7 @@
           "proofs": 11,
           "lines": 156,
           "sha256": "2d91802098a366252ed14adbccd47ccac3d1a0dfdbe1b589b1a9cf1669518fd0",
-          "page": 479,
+          "page": 482,
           "pages": 3
         },
         {
@@ -1365,7 +1376,7 @@
           "proofs": 10,
           "lines": 116,
           "sha256": "efa38906942280e6ff77ed690d1a0b116818cdb532b681f51124f2490c211680",
-          "page": 482,
+          "page": 485,
           "pages": 3
         },
         {
@@ -1376,7 +1387,7 @@
           "proofs": 9,
           "lines": 107,
           "sha256": "05c3bce19a725547fc030a081f3e8fccc3832c852d8dff6cf923690f70629037",
-          "page": 485,
+          "page": 488,
           "pages": 3
         },
         {
@@ -1387,7 +1398,7 @@
           "proofs": 2,
           "lines": 90,
           "sha256": "b651f49d6fd8bb914335fa3d250a0927fcea75ef84f82acecebbc55daa1d2157",
-          "page": 488,
+          "page": 491,
           "pages": 2
         },
         {
@@ -1398,7 +1409,7 @@
           "proofs": 22,
           "lines": 325,
           "sha256": "38f1b99512572053c2d828ceeaeaa2f83071f8dbe2535c0e3fdd77edfddd3c83",
-          "page": 490,
+          "page": 493,
           "pages": 7
         },
         {
@@ -1409,7 +1420,7 @@
           "proofs": 7,
           "lines": 152,
           "sha256": "3b1f37687f77bae418c17bd24747f07c013f263bc696924184210a3e645e14d4",
-          "page": 497,
+          "page": 500,
           "pages": 3
         },
         {
@@ -1420,7 +1431,7 @@
           "proofs": 9,
           "lines": 131,
           "sha256": "f5fdb16073ebd5779831ae04f17289d100b8dba4558083f8507e8438149d926b",
-          "page": 500,
+          "page": 503,
           "pages": 3
         },
         {
@@ -1431,7 +1442,7 @@
           "proofs": 15,
           "lines": 355,
           "sha256": "ed44bd9ebc073afd481ed3a943c50e351c37cb6b5a8560f5ac6722c1bd8343d8",
-          "page": 503,
+          "page": 506,
           "pages": 7
         },
         {
@@ -1442,17 +1453,6 @@
           "proofs": 3,
           "lines": 109,
           "sha256": "e10fd4fd40b3d3b0f1ad1d6c2254547de5e8ff65af7746a1706831d0b48a329d",
-          "page": 510,
-          "pages": 3
-        },
-        {
-          "path": "Heap/Sort.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/06%20-%20Heapsort/Heap/Sort.lean",
-          "id": "m06-020",
-          "defs": 9,
-          "proofs": 8,
-          "lines": 126,
-          "sha256": "04b4bbe86fa755f157c1d719908ffa2e23a7e322075b9f520d57d5bea38c85e3",
           "page": 513,
           "pages": 3
         },
@@ -1618,6 +1618,17 @@
       "page": 551,
       "modules": [
         {
+          "path": "Quick/Equal.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/07%20-%20Quicksort/Quick/Equal.lean",
+          "id": "m07-013",
+          "defs": 9,
+          "proofs": 11,
+          "lines": 222,
+          "sha256": "2f004d13e144c93370a8e1d0ea76482aa5e7910072de59743386b682e7ec54e8",
+          "page": 555,
+          "pages": 5
+        },
+        {
           "path": "Quick/Core.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/07%20-%20Quicksort/Quick/Core.lean",
           "id": "m07-001",
@@ -1625,7 +1636,7 @@
           "proofs": 11,
           "lines": 137,
           "sha256": "8ca96d7164a0909c2d6730867e26957aa2d07296066a6229ec316907fad2a6c6",
-          "page": 555,
+          "page": 560,
           "pages": 3
         },
         {
@@ -1636,7 +1647,7 @@
           "proofs": 5,
           "lines": 114,
           "sha256": "252a064ca0ac8d01d7bf92ca716560fb599c3afd138e5fe5b8d896504e2b1bdf",
-          "page": 558,
+          "page": 563,
           "pages": 3
         },
         {
@@ -1647,7 +1658,7 @@
           "proofs": 10,
           "lines": 116,
           "sha256": "dbe1165db492c81a73cac716ff43aac85bd42d489ac27101fb88a4e676a07de9",
-          "page": 561,
+          "page": 566,
           "pages": 3
         },
         {
@@ -1658,7 +1669,7 @@
           "proofs": 8,
           "lines": 154,
           "sha256": "3ee4dd313446610eb464009944a2c30b82a64b02d7e356b9914300ee8e7ff6b6",
-          "page": 564,
+          "page": 569,
           "pages": 4
         },
         {
@@ -1669,7 +1680,7 @@
           "proofs": 7,
           "lines": 112,
           "sha256": "0d810c225900e91eddf4d3e7475c74dfef6cc0e0b433bdff2db600d5f34f64a6",
-          "page": 568,
+          "page": 573,
           "pages": 3
         },
         {
@@ -1680,7 +1691,7 @@
           "proofs": 13,
           "lines": 155,
           "sha256": "19e05cee6591a2cf723b4cfb60664a7f2dd4f8961657c66d0956df319f1a4527",
-          "page": 571,
+          "page": 576,
           "pages": 3
         },
         {
@@ -1691,7 +1702,7 @@
           "proofs": 9,
           "lines": 96,
           "sha256": "878a8c4c5361c8c6a3e7a3248d5f3530ef4bbdd2d64bb5ed2bfe34f22b300b6d",
-          "page": 574,
+          "page": 579,
           "pages": 2
         },
         {
@@ -1702,7 +1713,7 @@
           "proofs": 8,
           "lines": 124,
           "sha256": "527667218b68ae0d573cce6abc3c1a13cc69b738f7ffb06cc98c040b16b6dfce",
-          "page": 576,
+          "page": 581,
           "pages": 3
         },
         {
@@ -1713,7 +1724,7 @@
           "proofs": 10,
           "lines": 131,
           "sha256": "b0c40aeb142da704c2f2f91ae3f9af6a004ee6b5a80c74be161ca4a1e9e6fbe7",
-          "page": 579,
+          "page": 584,
           "pages": 3
         },
         {
@@ -1724,7 +1735,7 @@
           "proofs": 12,
           "lines": 186,
           "sha256": "c07be35d39144163893d5fa3406443898b1a915f4278f9dd321214c2ba5799c3",
-          "page": 582,
+          "page": 587,
           "pages": 4
         },
         {
@@ -1735,7 +1746,7 @@
           "proofs": 10,
           "lines": 204,
           "sha256": "185ff09ef9ab96a73d6f91ff4e5f840c3c0fbd3748acce4ab4268a4f953ff86f",
-          "page": 586,
+          "page": 591,
           "pages": 4
         },
         {
@@ -1746,19 +1757,8 @@
           "proofs": 7,
           "lines": 149,
           "sha256": "270a3c9fa02d241258e5519c79a5ab1bb7f7db944b08b44a0a778181f5af43ca",
-          "page": 590,
+          "page": 595,
           "pages": 3
-        },
-        {
-          "path": "Quick/Equal.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/07%20-%20Quicksort/Quick/Equal.lean",
-          "id": "m07-013",
-          "defs": 9,
-          "proofs": 11,
-          "lines": 222,
-          "sha256": "2f004d13e144c93370a8e1d0ea76482aa5e7910072de59743386b682e7ec54e8",
-          "page": 593,
-          "pages": 5
         },
         {
           "path": "Quick/EqualExpected.lean",
@@ -2098,6 +2098,17 @@
       "page": 688,
       "modules": [
         {
+          "path": "Linear/Count.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/08%20-%20Sorting%20in%20Linear%20Time/Linear/Count.lean",
+          "id": "m08-015",
+          "defs": 3,
+          "proofs": 8,
+          "lines": 108,
+          "sha256": "f5e48a8647407e01a769be14576529be141cd604da1682491903ce4df63c37ef",
+          "page": 692,
+          "pages": 3
+        },
+        {
           "path": "Linear/Average.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/08%20-%20Sorting%20in%20Linear%20Time/Linear/Average.lean",
           "id": "m08-001",
@@ -2105,7 +2116,7 @@
           "proofs": 6,
           "lines": 66,
           "sha256": "f43b13a72bcbc2370dee4db145247752008ab591e1b72f1f3601365435c74d34",
-          "page": 692,
+          "page": 695,
           "pages": 2
         },
         {
@@ -2116,7 +2127,7 @@
           "proofs": 4,
           "lines": 119,
           "sha256": "c34e363cc7d6f423de76729cf1d2a7cb1056f9ae8a97cf328ad1dd9b88e8dcc8",
-          "page": 694,
+          "page": 697,
           "pages": 3
         },
         {
@@ -2127,7 +2138,7 @@
           "proofs": 12,
           "lines": 158,
           "sha256": "8e4261ddd246c207450add6dd7dfedebaf9ccfda770e86cf038e3ffbec6c2d0b",
-          "page": 697,
+          "page": 700,
           "pages": 4
         },
         {
@@ -2138,7 +2149,7 @@
           "proofs": 3,
           "lines": 73,
           "sha256": "92f2485c4b83d8c21cc14ad6720667999726408ee364efa1414ca5091dad83b3",
-          "page": 701,
+          "page": 704,
           "pages": 2
         },
         {
@@ -2149,7 +2160,7 @@
           "proofs": 6,
           "lines": 125,
           "sha256": "818e622922b65250247d65b3510e3a39929c5238b994314aad8be48d47087f42",
-          "page": 703,
+          "page": 706,
           "pages": 3
         },
         {
@@ -2160,7 +2171,7 @@
           "proofs": 5,
           "lines": 99,
           "sha256": "3e7b647d5a32a31e17b21514c3daeb4ff200d47851b0e095299fb34220e0ff10",
-          "page": 706,
+          "page": 709,
           "pages": 2
         },
         {
@@ -2171,7 +2182,7 @@
           "proofs": 6,
           "lines": 95,
           "sha256": "85d39fd508cc531704a11177c59b9f5289b2c630aa79dacf8b1ba1b1cac1ecba",
-          "page": 708,
+          "page": 711,
           "pages": 2
         },
         {
@@ -2182,7 +2193,7 @@
           "proofs": 14,
           "lines": 147,
           "sha256": "7b36e14db9347aaa21e3da4677ae86921888403a69e03fc06e4a977eab77c2f3",
-          "page": 710,
+          "page": 713,
           "pages": 3
         },
         {
@@ -2193,7 +2204,7 @@
           "proofs": 13,
           "lines": 181,
           "sha256": "bb30572a07d2a7f5d295beeeda933ecfdfbafbb42ec339f984fe7b04bab10cbe",
-          "page": 713,
+          "page": 716,
           "pages": 4
         },
         {
@@ -2204,7 +2215,7 @@
           "proofs": 7,
           "lines": 85,
           "sha256": "eaffef95166d7e5cb5d9c177ccc8e7f150270726671a09b7058c16624a278c0d",
-          "page": 717,
+          "page": 720,
           "pages": 2
         },
         {
@@ -2215,7 +2226,7 @@
           "proofs": 7,
           "lines": 99,
           "sha256": "f32a2d19db50da7394f5eb8fa8ad0798f1b1afb8892fe086bfef25c7ebe9eeaa",
-          "page": 719,
+          "page": 722,
           "pages": 2
         },
         {
@@ -2226,7 +2237,7 @@
           "proofs": 16,
           "lines": 224,
           "sha256": "80ddc8bad198aaeb93688b1c83d503fce8abda963e4cf509becf0ffa7621e26f",
-          "page": 721,
+          "page": 724,
           "pages": 5
         },
         {
@@ -2237,7 +2248,7 @@
           "proofs": 5,
           "lines": 82,
           "sha256": "5fcdf157e9598706beca077cbbff01d0bbc6cceb5fdb0cb64cb073a483d2de3d",
-          "page": 726,
+          "page": 729,
           "pages": 2
         },
         {
@@ -2248,17 +2259,6 @@
           "proofs": 8,
           "lines": 98,
           "sha256": "1f7a91111f239366c1417750db4ac0b21bcb565e3babce7d0cc3ab64769be41d",
-          "page": 728,
-          "pages": 3
-        },
-        {
-          "path": "Linear/Count.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/08%20-%20Sorting%20in%20Linear%20Time/Linear/Count.lean",
-          "id": "m08-015",
-          "defs": 3,
-          "proofs": 8,
-          "lines": 108,
-          "sha256": "f5e48a8647407e01a769be14576529be141cd604da1682491903ce4df63c37ef",
           "page": 731,
           "pages": 3
         },
@@ -3256,6 +3256,17 @@
       "page": 997,
       "modules": [
         {
+          "path": "Elementary/Queue.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/10%20-%20Elementary%20Data%20Structures/Elementary/Queue.lean",
+          "id": "m10-019",
+          "defs": 9,
+          "proofs": 12,
+          "lines": 125,
+          "sha256": "eca69c0949c0147b18e2a60fbd605760bf4a9307dea1cd1bec46c33b6b270f46",
+          "page": 1001,
+          "pages": 3
+        },
+        {
           "path": "Elementary/Stack.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/10%20-%20Elementary%20Data%20Structures/Elementary/Stack.lean",
           "id": "m10-001",
@@ -3263,7 +3274,7 @@
           "proofs": 12,
           "lines": 168,
           "sha256": "9c1952415d35a24f9ded7cabd3540edd0e6b485484a11e07a9ca6628dca054b1",
-          "page": 1001,
+          "page": 1004,
           "pages": 4
         },
         {
@@ -3274,7 +3285,7 @@
           "proofs": 13,
           "lines": 165,
           "sha256": "704b8ae874f229dfee6ce59aad94654d52732c5e3be4c87ba58159b754fcc030",
-          "page": 1005,
+          "page": 1008,
           "pages": 4
         },
         {
@@ -3285,7 +3296,7 @@
           "proofs": 25,
           "lines": 419,
           "sha256": "3dd70d0ce719da82e119f9aa399734183b378403f213206353ec9013f7b4c23a",
-          "page": 1009,
+          "page": 1012,
           "pages": 9
         },
         {
@@ -3296,7 +3307,7 @@
           "proofs": 13,
           "lines": 202,
           "sha256": "05926ad0b3ce139e5777481111f3d0c93276d507e5df9bd2645a365d3382941e",
-          "page": 1018,
+          "page": 1021,
           "pages": 4
         },
         {
@@ -3307,7 +3318,7 @@
           "proofs": 16,
           "lines": 159,
           "sha256": "525aaf771858b95b5ec2cd0c6fad4c6b1bae8f84d5ff49a049a0d3de7fb9ef7b",
-          "page": 1022,
+          "page": 1025,
           "pages": 4
         },
         {
@@ -3318,7 +3329,7 @@
           "proofs": 15,
           "lines": 283,
           "sha256": "4b6815206b88d5e4f3f6d3096d2ce814e2fd42dc21dd15527d6a81efab9c37ef",
-          "page": 1026,
+          "page": 1029,
           "pages": 6
         },
         {
@@ -3329,7 +3340,7 @@
           "proofs": 11,
           "lines": 180,
           "sha256": "6fa878f9a9f3243fb4ea9606f09b940d627916b594161e1c6c6bf50f58fc37c4",
-          "page": 1032,
+          "page": 1035,
           "pages": 4
         },
         {
@@ -3340,7 +3351,7 @@
           "proofs": 15,
           "lines": 183,
           "sha256": "7d02a85c54520daf0709b2b343d3f01106b7949fecd866863a664ed13c679670",
-          "page": 1036,
+          "page": 1039,
           "pages": 4
         },
         {
@@ -3351,7 +3362,7 @@
           "proofs": 14,
           "lines": 196,
           "sha256": "06c6b09ace4f7877df7ef38af62981cf23d492e8fbc0f5250674c080bc4cf32d",
-          "page": 1040,
+          "page": 1043,
           "pages": 4
         },
         {
@@ -3362,7 +3373,7 @@
           "proofs": 7,
           "lines": 147,
           "sha256": "205abe5b9e4674d7dbe8d893b54c01467e87fc88db906d38d6ccba31b6174522",
-          "page": 1044,
+          "page": 1047,
           "pages": 3
         },
         {
@@ -3373,7 +3384,7 @@
           "proofs": 10,
           "lines": 200,
           "sha256": "8e2f82064f4c155e518f7478cc440fa4c595bfa09f68fed5d23dfb47434b0821",
-          "page": 1047,
+          "page": 1050,
           "pages": 4
         },
         {
@@ -3384,7 +3395,7 @@
           "proofs": 5,
           "lines": 99,
           "sha256": "2ee8c3bfd4d09e9f47737cec142f1583b92cdb881c3f4ff3f2f4b57d2c033b3e",
-          "page": 1051,
+          "page": 1054,
           "pages": 3
         },
         {
@@ -3395,7 +3406,7 @@
           "proofs": 8,
           "lines": 129,
           "sha256": "ee4b9eb00c43ce33da37a404d49c6725ecfb1def4a1452d8206df2f68588d586",
-          "page": 1054,
+          "page": 1057,
           "pages": 3
         },
         {
@@ -3406,7 +3417,7 @@
           "proofs": 15,
           "lines": 209,
           "sha256": "fbc10cefa34bd6831eb5dadde9097f564eb4e941357d03c59f5da232af46dfa3",
-          "page": 1057,
+          "page": 1060,
           "pages": 5
         },
         {
@@ -3417,7 +3428,7 @@
           "proofs": 17,
           "lines": 211,
           "sha256": "e57831e5dd4394958d6f5fa3ee59fc5ac641e97e506cde1073e2e0e768ce8ee9",
-          "page": 1062,
+          "page": 1065,
           "pages": 5
         },
         {
@@ -3428,7 +3439,7 @@
           "proofs": 5,
           "lines": 100,
           "sha256": "7e2f89db5859380c4a88ed480664ddfe72dfcda18ca87c569051ea60c132077d",
-          "page": 1067,
+          "page": 1070,
           "pages": 3
         },
         {
@@ -3439,7 +3450,7 @@
           "proofs": 16,
           "lines": 243,
           "sha256": "490bcd8cdb7b61042194fdef821e50ce4ef1bf70c563ed387b5f74299275bf96",
-          "page": 1070,
+          "page": 1073,
           "pages": 5
         },
         {
@@ -3450,17 +3461,6 @@
           "proofs": 2,
           "lines": 107,
           "sha256": "20be9c069ed24f99a5afaa19f46df8dbcfe8ff39c127f63cbdcab465c7b7bd59",
-          "page": 1075,
-          "pages": 3
-        },
-        {
-          "path": "Elementary/Queue.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/10%20-%20Elementary%20Data%20Structures/Elementary/Queue.lean",
-          "id": "m10-019",
-          "defs": 9,
-          "proofs": 12,
-          "lines": 125,
-          "sha256": "eca69c0949c0147b18e2a60fbd605760bf4a9307dea1cd1bec46c33b6b270f46",
           "page": 1078,
           "pages": 3
         },
@@ -3560,6 +3560,17 @@
       "page": 1108,
       "modules": [
         {
+          "path": "HashTables/OpenAddress.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/11%20-%20Hash%20Tables/HashTables/OpenAddress.lean",
+          "id": "m11-017",
+          "defs": 10,
+          "proofs": 15,
+          "lines": 223,
+          "sha256": "6183c688c43f188578ddfea0d6799fb5110afc0a42a25eb3e266b1271b699d7a",
+          "page": 1112,
+          "pages": 5
+        },
+        {
           "path": "HashTables/Universal.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/11%20-%20Hash%20Tables/HashTables/Universal.lean",
           "id": "m11-001",
@@ -3567,7 +3578,7 @@
           "proofs": 5,
           "lines": 86,
           "sha256": "beb2149fc3ebe9f04b2bc63f8487d0f5d24091d4899f02cbfe65a1f1ba8f3687",
-          "page": 1112,
+          "page": 1117,
           "pages": 2
         },
         {
@@ -3578,7 +3589,7 @@
           "proofs": 8,
           "lines": 150,
           "sha256": "241a766835c524a421766b4d0c020e52e555d6347ae28008c39066bf7a9eccb2",
-          "page": 1114,
+          "page": 1119,
           "pages": 3
         },
         {
@@ -3589,7 +3600,7 @@
           "proofs": 10,
           "lines": 172,
           "sha256": "fe2081892935422d69889537d7afc585d848833a312b1098fde9cea28f9b93ab",
-          "page": 1117,
+          "page": 1122,
           "pages": 4
         },
         {
@@ -3600,7 +3611,7 @@
           "proofs": 6,
           "lines": 83,
           "sha256": "b0dee6f58f5f61434fa3f0b0160983ff1798b02836346ca1813a9ce0d1324786",
-          "page": 1121,
+          "page": 1126,
           "pages": 2
         },
         {
@@ -3611,7 +3622,7 @@
           "proofs": 11,
           "lines": 219,
           "sha256": "dc6b10b81d848f418846900227ec41af59fb628c1fe62ff508407ec6b18475e3",
-          "page": 1123,
+          "page": 1128,
           "pages": 5
         },
         {
@@ -3622,7 +3633,7 @@
           "proofs": 17,
           "lines": 200,
           "sha256": "202c925c65058d16f4f1b3d8e2a04a26d451d47f52cc96f056f41f3aa55cf1db",
-          "page": 1128,
+          "page": 1133,
           "pages": 4
         },
         {
@@ -3633,7 +3644,7 @@
           "proofs": 7,
           "lines": 73,
           "sha256": "bd084c1fc8dbbeff3277246978fc6361f2b41442e2ef95c25c915dba1d0b7782",
-          "page": 1132,
+          "page": 1137,
           "pages": 2
         },
         {
@@ -3644,7 +3655,7 @@
           "proofs": 9,
           "lines": 184,
           "sha256": "ec18c2697fed0851f662ff00c0f0b1f84b48e689386382eaff44a46c084b79b1",
-          "page": 1134,
+          "page": 1139,
           "pages": 4
         },
         {
@@ -3655,7 +3666,7 @@
           "proofs": 4,
           "lines": 50,
           "sha256": "892b8a95979803fc5996247b58f032d0032262719a3520e620ddfaac9ce3a134",
-          "page": 1138,
+          "page": 1143,
           "pages": 1
         },
         {
@@ -3666,7 +3677,7 @@
           "proofs": 21,
           "lines": 344,
           "sha256": "4f1792c725f7702abcdbe70017cef9edb29fb57eb50998aa913bca3584c5052e",
-          "page": 1139,
+          "page": 1144,
           "pages": 7
         },
         {
@@ -3677,7 +3688,7 @@
           "proofs": 5,
           "lines": 90,
           "sha256": "17b39e2b4e5229e5cc544634febcde515a2d4976b0c61805f31d5c37af5223c2",
-          "page": 1146,
+          "page": 1151,
           "pages": 2
         },
         {
@@ -3688,7 +3699,7 @@
           "proofs": 11,
           "lines": 126,
           "sha256": "0724ceeb8e6212a0150dbd8a5c2d4c7b37acc597a863f2a8c9d060ca5376c4e7",
-          "page": 1148,
+          "page": 1153,
           "pages": 3
         },
         {
@@ -3699,7 +3710,7 @@
           "proofs": 4,
           "lines": 103,
           "sha256": "87d9d6a5d02d61875417f25fb03f473a27fbd0213afb42984d541fff6e26e8a0",
-          "page": 1151,
+          "page": 1156,
           "pages": 2
         },
         {
@@ -3710,7 +3721,7 @@
           "proofs": 20,
           "lines": 232,
           "sha256": "929599123afdf381eef2045aff51a723898dd7d08adbac42cf8324b3c8840698",
-          "page": 1153,
+          "page": 1158,
           "pages": 5
         },
         {
@@ -3721,7 +3732,7 @@
           "proofs": 16,
           "lines": 239,
           "sha256": "24fe27ef9c5d9519546d248a283544af179bf6b10efd1907ea544d7ffe09cb6a",
-          "page": 1158,
+          "page": 1163,
           "pages": 5
         },
         {
@@ -3732,17 +3743,6 @@
           "proofs": 16,
           "lines": 231,
           "sha256": "3bee846814a299460cbc8e59e0d282d5cc1e60a5bf1dfca5c36ffa031e004756",
-          "page": 1163,
-          "pages": 5
-        },
-        {
-          "path": "HashTables/OpenAddress.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/11%20-%20Hash%20Tables/HashTables/OpenAddress.lean",
-          "id": "m11-017",
-          "defs": 10,
-          "proofs": 15,
-          "lines": 223,
-          "sha256": "6183c688c43f188578ddfea0d6799fb5110afc0a42a25eb3e266b1271b699d7a",
           "page": 1168,
           "pages": 5
         },
@@ -3963,6 +3963,17 @@
       "page": 1232,
       "modules": [
         {
+          "path": "SearchTrees/Update.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/12%20-%20Binary%20Search%20Trees/SearchTrees/Update.lean",
+          "id": "m12-013",
+          "defs": 12,
+          "proofs": 18,
+          "lines": 324,
+          "sha256": "3c5a22862dacd0fab375cf32aa8276ee8b205940036022fe7fcf1198629d2b07",
+          "page": 1236,
+          "pages": 7
+        },
+        {
           "path": "SearchTrees/Core.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/12%20-%20Binary%20Search%20Trees/SearchTrees/Core.lean",
           "id": "m12-001",
@@ -3970,7 +3981,7 @@
           "proofs": 2,
           "lines": 42,
           "sha256": "554a0e1a14dac08749917159734b29291469b5046b455d4eb29f168f2ddcdb79",
-          "page": 1236,
+          "page": 1243,
           "pages": 1
         },
         {
@@ -3981,7 +3992,7 @@
           "proofs": 16,
           "lines": 205,
           "sha256": "8bbfbf8fa8609cb90c3d47f634fb8900938b9b4228549a4bfdeaf0e20d615603",
-          "page": 1237,
+          "page": 1244,
           "pages": 4
         },
         {
@@ -3992,7 +4003,7 @@
           "proofs": 16,
           "lines": 204,
           "sha256": "d4eefcf1cdb9f984cd4e1b485f9dd30da00c4c4d83f3767df6859b8f2b120aa3",
-          "page": 1241,
+          "page": 1248,
           "pages": 4
         },
         {
@@ -4003,7 +4014,7 @@
           "proofs": 5,
           "lines": 113,
           "sha256": "ea3182eed0230fa9612df14d613c4f10c90d00b9c9750fc94891a5ef18cfa60a",
-          "page": 1245,
+          "page": 1252,
           "pages": 3
         },
         {
@@ -4014,7 +4025,7 @@
           "proofs": 14,
           "lines": 103,
           "sha256": "be98fabd650cb5e737e1cd091d4b6f975f5350bd83791bc0262763ee54948842",
-          "page": 1248,
+          "page": 1255,
           "pages": 2
         },
         {
@@ -4025,7 +4036,7 @@
           "proofs": 9,
           "lines": 169,
           "sha256": "da75c473977dd6859035658deb3abcfe192adf018fd3c35a0707cb5b76fca67e",
-          "page": 1250,
+          "page": 1257,
           "pages": 4
         },
         {
@@ -4036,7 +4047,7 @@
           "proofs": 4,
           "lines": 64,
           "sha256": "f7a19020d44144ce9c3d9576e46dae68d3fb6fb068adab5c090c749d0a674e02",
-          "page": 1254,
+          "page": 1261,
           "pages": 2
         },
         {
@@ -4047,7 +4058,7 @@
           "proofs": 5,
           "lines": 76,
           "sha256": "d645eb218fb32b88e100ac040aed1794e212abcc5d907301b41937ae6b807d19",
-          "page": 1256,
+          "page": 1263,
           "pages": 2
         },
         {
@@ -4058,7 +4069,7 @@
           "proofs": 8,
           "lines": 65,
           "sha256": "1520287cdb18e3372f928e6effc89329d0bf24615c65b87481b0bfd42bec0483",
-          "page": 1258,
+          "page": 1265,
           "pages": 2
         },
         {
@@ -4069,7 +4080,7 @@
           "proofs": 7,
           "lines": 93,
           "sha256": "e2695c42e549f8f47e086fbc9b1d6c55f3707b02fcac2d9082a03db0be82e34f",
-          "page": 1260,
+          "page": 1267,
           "pages": 2
         },
         {
@@ -4080,7 +4091,7 @@
           "proofs": 12,
           "lines": 127,
           "sha256": "de9aac541464993824b76d37eccac4714b6ca0ccdf45e2d946d5f6718c3374ac",
-          "page": 1262,
+          "page": 1269,
           "pages": 3
         },
         {
@@ -4091,19 +4102,8 @@
           "proofs": 15,
           "lines": 168,
           "sha256": "0c3c6c7ed8632c074a4386f0b27a1c017d022f57270da977200a5c8c26ea1978",
-          "page": 1265,
+          "page": 1272,
           "pages": 4
-        },
-        {
-          "path": "SearchTrees/Update.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/12%20-%20Binary%20Search%20Trees/SearchTrees/Update.lean",
-          "id": "m12-013",
-          "defs": 12,
-          "proofs": 18,
-          "lines": 324,
-          "sha256": "3c5a22862dacd0fab375cf32aa8276ee8b205940036022fe7fcf1198629d2b07",
-          "page": 1269,
-          "pages": 7
         },
         {
           "path": "SearchTrees/TreeSort.lean",
@@ -4333,6 +4333,17 @@
       "page": 1342,
       "modules": [
         {
+          "path": "RedBlack/Properties.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/13%20-%20Red-Black%20Trees/RedBlack/Properties.lean",
+          "id": "m13-008",
+          "defs": 6,
+          "proofs": 17,
+          "lines": 151,
+          "sha256": "04c25b636e169572eb2a024fb7ffb8bd96ff7a3f6a1afa4a57c32ae2ba3553a5",
+          "page": 1346,
+          "pages": 3
+        },
+        {
           "path": "RedBlack/AVL.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/13%20-%20Red-Black%20Trees/RedBlack/AVL.lean",
           "id": "m13-001",
@@ -4340,7 +4351,7 @@
           "proofs": 11,
           "lines": 220,
           "sha256": "8cdefa2db6aa82b269e71a58d273832fb6818373c1cf7dbcd20a73a9b8fb82d6",
-          "page": 1346,
+          "page": 1349,
           "pages": 5
         },
         {
@@ -4351,7 +4362,7 @@
           "proofs": 7,
           "lines": 198,
           "sha256": "9aa6013cd7bced0655ea48d4767d683eb14cbb23330518fe3742a51348f647d3",
-          "page": 1351,
+          "page": 1354,
           "pages": 4
         },
         {
@@ -4362,7 +4373,7 @@
           "proofs": 6,
           "lines": 89,
           "sha256": "458bdbc402a5ecd33d39fe1466a78fc66b47b0ea82fe1aefc6b3b11bed31780f",
-          "page": 1355,
+          "page": 1358,
           "pages": 2
         },
         {
@@ -4373,7 +4384,7 @@
           "proofs": 21,
           "lines": 276,
           "sha256": "cce25310dbb6e4f648e54d8b4a603a4da838f2ee8696791036176b68a7570214",
-          "page": 1357,
+          "page": 1360,
           "pages": 6
         },
         {
@@ -4384,7 +4395,7 @@
           "proofs": 18,
           "lines": 312,
           "sha256": "b452c079e5d050b7bfb176d02688824d3bfd2cae75ccb6e345d09dd171e5c6ec",
-          "page": 1363,
+          "page": 1366,
           "pages": 7
         },
         {
@@ -4395,7 +4406,7 @@
           "proofs": 32,
           "lines": 413,
           "sha256": "139a2c61f3d30a62e728b94a1123aaf927f94efb1175fbb564ca21b8a4fa4f8f",
-          "page": 1370,
+          "page": 1373,
           "pages": 9
         },
         {
@@ -4406,17 +4417,6 @@
           "proofs": 11,
           "lines": 118,
           "sha256": "a61fd5ad407e4012a5a621eda3cd6366813cae78d825a6f312095dc3d922b8ce",
-          "page": 1379,
-          "pages": 3
-        },
-        {
-          "path": "RedBlack/Properties.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/13%20-%20Red-Black%20Trees/RedBlack/Properties.lean",
-          "id": "m13-008",
-          "defs": 6,
-          "proofs": 17,
-          "lines": 151,
-          "sha256": "04c25b636e169572eb2a024fb7ffb8bd96ff7a3f6a1afa4a57c32ae2ba3553a5",
           "page": 1382,
           "pages": 3
         },
@@ -4681,6 +4681,17 @@
       "page": 1453,
       "modules": [
         {
+          "path": "Augment/OrderStatistics.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/14%20-%20Augmenting%20Data%20Structures/Augment/OrderStatistics.lean",
+          "id": "m14-004",
+          "defs": 12,
+          "proofs": 17,
+          "lines": 302,
+          "sha256": "41e089933dfc07f00772f2059aa9054e4e873f50c33e4b69ccecf2d3e52b21b2",
+          "page": 1457,
+          "pages": 6
+        },
+        {
           "path": "Augment/BlackDepth.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/14%20-%20Augmenting%20Data%20Structures/Augment/BlackDepth.lean",
           "id": "m14-001",
@@ -4688,7 +4699,7 @@
           "proofs": 14,
           "lines": 165,
           "sha256": "912232ce3f909806fd8fc83d6e2b0a3a40e9dd401e087fc986b2efa9807bef76",
-          "page": 1457,
+          "page": 1463,
           "pages": 4
         },
         {
@@ -4699,7 +4710,7 @@
           "proofs": 9,
           "lines": 90,
           "sha256": "dea4c5cf181654ed93c0f4c97b464bf1a3ef3d36a3325d958ca089473355be61",
-          "page": 1461,
+          "page": 1467,
           "pages": 2
         },
         {
@@ -4710,19 +4721,8 @@
           "proofs": 9,
           "lines": 197,
           "sha256": "5b0c54d9b1c567ae569a942f31c1b5c0e626ffdaec987f19858b15883d1410b4",
-          "page": 1463,
+          "page": 1469,
           "pages": 4
-        },
-        {
-          "path": "Augment/OrderStatistics.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/14%20-%20Augmenting%20Data%20Structures/Augment/OrderStatistics.lean",
-          "id": "m14-004",
-          "defs": 12,
-          "proofs": 17,
-          "lines": 302,
-          "sha256": "41e089933dfc07f00772f2059aa9054e4e873f50c33e4b69ccecf2d3e52b21b2",
-          "page": 1467,
-          "pages": 6
         },
         {
           "path": "Augment/Insert.lean",
@@ -5139,6 +5139,17 @@
       "page": 1595,
       "modules": [
         {
+          "path": "DynamicProgramming/Rod.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/15%20-%20Dynamic%20Programming/DynamicProgramming/Rod.lean",
+          "id": "m15-037",
+          "defs": 13,
+          "proofs": 14,
+          "lines": 190,
+          "sha256": "6a2f77f411e67fdcd9146d3bc990aec883d74aca10ede63981fdee1fd10bbc56",
+          "page": 1599,
+          "pages": 4
+        },
+        {
           "path": "DynamicProgramming/ResourceDP.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/15%20-%20Dynamic%20Programming/DynamicProgramming/ResourceDP.lean",
           "id": "m15-001",
@@ -5146,7 +5157,7 @@
           "proofs": 14,
           "lines": 211,
           "sha256": "7f5cf0c864c71f346d726ad342bb8f04fb3b0e128b7f85867650120789cbe77b",
-          "page": 1599,
+          "page": 1603,
           "pages": 5
         },
         {
@@ -5157,7 +5168,7 @@
           "proofs": 14,
           "lines": 204,
           "sha256": "43ce7b9bca1726c9dfe4aa62f635d973977c4a1da8e7af016e24f47c65d004d3",
-          "page": 1604,
+          "page": 1608,
           "pages": 5
         },
         {
@@ -5168,7 +5179,7 @@
           "proofs": 14,
           "lines": 221,
           "sha256": "39e20538f2bd0a1104547461206c7cab56254b30fa1a37236c1c93a4d303b90e",
-          "page": 1609,
+          "page": 1613,
           "pages": 5
         },
         {
@@ -5179,7 +5190,7 @@
           "proofs": 10,
           "lines": 244,
           "sha256": "6a12dd86cf1245f757fc0da3f17164eb1783eb77c61cacf35af40e7ebb11faf9",
-          "page": 1614,
+          "page": 1618,
           "pages": 5
         },
         {
@@ -5190,7 +5201,7 @@
           "proofs": 13,
           "lines": 163,
           "sha256": "bf40305d551d0e44837c33b2b12fd7ca43f25f5ee53b7b3d6a5f2446ffa97651",
-          "page": 1619,
+          "page": 1623,
           "pages": 4
         },
         {
@@ -5201,7 +5212,7 @@
           "proofs": 3,
           "lines": 59,
           "sha256": "fe7cb1dbd7a5aa20f83d99e42d87dc4873403126a2b8786aab8342f119d18c67",
-          "page": 1623,
+          "page": 1627,
           "pages": 2
         },
         {
@@ -5212,7 +5223,7 @@
           "proofs": 6,
           "lines": 78,
           "sha256": "089622c68be781de287321ee3e122b0c526646b0a5b4e0475117b07fb574540f",
-          "page": 1625,
+          "page": 1629,
           "pages": 2
         },
         {
@@ -5223,7 +5234,7 @@
           "proofs": 10,
           "lines": 167,
           "sha256": "0c105279eff50cb53f76467a43934cf8b2606e54c66b79ea3742b39d915eea43",
-          "page": 1627,
+          "page": 1631,
           "pages": 4
         },
         {
@@ -5234,7 +5245,7 @@
           "proofs": 5,
           "lines": 135,
           "sha256": "e73736bcecfe49792c470d214aa331de8fdc35bd131e61a8d545c49af2564681",
-          "page": 1631,
+          "page": 1635,
           "pages": 3
         },
         {
@@ -5245,7 +5256,7 @@
           "proofs": 33,
           "lines": 434,
           "sha256": "db4c63b27df6fccb4ed65a0f4734c9d42cb4d1421ddfebc0fd7a7382962d0e09",
-          "page": 1634,
+          "page": 1638,
           "pages": 9
         },
         {
@@ -5256,7 +5267,7 @@
           "proofs": 4,
           "lines": 123,
           "sha256": "f4d3aca49c84abb24e991f7d8537f08952f9a38eecc9c49360aa71481e67e897",
-          "page": 1643,
+          "page": 1647,
           "pages": 3
         },
         {
@@ -5267,7 +5278,7 @@
           "proofs": 15,
           "lines": 227,
           "sha256": "0c54e6e518b338911629ee83e4a36b9d1ba939050d592ff3f9762c9c3b9d2bfd",
-          "page": 1646,
+          "page": 1650,
           "pages": 5
         },
         {
@@ -5278,7 +5289,7 @@
           "proofs": 14,
           "lines": 233,
           "sha256": "71f7004fbc58abfcf73c56a5e27f037a79e15e1fc08ac183f6dbf03f1cf6b69e",
-          "page": 1651,
+          "page": 1655,
           "pages": 5
         },
         {
@@ -5289,7 +5300,7 @@
           "proofs": 23,
           "lines": 320,
           "sha256": "65dece085c6a044692ee57abce4e77f988a1f9e6f90f7496918f8046d099b43f",
-          "page": 1656,
+          "page": 1660,
           "pages": 7
         },
         {
@@ -5300,7 +5311,7 @@
           "proofs": 14,
           "lines": 220,
           "sha256": "ba547e347ac26847aa78f28c8822d8efb51e7da0f5a19679a8d97608572c33bd",
-          "page": 1663,
+          "page": 1667,
           "pages": 5
         },
         {
@@ -5311,7 +5322,7 @@
           "proofs": 10,
           "lines": 148,
           "sha256": "e4522c85876fbcbd23489f90de25aa0b07480c89087b00ebf5d7fd627a4557e2",
-          "page": 1668,
+          "page": 1672,
           "pages": 3
         },
         {
@@ -5322,7 +5333,7 @@
           "proofs": 10,
           "lines": 167,
           "sha256": "67ac985fbf1d4c4af84da8a5c536773999049874d94d851dab603f3ae12cf7b2",
-          "page": 1671,
+          "page": 1675,
           "pages": 4
         },
         {
@@ -5333,7 +5344,7 @@
           "proofs": 12,
           "lines": 142,
           "sha256": "e7c9977725f4cec5c210ae96131578b1aa42ed5ca7ecaca3a31487e628ab0521",
-          "page": 1675,
+          "page": 1679,
           "pages": 3
         },
         {
@@ -5344,7 +5355,7 @@
           "proofs": 8,
           "lines": 145,
           "sha256": "49e46eb0629055e7c0a454062aa7d620f8d3745799b38bee72b40cacf3b981d3",
-          "page": 1678,
+          "page": 1682,
           "pages": 3
         },
         {
@@ -5355,7 +5366,7 @@
           "proofs": 4,
           "lines": 47,
           "sha256": "bafc90d05f1568e40b48652d99191af69e226fae990843fddf7473949457c7da",
-          "page": 1681,
+          "page": 1685,
           "pages": 1
         },
         {
@@ -5366,7 +5377,7 @@
           "proofs": 7,
           "lines": 161,
           "sha256": "03e810d16540c3d38263dcb4a64e1232ed2f5a6d7d4ab8c7b37a5bc7b6d6a4bb",
-          "page": 1682,
+          "page": 1686,
           "pages": 4
         },
         {
@@ -5377,7 +5388,7 @@
           "proofs": 2,
           "lines": 80,
           "sha256": "80bd9e10dbefe575ff2439924cde950aa055cbd0b63065b6806753718dc7ccfd",
-          "page": 1686,
+          "page": 1690,
           "pages": 2
         },
         {
@@ -5388,7 +5399,7 @@
           "proofs": 10,
           "lines": 276,
           "sha256": "483d841b7b9ad7bee765a0431a5dd7299df0b8fc453147e8f78d2f42f98f00e4",
-          "page": 1688,
+          "page": 1692,
           "pages": 6
         },
         {
@@ -5399,7 +5410,7 @@
           "proofs": 5,
           "lines": 80,
           "sha256": "3360f1e3eb164c6a729ee8fb3dbd5b921f0762786df097871cac7da59d856de5",
-          "page": 1694,
+          "page": 1698,
           "pages": 2
         },
         {
@@ -5410,7 +5421,7 @@
           "proofs": 9,
           "lines": 125,
           "sha256": "bbef1f50363293aa7992250eaf257696720ebf85bd10a117771433e3524d0127",
-          "page": 1696,
+          "page": 1700,
           "pages": 3
         },
         {
@@ -5421,7 +5432,7 @@
           "proofs": 5,
           "lines": 92,
           "sha256": "efc84fa43cbf78327ab0cfdbefedc8168d344fe5196b79cc650a9914e68d0fb4",
-          "page": 1699,
+          "page": 1703,
           "pages": 2
         },
         {
@@ -5432,7 +5443,7 @@
           "proofs": 15,
           "lines": 178,
           "sha256": "573144c4073f502f62cf08310cc2197cb87a3bf1f77b9352bcda8c1319512f30",
-          "page": 1701,
+          "page": 1705,
           "pages": 4
         },
         {
@@ -5443,7 +5454,7 @@
           "proofs": 8,
           "lines": 91,
           "sha256": "f61b352f6b181d2fcf59fb3e11bbba3797b2e726b6a848bb924a43f3f0e6bc9d",
-          "page": 1705,
+          "page": 1709,
           "pages": 2
         },
         {
@@ -5454,7 +5465,7 @@
           "proofs": 11,
           "lines": 210,
           "sha256": "d3a70ef78bda36f0725210bf42bb9929eea8f6e6171090fad95405fb689a9d78",
-          "page": 1707,
+          "page": 1711,
           "pages": 5
         },
         {
@@ -5465,7 +5476,7 @@
           "proofs": 2,
           "lines": 84,
           "sha256": "3be616e226e03356bb088763361891be7907c82fe56d913b638882941c5bfa0a",
-          "page": 1712,
+          "page": 1716,
           "pages": 2
         },
         {
@@ -5476,7 +5487,7 @@
           "proofs": 4,
           "lines": 71,
           "sha256": "c253b87ac2cb21275ad334d7b4cfb33969e28a3f1ec77fd35603c61a909e8712",
-          "page": 1714,
+          "page": 1718,
           "pages": 2
         },
         {
@@ -5487,7 +5498,7 @@
           "proofs": 17,
           "lines": 208,
           "sha256": "05603a19b512f715da7358ac4ccefb591d579360716b8db0357b40391e6cad1c",
-          "page": 1716,
+          "page": 1720,
           "pages": 5
         },
         {
@@ -5498,7 +5509,7 @@
           "proofs": 7,
           "lines": 131,
           "sha256": "83081ccbd3e645b705147169fb1acbf67b3e0efab75dbf4f5d361f0fd42e61d7",
-          "page": 1721,
+          "page": 1725,
           "pages": 3
         },
         {
@@ -5509,7 +5520,7 @@
           "proofs": 8,
           "lines": 148,
           "sha256": "18e6c26722b280c3fc52d7bc2278031079af75b59afec6bfbfaa895eb1541391",
-          "page": 1724,
+          "page": 1728,
           "pages": 3
         },
         {
@@ -5520,7 +5531,7 @@
           "proofs": 21,
           "lines": 229,
           "sha256": "4eca83ac1348e342fc6a10d52ba58f73d893a81d568a62308aa3bd2cc5991322",
-          "page": 1727,
+          "page": 1731,
           "pages": 5
         },
         {
@@ -5531,17 +5542,6 @@
           "proofs": 6,
           "lines": 171,
           "sha256": "ae5d8500715731f68ba2ee6a3513d86daedd70d798c5f49d4e262de3db5b4292",
-          "page": 1732,
-          "pages": 4
-        },
-        {
-          "path": "DynamicProgramming/Rod.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/15%20-%20Dynamic%20Programming/DynamicProgramming/Rod.lean",
-          "id": "m15-037",
-          "defs": 13,
-          "proofs": 14,
-          "lines": 190,
-          "sha256": "6a2f77f411e67fdcd9146d3bc990aec883d74aca10ede63981fdee1fd10bbc56",
           "page": 1736,
           "pages": 4
         },
@@ -6066,6 +6066,17 @@
       "page": 1897,
       "modules": [
         {
+          "path": "Amortized/DynamicTables.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/17%20-%20Amortized%20Analysis/Amortized/DynamicTables.lean",
+          "id": "m17-006",
+          "defs": 13,
+          "proofs": 13,
+          "lines": 206,
+          "sha256": "a906821259935337e185acf313bdab4bf691e076f2473bb801a914c417861865",
+          "page": 1900,
+          "pages": 4
+        },
+        {
           "path": "Amortized/BinaryBins.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/17%20-%20Amortized%20Analysis/Amortized/BinaryBins.lean",
           "id": "m17-001",
@@ -6073,7 +6084,7 @@
           "proofs": 24,
           "lines": 339,
           "sha256": "187cffec3b39250956531fba3589a88ddcd4503a1dfa5f3520e5fec037e5f238",
-          "page": 1900,
+          "page": 1904,
           "pages": 7
         },
         {
@@ -6084,7 +6095,7 @@
           "proofs": 5,
           "lines": 55,
           "sha256": "580c8897bd6a0cfe2bc85636717a8723f4cc939441ebd697cf7f7d7813fd1912",
-          "page": 1907,
+          "page": 1911,
           "pages": 2
         },
         {
@@ -6095,7 +6106,7 @@
           "proofs": 16,
           "lines": 179,
           "sha256": "a02d3c7743f77c9d93d4bc633cac36e7ff05e1a1ffc36eae419833c0d9106de3",
-          "page": 1909,
+          "page": 1913,
           "pages": 4
         },
         {
@@ -6106,7 +6117,7 @@
           "proofs": 16,
           "lines": 172,
           "sha256": "6cb1fd78ba10afd1059d0b4162d0a44a18851fa6c364309c7483ec76a9335512",
-          "page": 1913,
+          "page": 1917,
           "pages": 4
         },
         {
@@ -6117,19 +6128,8 @@
           "proofs": 8,
           "lines": 71,
           "sha256": "27214db430693de223661e8355ade92105fea51ea4ac6ff8b3b0b786f37f0dbf",
-          "page": 1917,
+          "page": 1921,
           "pages": 2
-        },
-        {
-          "path": "Amortized/DynamicTables.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/17%20-%20Amortized%20Analysis/Amortized/DynamicTables.lean",
-          "id": "m17-006",
-          "defs": 13,
-          "proofs": 13,
-          "lines": 206,
-          "sha256": "a906821259935337e185acf313bdab4bf691e076f2473bb801a914c417861865",
-          "page": 1919,
-          "pages": 4
         },
         {
           "path": "Amortized/HeapHalf.lean",
@@ -6509,6 +6509,17 @@
       "page": 2054,
       "modules": [
         {
+          "path": "FibHeap/Degree.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/19%20-%20Fibonacci%20Heaps/FibHeap/Degree.lean",
+          "id": "m19-010",
+          "defs": 5,
+          "proofs": 9,
+          "lines": 142,
+          "sha256": "26183073129c31de173059c83ac834e7c9d73a6d06eebb6032b470a20d31ca34",
+          "page": 2057,
+          "pages": 3
+        },
+        {
           "path": "FibHeap/Binomial.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/19%20-%20Fibonacci%20Heaps/FibHeap/Binomial.lean",
           "id": "m19-001",
@@ -6516,7 +6527,7 @@
           "proofs": 12,
           "lines": 152,
           "sha256": "98e5464792d2b7612b5155085da8f82775731f68e4d5a7247115a21485cfa607",
-          "page": 2057,
+          "page": 2060,
           "pages": 3
         },
         {
@@ -6527,7 +6538,7 @@
           "proofs": 18,
           "lines": 236,
           "sha256": "5dea8a656ca4381e2e2bf0658c7b1cf7436517708d581af46d539d0c6e12361b",
-          "page": 2060,
+          "page": 2063,
           "pages": 5
         },
         {
@@ -6538,7 +6549,7 @@
           "proofs": 21,
           "lines": 313,
           "sha256": "7f1993b4d56ad5c6c472af1b7911935a721a9fed34d46664fea34bb0134300bf",
-          "page": 2065,
+          "page": 2068,
           "pages": 7
         },
         {
@@ -6549,7 +6560,7 @@
           "proofs": 10,
           "lines": 269,
           "sha256": "b12958205eebc97eeb6c79cdc8181ac7f22718409c1b1fb56cf3af8c53c8ac62",
-          "page": 2072,
+          "page": 2075,
           "pages": 6
         },
         {
@@ -6560,7 +6571,7 @@
           "proofs": 6,
           "lines": 74,
           "sha256": "88b3166c52be8f8833ca065238957f36f81a37e620ab8a0ec84a50fd8f45472c",
-          "page": 2078,
+          "page": 2081,
           "pages": 2
         },
         {
@@ -6571,7 +6582,7 @@
           "proofs": 19,
           "lines": 287,
           "sha256": "08584b2b537d41f475ab2bf183056a6ae6122a1fc6710743162e1a368dc4e501",
-          "page": 2080,
+          "page": 2083,
           "pages": 6
         },
         {
@@ -6582,7 +6593,7 @@
           "proofs": 24,
           "lines": 362,
           "sha256": "79ca1fca3fa027d6ff7aa300f168420884a0f73c20907cb7c279d644d83bbd80",
-          "page": 2086,
+          "page": 2089,
           "pages": 8
         },
         {
@@ -6593,7 +6604,7 @@
           "proofs": 6,
           "lines": 71,
           "sha256": "700070de9031086e73b8bd7bc7a7a37108c91818f2980bab4b8552ca45dcd8f2",
-          "page": 2094,
+          "page": 2097,
           "pages": 2
         },
         {
@@ -6604,19 +6615,8 @@
           "proofs": 12,
           "lines": 300,
           "sha256": "9633c08e3ededa2d983c901cad368b0b4bdc49b8c36f27f359e0a7b0846962b4",
-          "page": 2096,
+          "page": 2099,
           "pages": 7
-        },
-        {
-          "path": "FibHeap/Degree.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/19%20-%20Fibonacci%20Heaps/FibHeap/Degree.lean",
-          "id": "m19-010",
-          "defs": 5,
-          "proofs": 9,
-          "lines": 142,
-          "sha256": "26183073129c31de173059c83ac834e7c9d73a6d06eebb6032b470a20d31ca34",
-          "page": 2103,
-          "pages": 3
         },
         {
           "path": "FibHeap/DegreeGeneral.lean",
@@ -6791,6 +6791,17 @@
       "page": 2166,
       "modules": [
         {
+          "path": "VEB/TreeSuccessor.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/20%20-%20van%20Emde%20Boas%20Trees/VEB/TreeSuccessor.lean",
+          "id": "m20-020",
+          "defs": 1,
+          "proofs": 9,
+          "lines": 181,
+          "sha256": "f36a4d9a57b675958ddfc8e5e6e486bd66e9f106b7e3f9d758d5b1ff7aa40b65",
+          "page": 2170,
+          "pages": 4
+        },
+        {
           "path": "VEB/BSTSuccessor.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/20%20-%20van%20Emde%20Boas%20Trees/VEB/BSTSuccessor.lean",
           "id": "m20-001",
@@ -6798,7 +6809,7 @@
           "proofs": 1,
           "lines": 35,
           "sha256": "f7592ef9bc7c1ccb32edc367f1b7024440d152edf961d254f5ccec2d77b5119e",
-          "page": 2170,
+          "page": 2174,
           "pages": 1
         },
         {
@@ -6809,7 +6820,7 @@
           "proofs": 6,
           "lines": 144,
           "sha256": "7db9ed6cdecd979bc34b018744c8b476773b55d0892111d3fa40dde71a6aab31",
-          "page": 2171,
+          "page": 2175,
           "pages": 3
         },
         {
@@ -6820,7 +6831,7 @@
           "proofs": 8,
           "lines": 131,
           "sha256": "26619401754acb15d322a40ce27346ad50bd408817540ec6586aa9d6e81f5258",
-          "page": 2174,
+          "page": 2178,
           "pages": 3
         },
         {
@@ -6831,7 +6842,7 @@
           "proofs": 3,
           "lines": 82,
           "sha256": "125473807d19231112f38f0a21c92448429b9a5cd579e13b557bac4558d2ae49",
-          "page": 2177,
+          "page": 2181,
           "pages": 2
         },
         {
@@ -6842,7 +6853,7 @@
           "proofs": 9,
           "lines": 80,
           "sha256": "680b6fa42f9099a74ebe4adb268beccda04c8665a674cc4f98a4c7ba9d37c942",
-          "page": 2179,
+          "page": 2183,
           "pages": 2
         },
         {
@@ -6853,7 +6864,7 @@
           "proofs": 8,
           "lines": 134,
           "sha256": "442633330c7c5abdabbc5035ef06f042685083287eb5aa4af8f745edc7394a50",
-          "page": 2181,
+          "page": 2185,
           "pages": 3
         },
         {
@@ -6864,7 +6875,7 @@
           "proofs": 3,
           "lines": 113,
           "sha256": "eb80e2e40a3d546947ed662ec4367aa3622743e241a275925b2822b50d273047",
-          "page": 2184,
+          "page": 2188,
           "pages": 3
         },
         {
@@ -6875,7 +6886,7 @@
           "proofs": 9,
           "lines": 240,
           "sha256": "8a0d097e3e0b1db5f756b086b8ddef13e43c048881117014162493edf53b76f8",
-          "page": 2187,
+          "page": 2191,
           "pages": 5
         },
         {
@@ -6886,7 +6897,7 @@
           "proofs": 5,
           "lines": 102,
           "sha256": "3e875f266080deafe9714e1384116edd92772910c7457cc594ba31815d4f2a03",
-          "page": 2192,
+          "page": 2196,
           "pages": 2
         },
         {
@@ -6897,7 +6908,7 @@
           "proofs": 5,
           "lines": 146,
           "sha256": "b57e68a6dcb64a982b52664ecf1b984c033d3ee5d638e592a8b44c56307739f7",
-          "page": 2194,
+          "page": 2198,
           "pages": 3
         },
         {
@@ -6908,7 +6919,7 @@
           "proofs": 8,
           "lines": 69,
           "sha256": "bfec7522cbbf211298996423980ba6153bb8c05606c3684e0a47f67ebd36a9b7",
-          "page": 2197,
+          "page": 2201,
           "pages": 2
         },
         {
@@ -6919,7 +6930,7 @@
           "proofs": 9,
           "lines": 152,
           "sha256": "fbc12be52093a14b7245ce012d8ae7a4cbab133e83617b4de96b08ccb68e7900",
-          "page": 2199,
+          "page": 2203,
           "pages": 3
         },
         {
@@ -6930,7 +6941,7 @@
           "proofs": 13,
           "lines": 184,
           "sha256": "9fce08a006981f008c8078e6dc192f25bbdd5e197a2f5c23ea9094472d6b1e7b",
-          "page": 2202,
+          "page": 2206,
           "pages": 4
         },
         {
@@ -6941,7 +6952,7 @@
           "proofs": 4,
           "lines": 67,
           "sha256": "17360f8f06057d00edb0f4256cd55e322dc2ce93601dca5f8e2fecf6f02c987b",
-          "page": 2206,
+          "page": 2210,
           "pages": 2
         },
         {
@@ -6952,7 +6963,7 @@
           "proofs": 7,
           "lines": 195,
           "sha256": "685bd10928b54cb8bc6fa022f82cee47a41e5262b5fe0709fb2c51ff381bfc87",
-          "page": 2208,
+          "page": 2212,
           "pages": 4
         },
         {
@@ -6963,7 +6974,7 @@
           "proofs": 15,
           "lines": 172,
           "sha256": "92a2222964d45d6bd930df1e110e019b7da10630caeab2f7cb2d2870c30ed2e8",
-          "page": 2212,
+          "page": 2216,
           "pages": 4
         },
         {
@@ -6974,7 +6985,7 @@
           "proofs": 11,
           "lines": 203,
           "sha256": "725da2135d1e4a3fd31c6e6fef87d678e7a3e1116be666a97d07002ef2406a42",
-          "page": 2216,
+          "page": 2220,
           "pages": 4
         },
         {
@@ -6985,7 +6996,7 @@
           "proofs": 12,
           "lines": 149,
           "sha256": "177e8c1881534655e9c599ff018b280bfbf466bcbf008ebc79972f9e64a79087",
-          "page": 2220,
+          "page": 2224,
           "pages": 3
         },
         {
@@ -6996,17 +7007,6 @@
           "proofs": 6,
           "lines": 182,
           "sha256": "67311ce22bff3ffca460d0fec9cb32f37ce579b217746e28fc3359b8a39b995a",
-          "page": 2223,
-          "pages": 4
-        },
-        {
-          "path": "VEB/TreeSuccessor.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/20%20-%20van%20Emde%20Boas%20Trees/VEB/TreeSuccessor.lean",
-          "id": "m20-020",
-          "defs": 1,
-          "proofs": 9,
-          "lines": 181,
-          "sha256": "f36a4d9a57b675958ddfc8e5e6e486bd66e9f106b7e3f9d758d5b1ff7aa40b65",
           "page": 2227,
           "pages": 4
         },
@@ -7161,6 +7161,17 @@
       "page": 2273,
       "modules": [
         {
+          "path": "DisjointSets/WeightedList.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/21%20-%20Data%20Structures%20for%20Disjoint%20Sets/DisjointSets/WeightedList.lean",
+          "id": "m21-024",
+          "defs": 10,
+          "proofs": 8,
+          "lines": 145,
+          "sha256": "3b493173e1b4cd77b796c1fc4e5917c1474487b12b064dd96e1ae61cd9ef806a",
+          "page": 2277,
+          "pages": 3
+        },
+        {
           "path": "DisjointSets/Ackermann.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/21%20-%20Data%20Structures%20for%20Disjoint%20Sets/DisjointSets/Ackermann.lean",
           "id": "m21-001",
@@ -7168,7 +7179,7 @@
           "proofs": 19,
           "lines": 141,
           "sha256": "a888906a21120940ce267866ebf568b8d05350aeccd8e17b762083a1b1e1b0a3",
-          "page": 2277,
+          "page": 2280,
           "pages": 3
         },
         {
@@ -7179,7 +7190,7 @@
           "proofs": 17,
           "lines": 153,
           "sha256": "aa926b56c06c35b643c2cad283ba950d31aef3f98d05153d9bb90ea05d5a9493",
-          "page": 2280,
+          "page": 2283,
           "pages": 3
         },
         {
@@ -7190,7 +7201,7 @@
           "proofs": 7,
           "lines": 102,
           "sha256": "cbd1ade0a76f4f5356b8f9f698e0103fa873b51ab9204682ed9c8b022458d2d5",
-          "page": 2283,
+          "page": 2286,
           "pages": 2
         },
         {
@@ -7201,7 +7212,7 @@
           "proofs": 17,
           "lines": 337,
           "sha256": "c45977cb2ef9f2247bf23ecb8225cf47484f1611d26cb6124171688806cc337c",
-          "page": 2285,
+          "page": 2288,
           "pages": 7
         },
         {
@@ -7212,7 +7223,7 @@
           "proofs": 10,
           "lines": 169,
           "sha256": "36c57bd4b333a06b4f2965cbefe45a47d692d0883a3da0bc7751eeef8a6baea0",
-          "page": 2292,
+          "page": 2295,
           "pages": 4
         },
         {
@@ -7223,7 +7234,7 @@
           "proofs": 12,
           "lines": 176,
           "sha256": "81ca73a9dff587cec858b0889643b7ad92041b6e65008e1438864a0e2600c99e",
-          "page": 2296,
+          "page": 2299,
           "pages": 4
         },
         {
@@ -7234,7 +7245,7 @@
           "proofs": 4,
           "lines": 72,
           "sha256": "afcc985b014752f868ecc915d9efe654baafcc57d1009b6984464194c1e68de1",
-          "page": 2300,
+          "page": 2303,
           "pages": 2
         },
         {
@@ -7245,7 +7256,7 @@
           "proofs": 9,
           "lines": 125,
           "sha256": "290422bf190b8f7e66f85f8a426a5177a7491733d44a2053ee64f04e50124c57",
-          "page": 2302,
+          "page": 2305,
           "pages": 3
         },
         {
@@ -7256,7 +7267,7 @@
           "proofs": 11,
           "lines": 151,
           "sha256": "791178795daa8deb7135860c09b4ab3b54ed88a56270fd1f6bbde0d996499f69",
-          "page": 2305,
+          "page": 2308,
           "pages": 3
         },
         {
@@ -7267,7 +7278,7 @@
           "proofs": 10,
           "lines": 134,
           "sha256": "d7a0e72111d189c577627c41ce12099fe98c1c0fc93c977c44f83362ce81e31b",
-          "page": 2308,
+          "page": 2311,
           "pages": 3
         },
         {
@@ -7278,7 +7289,7 @@
           "proofs": 25,
           "lines": 260,
           "sha256": "f43f8fc476d82b8c690c57d1120edfd26ae1db002fa4534449c86d097ccc35ba",
-          "page": 2311,
+          "page": 2314,
           "pages": 6
         },
         {
@@ -7289,7 +7300,7 @@
           "proofs": 7,
           "lines": 129,
           "sha256": "f614ccc548d2ace41705429eb63448df25c0e6bf5346072d00fdf6c51c282bba",
-          "page": 2317,
+          "page": 2320,
           "pages": 3
         },
         {
@@ -7300,7 +7311,7 @@
           "proofs": 3,
           "lines": 71,
           "sha256": "67ce15dfa725b431b736879f28f8e31cea467127badada3b38cac8c16adca62c",
-          "page": 2320,
+          "page": 2323,
           "pages": 2
         },
         {
@@ -7311,7 +7322,7 @@
           "proofs": 2,
           "lines": 57,
           "sha256": "0d219e2e97b9bab3a4b88b97ef7798aeece9071cd331402248745af280ffc2c4",
-          "page": 2322,
+          "page": 2325,
           "pages": 2
         },
         {
@@ -7322,7 +7333,7 @@
           "proofs": 9,
           "lines": 102,
           "sha256": "8b7ed54ecb03f6adb293a6f733875e908b9d0f8f569eda99061699c02a4632c8",
-          "page": 2324,
+          "page": 2327,
           "pages": 2
         },
         {
@@ -7333,7 +7344,7 @@
           "proofs": 17,
           "lines": 286,
           "sha256": "b4b1a4fec702d9e53840577f7abc07a219685bff4123a2ef7cd925475bc0bc3a",
-          "page": 2326,
+          "page": 2329,
           "pages": 6
         },
         {
@@ -7344,7 +7355,7 @@
           "proofs": 5,
           "lines": 105,
           "sha256": "136e1e143ad7a4537c4efa287c2f4853c13d12c07e86bd34beed99d5b5fb7224",
-          "page": 2332,
+          "page": 2335,
           "pages": 3
         },
         {
@@ -7355,7 +7366,7 @@
           "proofs": 18,
           "lines": 205,
           "sha256": "73574f7ed272b3d90861f994105db8b1ea23c3a04b821625d85e760b41db1149",
-          "page": 2335,
+          "page": 2338,
           "pages": 4
         },
         {
@@ -7366,7 +7377,7 @@
           "proofs": 3,
           "lines": 60,
           "sha256": "e693260c7bcbd2ac849efe1e0f514ef20bb257a7d2cb6e61d27f743bfbf6c504",
-          "page": 2339,
+          "page": 2342,
           "pages": 2
         },
         {
@@ -7377,7 +7388,7 @@
           "proofs": 7,
           "lines": 110,
           "sha256": "ece9151e573d1b2f3643133ed6e18aa5a3cbde204feda23ff2f8dfb4eaad5032",
-          "page": 2341,
+          "page": 2344,
           "pages": 3
         },
         {
@@ -7388,7 +7399,7 @@
           "proofs": 14,
           "lines": 268,
           "sha256": "3e3c9ff915a9a8b0458c17c46975a042ab9e954833e914715f43291c11c090d6",
-          "page": 2344,
+          "page": 2347,
           "pages": 6
         },
         {
@@ -7399,7 +7410,7 @@
           "proofs": 5,
           "lines": 91,
           "sha256": "21043a4792059f5240b769d2b9fb045e4659ba4c567c19e306c54268df934618",
-          "page": 2350,
+          "page": 2353,
           "pages": 2
         },
         {
@@ -7410,17 +7421,6 @@
           "proofs": 3,
           "lines": 131,
           "sha256": "f1a39f68918bb342aa406fcec9552be4e663bf700d4bd9e5f3f7234701339995",
-          "page": 2352,
-          "pages": 3
-        },
-        {
-          "path": "DisjointSets/WeightedList.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/21%20-%20Data%20Structures%20for%20Disjoint%20Sets/DisjointSets/WeightedList.lean",
-          "id": "m21-024",
-          "defs": 10,
-          "proofs": 8,
-          "lines": 145,
-          "sha256": "3b493173e1b4cd77b796c1fc4e5917c1474487b12b064dd96e1ae61cd9ef806a",
           "page": 2355,
           "pages": 3
         },
@@ -7868,6 +7868,17 @@
       "page": 2483,
       "modules": [
         {
+          "path": "SpanningTrees/Cut.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/23%20-%20Minimum%20Spanning%20Trees/SpanningTrees/Cut.lean",
+          "id": "m23-005",
+          "defs": 6,
+          "proofs": 5,
+          "lines": 111,
+          "sha256": "e01aa90bac4495ab07eaced2f00addf8eb8ce05fb726a05cb425dc3f943b86b6",
+          "page": 2487,
+          "pages": 3
+        },
+        {
           "path": "SpanningTrees/Alternative.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/23%20-%20Minimum%20Spanning%20Trees/SpanningTrees/Alternative.lean",
           "id": "m23-001",
@@ -7875,7 +7886,7 @@
           "proofs": 2,
           "lines": 90,
           "sha256": "86760b2e6b5c15b4ca80b8c0464d83eabf3af881aa13bde1d5cedac5d5ecce7d",
-          "page": 2487,
+          "page": 2490,
           "pages": 2
         },
         {
@@ -7886,7 +7897,7 @@
           "proofs": 7,
           "lines": 123,
           "sha256": "02caa3bb2926cc438ffc3bf533e6348fe9858c180cd17a23bb717c7cfb521491",
-          "page": 2489,
+          "page": 2492,
           "pages": 3
         },
         {
@@ -7897,7 +7908,7 @@
           "proofs": 12,
           "lines": 137,
           "sha256": "d373279a5a2674aa81cf632550f18900b55c8758b63c85934e9533d338295fbe",
-          "page": 2492,
+          "page": 2495,
           "pages": 3
         },
         {
@@ -7908,17 +7919,6 @@
           "proofs": 5,
           "lines": 141,
           "sha256": "43eeccd2d1ac530ab8a4840f30412b56b9deb704b7367a78650f1c074a7db13f",
-          "page": 2495,
-          "pages": 3
-        },
-        {
-          "path": "SpanningTrees/Cut.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/23%20-%20Minimum%20Spanning%20Trees/SpanningTrees/Cut.lean",
-          "id": "m23-005",
-          "defs": 6,
-          "proofs": 5,
-          "lines": 111,
-          "sha256": "e01aa90bac4495ab07eaced2f00addf8eb8ce05fb726a05cb425dc3f943b86b6",
           "page": 2498,
           "pages": 3
         },
@@ -8293,6 +8293,17 @@
       "page": 2589,
       "modules": [
         {
+          "path": "ShortestPaths/BellmanEarly.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/24%20-%20Single-Source%20Shortest%20Paths/ShortestPaths/BellmanEarly.lean",
+          "id": "m24-010",
+          "defs": 1,
+          "proofs": 5,
+          "lines": 73,
+          "sha256": "4fd716e0ca54bc65bcd73e3746c9d94c78b93896c6ee602d46e6c58d8f1904bc",
+          "page": 2593,
+          "pages": 2
+        },
+        {
           "path": "ShortestPaths/Arbitrage.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/24%20-%20Single-Source%20Shortest%20Paths/ShortestPaths/Arbitrage.lean",
           "id": "m24-001",
@@ -8300,7 +8311,7 @@
           "proofs": 15,
           "lines": 318,
           "sha256": "6a251e8bff5d5dd9c0720888eaea6e94354edf102a232d8c24ee40c8c1d9a94a",
-          "page": 2593,
+          "page": 2595,
           "pages": 7
         },
         {
@@ -8311,7 +8322,7 @@
           "proofs": 5,
           "lines": 119,
           "sha256": "3372429ba7b29bc6dda80b8946a2467f8a8cb26fad7729d3f3f40f9cc8390478",
-          "page": 2600,
+          "page": 2602,
           "pages": 3
         },
         {
@@ -8322,7 +8333,7 @@
           "proofs": 11,
           "lines": 236,
           "sha256": "46148ae834090186b431290ebdd3e4309077f8bccbf9d9df7acfdbe9c1b99778",
-          "page": 2603,
+          "page": 2605,
           "pages": 5
         },
         {
@@ -8333,7 +8344,7 @@
           "proofs": 4,
           "lines": 98,
           "sha256": "4390fc513fd36a11d2ab66d7466b6bc967a8deb62610f6e4aacc267bc1b37fb1",
-          "page": 2608,
+          "page": 2610,
           "pages": 2
         },
         {
@@ -8344,7 +8355,7 @@
           "proofs": 17,
           "lines": 200,
           "sha256": "b8fbe659914a8a4bbd4f51062ae546331c6d50c08be15e853ac1c3ab818ae562",
-          "page": 2610,
+          "page": 2612,
           "pages": 4
         },
         {
@@ -8355,7 +8366,7 @@
           "proofs": 13,
           "lines": 157,
           "sha256": "fbab02ee6e00556ac72a64cbdc8f7287523220cad75c6df484a122b7a08e6219",
-          "page": 2614,
+          "page": 2616,
           "pages": 3
         },
         {
@@ -8366,7 +8377,7 @@
           "proofs": 20,
           "lines": 287,
           "sha256": "7f0932384188a415aefbb187c06e69a832550d80bf4c02fd266b7911d30d482a",
-          "page": 2617,
+          "page": 2619,
           "pages": 6
         },
         {
@@ -8377,7 +8388,7 @@
           "proofs": 6,
           "lines": 66,
           "sha256": "1cef6ee1db3384146cee809fb544e8f6e6a53f74ff1bb7e2c95cbeecd54b7a48",
-          "page": 2623,
+          "page": 2625,
           "pages": 2
         },
         {
@@ -8388,19 +8399,8 @@
           "proofs": 10,
           "lines": 169,
           "sha256": "b88860e2e90bb3d36755537348be94c16fc3460d563cffa41cccf9a31328bdcd",
-          "page": 2625,
+          "page": 2627,
           "pages": 4
-        },
-        {
-          "path": "ShortestPaths/BellmanEarly.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/24%20-%20Single-Source%20Shortest%20Paths/ShortestPaths/BellmanEarly.lean",
-          "id": "m24-010",
-          "defs": 1,
-          "proofs": 5,
-          "lines": 73,
-          "sha256": "4fd716e0ca54bc65bcd73e3746c9d94c78b93896c6ee602d46e6c58d8f1904bc",
-          "page": 2629,
-          "pages": 2
         },
         {
           "path": "ShortestPaths/BellmanWitness.lean",
@@ -8795,6 +8795,17 @@
       "page": 2747,
       "modules": [
         {
+          "path": "AllPairs/Floyd.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/25%20-%20All-Pairs%20Shortest%20Paths/AllPairs/Floyd.lean",
+          "id": "m25-007",
+          "defs": 16,
+          "proofs": 14,
+          "lines": 209,
+          "sha256": "34721494b822b06d4b16b319bb32250cda1d5d03a5d0005fb9586e6f89503f02",
+          "page": 2750,
+          "pages": 5
+        },
+        {
           "path": "AllPairs/Closure.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/25%20-%20All-Pairs%20Shortest%20Paths/AllPairs/Closure.lean",
           "id": "m25-001",
@@ -8802,7 +8813,7 @@
           "proofs": 9,
           "lines": 116,
           "sha256": "3a6b897fc788f9ffe3cb71e6dec07824fd114197eec3edb5c18f757c843c7a42",
-          "page": 2750,
+          "page": 2755,
           "pages": 3
         },
         {
@@ -8813,7 +8824,7 @@
           "proofs": 5,
           "lines": 87,
           "sha256": "bb7bc9b531adef8819517bfa0ac60e09e78387282398554665d21c104dffb311",
-          "page": 2753,
+          "page": 2758,
           "pages": 2
         },
         {
@@ -8824,7 +8835,7 @@
           "proofs": 11,
           "lines": 193,
           "sha256": "d92a6220692a5d141830e2ab8b56b0637cb458f409186f3d061e922b186ae080",
-          "page": 2755,
+          "page": 2760,
           "pages": 4
         },
         {
@@ -8835,7 +8846,7 @@
           "proofs": 3,
           "lines": 57,
           "sha256": "7b01e1dfe195956034471e117be0f84b43b3539e9a55abce21567896db561fe8",
-          "page": 2759,
+          "page": 2764,
           "pages": 2
         },
         {
@@ -8846,7 +8857,7 @@
           "proofs": 9,
           "lines": 146,
           "sha256": "dff6dfb8b1932d7d7069b0209f18ca9bba26b3f9bcae60135ac05f418a7ea3ac",
-          "page": 2761,
+          "page": 2766,
           "pages": 3
         },
         {
@@ -8857,19 +8868,8 @@
           "proofs": 15,
           "lines": 171,
           "sha256": "78e84c745260cbd7dddc73c798af106a5360722101841d974735e7892d608c09",
-          "page": 2764,
+          "page": 2769,
           "pages": 4
-        },
-        {
-          "path": "AllPairs/Floyd.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/25%20-%20All-Pairs%20Shortest%20Paths/AllPairs/Floyd.lean",
-          "id": "m25-007",
-          "defs": 16,
-          "proofs": 14,
-          "lines": 209,
-          "sha256": "34721494b822b06d4b16b319bb32250cda1d5d03a5d0005fb9586e6f89503f02",
-          "page": 2768,
-          "pages": 5
         },
         {
           "path": "AllPairs/FloydCycles.lean",
@@ -9480,6 +9480,17 @@
       "page": 2943,
       "modules": [
         {
+          "path": "Multithreaded/Schedule.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/27%20-%20Multithreaded%20Algorithms/Multithreaded/Schedule.lean",
+          "id": "m27-013",
+          "defs": 3,
+          "proofs": 17,
+          "lines": 222,
+          "sha256": "bb1fd1befa9bb3c8cf85d058dd05b362ac778e84b3ed6f966c440099eeb61934",
+          "page": 2946,
+          "pages": 5
+        },
+        {
           "path": "Multithreaded/Dynamics.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/27%20-%20Multithreaded%20Algorithms/Multithreaded/Dynamics.lean",
           "id": "m27-001",
@@ -9487,7 +9498,7 @@
           "proofs": 5,
           "lines": 80,
           "sha256": "fa24140ae64591e6e0cd4791e82eadf662d6edeb4813a210da39c63979949909",
-          "page": 2946,
+          "page": 2951,
           "pages": 2
         },
         {
@@ -9498,7 +9509,7 @@
           "proofs": 12,
           "lines": 191,
           "sha256": "98639dfe0c8e225b51bf5b12017e9f89186defed7ed2818418abc7214c9f5774",
-          "page": 2948,
+          "page": 2953,
           "pages": 4
         },
         {
@@ -9509,7 +9520,7 @@
           "proofs": 10,
           "lines": 113,
           "sha256": "2e0ece2eb91a49c8c6ae6de3b904b6a2756eac600f79bf8d1fa7b5a84e71f4b1",
-          "page": 2952,
+          "page": 2957,
           "pages": 3
         },
         {
@@ -9520,7 +9531,7 @@
           "proofs": 4,
           "lines": 64,
           "sha256": "33a91005363e6dd646d14ddc013fe9d38d824b19e67515bf75cb722b4ebb55a6",
-          "page": 2955,
+          "page": 2960,
           "pages": 2
         },
         {
@@ -9531,7 +9542,7 @@
           "proofs": 8,
           "lines": 155,
           "sha256": "f3de8134c6a1b47cf73e980a9695fac54733525c94f0857dee043fd222ca96d2",
-          "page": 2957,
+          "page": 2962,
           "pages": 4
         },
         {
@@ -9542,7 +9553,7 @@
           "proofs": 10,
           "lines": 112,
           "sha256": "35ad9071c5641681e718d0dbd12cffcea0af9bdb88e21dc899a2e887c3d54173",
-          "page": 2961,
+          "page": 2966,
           "pages": 3
         },
         {
@@ -9553,7 +9564,7 @@
           "proofs": 4,
           "lines": 84,
           "sha256": "2714461c55a2f91e0e6fb6cd17baeb7fc97fdde16dd67ef82bdea918811709c6",
-          "page": 2964,
+          "page": 2969,
           "pages": 2
         },
         {
@@ -9564,7 +9575,7 @@
           "proofs": 3,
           "lines": 90,
           "sha256": "ee3c7cb54be41e7decbc8e4b22477725992c9d14b40ed515fb160adb1a288f13",
-          "page": 2966,
+          "page": 2971,
           "pages": 2
         },
         {
@@ -9575,7 +9586,7 @@
           "proofs": 12,
           "lines": 232,
           "sha256": "35da246f9a4aede1e92ef39e7605a80e9d33ab32a59b6a2ea377cf727733da42",
-          "page": 2968,
+          "page": 2973,
           "pages": 5
         },
         {
@@ -9586,7 +9597,7 @@
           "proofs": 1,
           "lines": 104,
           "sha256": "4cb73fde50efec477f49ff1f9d636c242c97e7ba66c6de16799063cf651bbdff",
-          "page": 2973,
+          "page": 2978,
           "pages": 2
         },
         {
@@ -9597,7 +9608,7 @@
           "proofs": 2,
           "lines": 36,
           "sha256": "17ffeded468c761634c9c576d2f70122773de3746472ca59b255c5c2d0536dc1",
-          "page": 2975,
+          "page": 2980,
           "pages": 1
         },
         {
@@ -9608,19 +9619,8 @@
           "proofs": 11,
           "lines": 188,
           "sha256": "eaf5ed6fbbcbc67d05894167dd0766ec786f7bd20c67388d9fd1748f709c651e",
-          "page": 2976,
+          "page": 2981,
           "pages": 4
-        },
-        {
-          "path": "Multithreaded/Schedule.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/27%20-%20Multithreaded%20Algorithms/Multithreaded/Schedule.lean",
-          "id": "m27-013",
-          "defs": 3,
-          "proofs": 17,
-          "lines": 222,
-          "sha256": "bb1fd1befa9bb3c8cf85d058dd05b362ac778e84b3ed6f966c440099eeb61934",
-          "page": 2980,
-          "pages": 5
         },
         {
           "path": "Multithreaded/Stencil.lean",
@@ -9908,6 +9908,17 @@
       "page": 3033,
       "modules": [
         {
+          "path": "PolynomialFFT/Radix.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/30%20-%20Polynomials%20and%20the%20FFT/PolynomialFFT/Radix.lean",
+          "id": "m30-006",
+          "defs": 17,
+          "proofs": 32,
+          "lines": 445,
+          "sha256": "ea0d96919a32846783723bb7222099e2c2f49f5b749c824b3963521c33788300",
+          "page": 3036,
+          "pages": 9
+        },
+        {
           "path": "PolynomialFFT/DFT.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/30%20-%20Polynomials%20and%20the%20FFT/PolynomialFFT/DFT.lean",
           "id": "m30-001",
@@ -9915,7 +9926,7 @@
           "proofs": 0,
           "lines": 10,
           "sha256": "520decf65c45945b0e7fb6c8b4e4ea51c60d98733e95577df7119f634a1f3e76",
-          "page": 3036,
+          "page": 3045,
           "pages": 1
         },
         {
@@ -9926,7 +9937,7 @@
           "proofs": 9,
           "lines": 77,
           "sha256": "ce284c17b656aec996c4d4c6e6b46ae76b48e53e5f48d841dff34c362c677fc9",
-          "page": 3037,
+          "page": 3046,
           "pages": 2
         },
         {
@@ -9937,7 +9948,7 @@
           "proofs": 2,
           "lines": 42,
           "sha256": "1eacef51d5c125849d2d3dd87f42c974f8fc846cfa55a2ab79318c521af07d5e",
-          "page": 3039,
+          "page": 3048,
           "pages": 1
         },
         {
@@ -9948,7 +9959,7 @@
           "proofs": 3,
           "lines": 65,
           "sha256": "0774ad05527d6aa4511177fd368cd9b6ced0e2d03a41338a19a1477910224281",
-          "page": 3040,
+          "page": 3049,
           "pages": 2
         },
         {
@@ -9959,19 +9970,8 @@
           "proofs": 3,
           "lines": 37,
           "sha256": "fe99c8ba346f3d1ccf2a3fa224cd18e63ff90b0bc606d205e9440422349a817a",
-          "page": 3042,
+          "page": 3051,
           "pages": 1
-        },
-        {
-          "path": "PolynomialFFT/Radix.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/30%20-%20Polynomials%20and%20the%20FFT/PolynomialFFT/Radix.lean",
-          "id": "m30-006",
-          "defs": 17,
-          "proofs": 32,
-          "lines": 445,
-          "sha256": "ea0d96919a32846783723bb7222099e2c2f49f5b749c824b3963521c33788300",
-          "page": 3043,
-          "pages": 9
         },
         {
           "path": "PolynomialFFT/BitReverse.lean",
@@ -10146,6 +10146,17 @@
       "page": 3088,
       "modules": [
         {
+          "path": "NumberTheoryAlgorithms/Fibonacci.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/31%20-%20Number-Theoretic%20Algorithms/NumberTheoryAlgorithms/Fibonacci.lean",
+          "id": "m31-008",
+          "defs": 6,
+          "proofs": 7,
+          "lines": 100,
+          "sha256": "b0dfbdf8ff98879f303aea2163e2b3678f42c9a4090c47fa1cb3292e1e9cf682",
+          "page": 3091,
+          "pages": 2
+        },
+        {
           "path": "NumberTheoryAlgorithms/Euclid.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/31%20-%20Number-Theoretic%20Algorithms/NumberTheoryAlgorithms/Euclid.lean",
           "id": "m31-001",
@@ -10153,7 +10164,7 @@
           "proofs": 4,
           "lines": 76,
           "sha256": "a904addc481ba951ff7c147c247f738fc82387d967c1d684f2026a4587859c4c",
-          "page": 3091,
+          "page": 3093,
           "pages": 2
         },
         {
@@ -10164,7 +10175,7 @@
           "proofs": 7,
           "lines": 126,
           "sha256": "d0b7e4d99b5522994fdef44cb9664684d5726ae73ac54fcf4b3c8f71d89caed2",
-          "page": 3093,
+          "page": 3095,
           "pages": 3
         },
         {
@@ -10175,7 +10186,7 @@
           "proofs": 11,
           "lines": 182,
           "sha256": "7ca2818a049ffdb754c374698e07d29fd4cdaaf65e040dbe245cd59fdc13a7f9",
-          "page": 3096,
+          "page": 3098,
           "pages": 4
         },
         {
@@ -10186,7 +10197,7 @@
           "proofs": 7,
           "lines": 164,
           "sha256": "fea4e7679edeb4b178c1a320b7b9a60d9a59fbb3176077481977ae86958be6f0",
-          "page": 3100,
+          "page": 3102,
           "pages": 4
         },
         {
@@ -10197,7 +10208,7 @@
           "proofs": 14,
           "lines": 113,
           "sha256": "3561ce0afab066733bb4f0513396da79c43ed2a3d3d9929a049a310802747d1e",
-          "page": 3104,
+          "page": 3106,
           "pages": 3
         },
         {
@@ -10208,7 +10219,7 @@
           "proofs": 3,
           "lines": 94,
           "sha256": "51b830d0b30d0d0c3b7670ea7686478f135d63bf4cfe9c4f3892df6351c64b8d",
-          "page": 3107,
+          "page": 3109,
           "pages": 2
         },
         {
@@ -10219,19 +10230,8 @@
           "proofs": 11,
           "lines": 168,
           "sha256": "2d596f7a98463d33753f5bc08df1c4b09b52107b6d123a2330ecf9025df78507",
-          "page": 3109,
+          "page": 3111,
           "pages": 4
-        },
-        {
-          "path": "NumberTheoryAlgorithms/Fibonacci.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/31%20-%20Number-Theoretic%20Algorithms/NumberTheoryAlgorithms/Fibonacci.lean",
-          "id": "m31-008",
-          "defs": 6,
-          "proofs": 7,
-          "lines": 100,
-          "sha256": "b0dfbdf8ff98879f303aea2163e2b3678f42c9a4090c47fa1cb3292e1e9cf682",
-          "page": 3113,
-          "pages": 2
         },
         {
           "path": "NumberTheoryAlgorithms/GCDList.lean",
@@ -10351,6 +10351,17 @@
       "page": 3144,
       "modules": [
         {
+          "path": "StringMatching/KMPMatch.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/32%20-%20String%20Matching/StringMatching/KMPMatch.lean",
+          "id": "m32-014",
+          "defs": 3,
+          "proofs": 8,
+          "lines": 192,
+          "sha256": "712c7a75a61a43bc0a04da5225d16835d2b420647649df1b954b364cc0b9d219",
+          "page": 3148,
+          "pages": 4
+        },
+        {
           "path": "StringMatching/Automata.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/32%20-%20String%20Matching/StringMatching/Automata.lean",
           "id": "m32-001",
@@ -10358,7 +10369,7 @@
           "proofs": 16,
           "lines": 150,
           "sha256": "3a88619586680e7c1331851433e0fff51024cdbe4240eb1ee64af956af271558",
-          "page": 3148,
+          "page": 3152,
           "pages": 3
         },
         {
@@ -10369,7 +10380,7 @@
           "proofs": 9,
           "lines": 123,
           "sha256": "3f3af321bebdb1f4eea6acf699262849b98943abe96f5800b42e3900635ee032",
-          "page": 3151,
+          "page": 3155,
           "pages": 3
         },
         {
@@ -10380,7 +10391,7 @@
           "proofs": 6,
           "lines": 162,
           "sha256": "604fe2592e6f619e7550b58363e78ffcedb789c8a3ed135489b535efe356904b",
-          "page": 3154,
+          "page": 3158,
           "pages": 4
         },
         {
@@ -10391,7 +10402,7 @@
           "proofs": 6,
           "lines": 103,
           "sha256": "9d296769397e9a528e4bd75c4fbafe35738fdd636f801d5188acc837d630e972",
-          "page": 3158,
+          "page": 3162,
           "pages": 2
         },
         {
@@ -10402,7 +10413,7 @@
           "proofs": 6,
           "lines": 97,
           "sha256": "e19bb4809e3fff361370817f9d11a10252f674938769e1958e58048d8ec40ef6",
-          "page": 3160,
+          "page": 3164,
           "pages": 2
         },
         {
@@ -10413,7 +10424,7 @@
           "proofs": 5,
           "lines": 112,
           "sha256": "4accce820f3dc21241d485e9a0b9c62e9ee6b35edefbf8253a601c2a6ca6807f",
-          "page": 3162,
+          "page": 3166,
           "pages": 3
         },
         {
@@ -10424,7 +10435,7 @@
           "proofs": 6,
           "lines": 101,
           "sha256": "e120484d5f50900641ba7fbf41dbb53aa5fc969b62c57d150a7d70c0b42d8005",
-          "page": 3165,
+          "page": 3169,
           "pages": 2
         },
         {
@@ -10435,7 +10446,7 @@
           "proofs": 11,
           "lines": 154,
           "sha256": "6cad6ea3f3cad690120ac762685a94bbbe5bf720128ffdf722e0614cf478ba4b",
-          "page": 3167,
+          "page": 3171,
           "pages": 4
         },
         {
@@ -10446,7 +10457,7 @@
           "proofs": 3,
           "lines": 61,
           "sha256": "be84724e0cfb3b44efe54e2b9cbfd4f37d671943c06efed7dc1c0d4f0666b340",
-          "page": 3171,
+          "page": 3175,
           "pages": 2
         },
         {
@@ -10457,7 +10468,7 @@
           "proofs": 10,
           "lines": 125,
           "sha256": "d31c11ea8e6f685090f0d9efaadcbef7ea051838eaed7d0c90cecb6745dff2b7",
-          "page": 3173,
+          "page": 3177,
           "pages": 3
         },
         {
@@ -10468,7 +10479,7 @@
           "proofs": 10,
           "lines": 223,
           "sha256": "79af65b38f70f1d477f7117dda3d487884257a276a781a5094d327cdfceb815e",
-          "page": 3176,
+          "page": 3180,
           "pages": 5
         },
         {
@@ -10479,7 +10490,7 @@
           "proofs": 16,
           "lines": 248,
           "sha256": "d0374ae3a724ae1b2422be84f8784f0ae37fa5191324c914571d9a50a71cf0a1",
-          "page": 3181,
+          "page": 3185,
           "pages": 5
         },
         {
@@ -10490,19 +10501,8 @@
           "proofs": 9,
           "lines": 135,
           "sha256": "00eb884d5e005733b84c7276fc9d5636b0e34950775802049ee3fb5b1d7c4941",
-          "page": 3186,
+          "page": 3190,
           "pages": 3
-        },
-        {
-          "path": "StringMatching/KMPMatch.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/32%20-%20String%20Matching/StringMatching/KMPMatch.lean",
-          "id": "m32-014",
-          "defs": 3,
-          "proofs": 8,
-          "lines": 192,
-          "sha256": "712c7a75a61a43bc0a04da5225d16835d2b420647649df1b954b364cc0b9d219",
-          "page": 3189,
-          "pages": 4
         },
         {
           "path": "StringMatching/KMPExercises.lean",
@@ -10666,6 +10666,17 @@
       "page": 3238,
       "modules": [
         {
+          "path": "ComputationalGeometry/Segments.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/33%20-%20Computational%20Geometry/ComputationalGeometry/Segments.lean",
+          "id": "m33-013",
+          "defs": 7,
+          "proofs": 24,
+          "lines": 323,
+          "sha256": "b0745e32cddaccc86fe9d10d71c954de33ade06b24cabd9958dbff5c1bb45770",
+          "page": 3242,
+          "pages": 7
+        },
+        {
           "path": "ComputationalGeometry/Core.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/33%20-%20Computational%20Geometry/ComputationalGeometry/Core.lean",
           "id": "m33-001",
@@ -10673,7 +10684,7 @@
           "proofs": 6,
           "lines": 33,
           "sha256": "50ab11a7f1e4da359f3663d3a1164443599f25982905b5cc4fae56f2fa68a1fb",
-          "page": 3242,
+          "page": 3249,
           "pages": 1
         },
         {
@@ -10684,7 +10695,7 @@
           "proofs": 4,
           "lines": 46,
           "sha256": "9e7e090b9c99cba287805cbfe49f8c99edb131907ddccbc46c650d48c304021e",
-          "page": 3243,
+          "page": 3250,
           "pages": 1
         },
         {
@@ -10695,7 +10706,7 @@
           "proofs": 8,
           "lines": 228,
           "sha256": "cc338be64341a4ebe242399ab41305a88d694fe8c54516670297ecc84ba942c7",
-          "page": 3244,
+          "page": 3251,
           "pages": 5
         },
         {
@@ -10706,7 +10717,7 @@
           "proofs": 10,
           "lines": 138,
           "sha256": "194e8371e996d37ed4ba1ae481d5f75f1997390c4a660824111dc8e3cba42f13",
-          "page": 3249,
+          "page": 3256,
           "pages": 3
         },
         {
@@ -10717,7 +10728,7 @@
           "proofs": 4,
           "lines": 74,
           "sha256": "2e5be0e00e534bf6a9b7682ab37c2ea435fd6d71be17eb7c156b4f74f573341c",
-          "page": 3252,
+          "page": 3259,
           "pages": 2
         },
         {
@@ -10728,7 +10739,7 @@
           "proofs": 5,
           "lines": 108,
           "sha256": "a3284d82d2873060739cfa1ef98ff1525bef6366603470e136e21522d192af2b",
-          "page": 3254,
+          "page": 3261,
           "pages": 3
         },
         {
@@ -10739,7 +10750,7 @@
           "proofs": 14,
           "lines": 238,
           "sha256": "3bc76cc656acadbb9c232e824a344c277737aa6b1917cda2e381406a9c464c8c",
-          "page": 3257,
+          "page": 3264,
           "pages": 5
         },
         {
@@ -10750,7 +10761,7 @@
           "proofs": 6,
           "lines": 119,
           "sha256": "8dc2deab1820fb78d32c04ce814cda90d04ff11030479b0e25d071f2199742ae",
-          "page": 3262,
+          "page": 3269,
           "pages": 3
         },
         {
@@ -10761,7 +10772,7 @@
           "proofs": 6,
           "lines": 134,
           "sha256": "08c527be3f0a27435368da1b8004b6158d0095459ac8bc4a35d4c518222d625f",
-          "page": 3265,
+          "page": 3272,
           "pages": 3
         },
         {
@@ -10772,7 +10783,7 @@
           "proofs": 2,
           "lines": 25,
           "sha256": "057eb45d7baf8bf0a424e86a8ba139a9871322da19887ef652acd8cd449d5439",
-          "page": 3268,
+          "page": 3275,
           "pages": 1
         },
         {
@@ -10783,7 +10794,7 @@
           "proofs": 6,
           "lines": 168,
           "sha256": "9884c36be59bd47fbd53bcb174130b6a05270db410ef7f916eee38d40dbb2437",
-          "page": 3269,
+          "page": 3276,
           "pages": 4
         },
         {
@@ -10794,19 +10805,8 @@
           "proofs": 19,
           "lines": 186,
           "sha256": "48e6ed64604f4d134431b78cb05aac53442d10d4d0cce8aa12d1cc4f44b00f60",
-          "page": 3273,
+          "page": 3280,
           "pages": 4
-        },
-        {
-          "path": "ComputationalGeometry/Segments.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/33%20-%20Computational%20Geometry/ComputationalGeometry/Segments.lean",
-          "id": "m33-013",
-          "defs": 7,
-          "proofs": 24,
-          "lines": 323,
-          "sha256": "b0745e32cddaccc86fe9d10d71c954de33ade06b24cabd9958dbff5c1bb45770",
-          "page": 3277,
-          "pages": 7
         },
         {
           "path": "ComputationalGeometry/SegmentExercises.lean",
@@ -11102,6 +11102,17 @@
       "page": 3376,
       "modules": [
         {
+          "path": "NPCompleteness/GraphReductions.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/34%20-%20NP-Completeness/NPCompleteness/GraphReductions.lean",
+          "id": "m34-010",
+          "defs": 7,
+          "proofs": 4,
+          "lines": 145,
+          "sha256": "0a215270d8652ecee20c05f7bf6bf1c1e7958f124d1e9f4215a1684fe72fd658",
+          "page": 3379,
+          "pages": 3
+        },
+        {
           "path": "NPCompleteness/Circuit.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/34%20-%20NP-Completeness/NPCompleteness/Circuit.lean",
           "id": "m34-001",
@@ -11109,7 +11120,7 @@
           "proofs": 8,
           "lines": 128,
           "sha256": "819a6b53d1686f7938f35a9b1c314bbb7ad7886a026fe0597631275eea928667",
-          "page": 3379,
+          "page": 3382,
           "pages": 3
         },
         {
@@ -11120,7 +11131,7 @@
           "proofs": 14,
           "lines": 155,
           "sha256": "740179757c6545a3c77e09e6febfbcf3e682aac6f3cf7b5e11354bb50d370a88",
-          "page": 3382,
+          "page": 3385,
           "pages": 4
         },
         {
@@ -11131,7 +11142,7 @@
           "proofs": 12,
           "lines": 134,
           "sha256": "c623f9c2adf357cb90ee82355428f27fcf479cc31c8549fdabfebd6dbeb8be96",
-          "page": 3386,
+          "page": 3389,
           "pages": 3
         },
         {
@@ -11142,7 +11153,7 @@
           "proofs": 17,
           "lines": 260,
           "sha256": "6077adac89a9fa4b3c0c68bca9310e3f022267da1c8be05997174a9de96aba7a",
-          "page": 3389,
+          "page": 3392,
           "pages": 6
         },
         {
@@ -11153,7 +11164,7 @@
           "proofs": 15,
           "lines": 159,
           "sha256": "db4b3e0dfa9b453c73f0edf09ab9aef39e56c6f680d0ccf7660341751fe9fc7e",
-          "page": 3395,
+          "page": 3398,
           "pages": 4
         },
         {
@@ -11164,7 +11175,7 @@
           "proofs": 2,
           "lines": 71,
           "sha256": "02efcfaddbb73c9e634e92d692b2a6489cd64e83a196242e21ae51bdd6b5e5ea",
-          "page": 3399,
+          "page": 3402,
           "pages": 2
         },
         {
@@ -11175,7 +11186,7 @@
           "proofs": 29,
           "lines": 312,
           "sha256": "a4621b3b377a85131f363f0827178bc742366a23f6f1c30c4e410c0a3b98d8a8",
-          "page": 3401,
+          "page": 3404,
           "pages": 7
         },
         {
@@ -11186,7 +11197,7 @@
           "proofs": 7,
           "lines": 91,
           "sha256": "758d3e07d8a665c367ded9029a9844fd2bc10a42abf016e5f70c69029cc21880",
-          "page": 3408,
+          "page": 3411,
           "pages": 2
         },
         {
@@ -11197,17 +11208,6 @@
           "proofs": 5,
           "lines": 115,
           "sha256": "92a745837046d9c8df75470eae6ab9de9ae10ff07f715364dc13a4504bb92eee",
-          "page": 3410,
-          "pages": 3
-        },
-        {
-          "path": "NPCompleteness/GraphReductions.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/34%20-%20NP-Completeness/NPCompleteness/GraphReductions.lean",
-          "id": "m34-010",
-          "defs": 7,
-          "proofs": 4,
-          "lines": 145,
-          "sha256": "0a215270d8652ecee20c05f7bf6bf1c1e7958f124d1e9f4215a1684fe72fd658",
           "page": 3413,
           "pages": 3
         },
@@ -11296,6 +11296,17 @@
       "page": 3430,
       "modules": [
         {
+          "path": "ApproximationAlgorithms/VertexCover.lean",
+          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/35%20-%20Approximation%20Algorithms/ApproximationAlgorithms/VertexCover.lean",
+          "id": "m35-016",
+          "defs": 8,
+          "proofs": 12,
+          "lines": 178,
+          "sha256": "1c4afa2effaa82a7efc90fd02e2c5580a469814a5451f3538b5c385d1e5dce0e",
+          "page": 3433,
+          "pages": 4
+        },
+        {
           "path": "ApproximationAlgorithms/BinPacking.lean",
           "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/35%20-%20Approximation%20Algorithms/ApproximationAlgorithms/BinPacking.lean",
           "id": "m35-001",
@@ -11303,7 +11314,7 @@
           "proofs": 12,
           "lines": 203,
           "sha256": "2469cc96c4eba89ddd29d68d28bf0c733d048a6be255503c79aa1f0a96b9b6f4",
-          "page": 3433,
+          "page": 3437,
           "pages": 4
         },
         {
@@ -11314,7 +11325,7 @@
           "proofs": 16,
           "lines": 338,
           "sha256": "3e9e89ff441faba11d3fb6bb5f856bd68b58d63b7be41ee36add4c4b80125d8b",
-          "page": 3437,
+          "page": 3441,
           "pages": 7
         },
         {
@@ -11325,7 +11336,7 @@
           "proofs": 8,
           "lines": 148,
           "sha256": "b15901c3097185535e8ad8ee6d2b99fadc39397e24149025e99fdf4748c64910",
-          "page": 3444,
+          "page": 3448,
           "pages": 3
         },
         {
@@ -11336,7 +11347,7 @@
           "proofs": 19,
           "lines": 340,
           "sha256": "531561afa4083ff80492bcb54ecd111c212c9c3e5960c30739fd364d876f0239",
-          "page": 3447,
+          "page": 3451,
           "pages": 7
         },
         {
@@ -11347,7 +11358,7 @@
           "proofs": 3,
           "lines": 45,
           "sha256": "586e5be7daecba7d9972799aff540e485c45f4be37cd0d42c1a87ba338c4a3ee",
-          "page": 3454,
+          "page": 3458,
           "pages": 1
         },
         {
@@ -11358,7 +11369,7 @@
           "proofs": 17,
           "lines": 353,
           "sha256": "2a4f756ce33f0468335374b77506046b6ea58fda4bdf1a3e800b47232699de64",
-          "page": 3455,
+          "page": 3459,
           "pages": 7
         },
         {
@@ -11369,7 +11380,7 @@
           "proofs": 4,
           "lines": 108,
           "sha256": "4a4aef47bd01a64d67f95f4de3aeb10356f90d6806f53cb1f5c50b8872122258",
-          "page": 3462,
+          "page": 3466,
           "pages": 3
         },
         {
@@ -11380,7 +11391,7 @@
           "proofs": 23,
           "lines": 360,
           "sha256": "bd612ddcca1a4daf7cfa6c5e24c5ed7bd5b030dc43bdd7ca28b5c60beb65db04",
-          "page": 3465,
+          "page": 3469,
           "pages": 7
         },
         {
@@ -11391,7 +11402,7 @@
           "proofs": 8,
           "lines": 206,
           "sha256": "317a9085b70b7a59498e18402302f73ee65a58190e3077658e598dd0095c7be1",
-          "page": 3472,
+          "page": 3476,
           "pages": 5
         },
         {
@@ -11402,7 +11413,7 @@
           "proofs": 14,
           "lines": 228,
           "sha256": "254ad672b040660b4f18a23c1d9b8c963a611daca4f44862e88b2b222bc21ceb",
-          "page": 3477,
+          "page": 3481,
           "pages": 5
         },
         {
@@ -11413,7 +11424,7 @@
           "proofs": 15,
           "lines": 183,
           "sha256": "0c8c8bbf5a6639b9c00f9558f11bafda608b48fe0399d0dab02cfc3459dab1c1",
-          "page": 3482,
+          "page": 3486,
           "pages": 4
         },
         {
@@ -11424,7 +11435,7 @@
           "proofs": 4,
           "lines": 73,
           "sha256": "b6722431fc444eba7f50df018296be720a590b0bbe73cdc6546000d1097bd33e",
-          "page": 3486,
+          "page": 3490,
           "pages": 2
         },
         {
@@ -11435,7 +11446,7 @@
           "proofs": 8,
           "lines": 151,
           "sha256": "11fb52a7a5b756781ff22b86371d8636ace71add5fb2694132230dce9967d8ba",
-          "page": 3488,
+          "page": 3492,
           "pages": 4
         },
         {
@@ -11446,7 +11457,7 @@
           "proofs": 5,
           "lines": 69,
           "sha256": "c4fb24a1a67deddf26aa552363986095533f43496f6d015d851d8ff8ec32450c",
-          "page": 3492,
+          "page": 3496,
           "pages": 2
         },
         {
@@ -11457,19 +11468,8 @@
           "proofs": 7,
           "lines": 121,
           "sha256": "210a4aa4f6a989948f0882ca696d8fe6020b2774d64f99e37885e694304194db",
-          "page": 3494,
+          "page": 3498,
           "pages": 3
-        },
-        {
-          "path": "ApproximationAlgorithms/VertexCover.lean",
-          "url": "https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/35%20-%20Approximation%20Algorithms/ApproximationAlgorithms/VertexCover.lean",
-          "id": "m35-016",
-          "defs": 8,
-          "proofs": 12,
-          "lines": 178,
-          "sha256": "1c4afa2effaa82a7efc90fd02e2c5580a469814a5451f3538b5c385d1e5dce0e",
-          "page": 3497,
-          "pages": 4
         },
         {
           "path": "ApproximationAlgorithms/VertexCoverIndexed.lean",

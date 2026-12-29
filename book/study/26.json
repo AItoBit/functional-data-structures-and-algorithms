@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use finite sums and directed arcs. Reversing an arc gives a separate entry, with its own capacity. Flow values belong to an ordered additive commutative group, so differences make sense.",
+  "representation": "Two matrices c and f give the capacity and flow from u to v. A missing arc has zero capacity. At vertex u, net sums f(u,v) - f(v,u) over all v. The value of the flow is net at the source s.",
+  "specification": "Given a feasible flow and a set S containing s and excluding the sink t, check whether every outgoing arc is saturated and every incoming arc carries zero. Success certifies the flow value, maximality of the flow and minimality of the cut.",
+  "pseudocode": "check 0 <= f <= c entry by entry\ncheck net(u) = 0 for u outside {s,t}\ncheck s in S and t outside S\nfor u in S and v outside S:\n    check f(u,v) = c(u,v) and f(v,u) = 0\nreturn the sum of capacities leaving S",
+  "trace": "Use arcs s to A, A to t and s to t with capacities 5, 3 and 2. Send 3, 3 and 2 respectively. The set {s} fails the saturation test on the first arc. For {s,A}, the two outward contributions are 3 and 2 and both reverse entries vanish. The certificate returns 5.",
+  "invariant": "When adding net outflows over S, each internal arc contributes twice with opposite signs. Only the signed flow across the boundary survives.",
+  "proof": "For any feasible flow and any terminal cut, exchange the two finite summations over internal arcs to cancel their contributions. Conservation makes every net term in the set vanish except the source term. Thus the flow value equals outward flow minus inward flow. Each outward entry is bounded by its capacity and each inward entry is nonnegative. This bounds every feasible flow by every terminal cut. For the supplied pair, saturation and zero reverse flow give equality term by term. Applying the bound to a competing flow and this cut proves maximality. Applying it to this flow and a competing cut proves minimality.",
+  "cost": "With n vertices and k of them inside the cut, checking saturation and reverse flow examines k(n - k) ordered pairs. Checking feasibility separately can involve all n^2 entries.",
+  "limits": "An unsuccessful check rules out this certificate. A different cut may still prove that the same flow is optimal.",
+  "hint": "Keep the ledger at A fixed. Compare the two capacities along the branch through B, then draw the boundary just before the sink."
+}

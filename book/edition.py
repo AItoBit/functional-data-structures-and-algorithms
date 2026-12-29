@@ -14,6 +14,8 @@ from reportlab import rl_config
 import library
 import full_reader
 import print_source
+import study
+import guide
 
 rl_config.useA85 = 0
 
@@ -109,6 +111,7 @@ class Print:
         self.c.setAuthor("AItoBit")
         self.c.setSubject("35 chapters with the algorithms and Lean proofs from all 1,026 source files")
         self.c.setCreator("Verso and ReportLab")
+        self.c.setKeywords("Lean 4, Mathlib, functional algorithms, data structures, source atlas")
         self.on = True
         self.pg = 0
 
@@ -195,12 +198,14 @@ class Print:
         self.start('cover',TITLE)
         self.rect(0,0,W,H,NAVY)
         self.txt(M,60,'AItoBit','Bold',17,WHITE)
-        self.txt(W-M,59,'EXPANDED EDITION     /     35 CHAPTERS','Bold',9,MINT,'right')
+        self.txt(W-M,59,'SOURCE ATLAS     /     35 CHAPTERS','Bold',9,MINT,'right')
         self.rule(80,color='#466171')
         for i,s in enumerate(['Functional Data','Structures and','Algorithms']):
             self.txt(M-3,158+i*55,s,'Bold',48,WHITE)
         self.txt(M-2,323,'in Lean 4','Bold',48,MINT)
         self.txt(M,374,'Implementations and proofs from 1,026 Lean files','Body',15.2,WHITE)
+        self.txt(M,400,study.DATE+'    /    Selective CLRS coverage    /    Verification report  >','Sans',10,MINT)
+        self.jump(study.CHECKS,M,382,TW,26)
         # Every coloured path tracks a single key through a stable merge sort.
         values=[7,3,8,1,5,3,6,2]
         orders=[]
@@ -221,7 +226,8 @@ class Print:
                 x,y=xs[j],ys[row]
                 self.c.setFillColor(HexColor(GOLD if values[i]==3 else MINT if row==3 else '#25495C'))
                 self.c.circle(x,H-y,16,fill=1,stroke=0)
-                self.txt(x,y+4.8,str(values[i]),'Bold',14,NAVY if values[i]==3 or row==3 else WHITE,'center')
+                record = {1:'3a',5:'3b'}.get(i, str(values[i]))
+                self.txt(x,y+4.8,record,'Bold',13,NAVY if values[i]==3 or row==3 else WHITE,'center')
         self.rule(735,color='#466171')
         self.txt(M,762,'Stable merge sort preserves both copies of 3 in order.','Sans',10.5,WHITE)
         self.txt(W-M,762,'CONTENTS  >','Bold',9,MINT,'right')
@@ -300,7 +306,7 @@ class Print:
             y=self.para(d['exampleTitle'],y+18,15.3,1.21,'Bold',NAVY)
             for p in d['example']:
                 y=self.para(p,y+10,s)
-            return self.code(y+17,d['lean'],'CHECKED EXAMPLE     /     LEAN 4')
+            return self.code(y+17,d['lean'],d['checked'].upper()+'     /     LEAN 4')
         self.fit(first)
         self.c.showPage()
         self.start(f'p{n}',d['proofTitle'],d['topic'],1)
@@ -429,5 +435,11 @@ def save_index(chapters,modules,total):
 
 if __name__=='__main__':
     intro,chapters,modules=read_book()
+    study.attach(chapters,modules)
+    guide.build(chapters, Print, OUT/'StudyGuide.pdf')
+    # Keep Verso's stable module IDs. The two portable editions lead with
+    # the featured file, then resume the original dependency order.
+    for d in chapters:
+        modules[d['n']].sort(key=lambda m: m['path'] != d['featured'])
     full_reader.build(intro,chapters,modules,OUT/'index.html')
     Print(OUT/'Algorithms.pdf').render(intro,chapters,modules)

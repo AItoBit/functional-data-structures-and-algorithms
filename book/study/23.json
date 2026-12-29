@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A spanning tree connects all vertices and has a unique simple path between each pair. A cut divides the vertices into two sides. An edge crosses when its endpoints lie on opposite sides.",
+  "representation": "The finite set G contains edge identities. Each identity has two undirected endpoints and an integer weight, so parallel edges can remain distinct. The weight of a tree is the sum of the weights of its edges.",
+  "specification": "Assume the current choices A belong to a minimum spanning tree T. Take a cut respected by A, meaning no chosen edge crosses. Any edge e of least weight among the crossing edges of G is safe to add. Some minimum spanning tree contains A together with e.",
+  "pseudocode": "witness(T, e, cut)\n  if e belongs to T then return T\n  find the path in T between the endpoints of e\n  choose an edge f on this path crossing the cut\n  return (T without f) together with e",
+  "trace": "Take edges AB and CD of weight 1, AC and BC of weight 3, and BD of weight 5. The tree {AB, CD, AC} costs 5, attaining the minimum possible sum of three edge weights. Keep AB and CD and separate {A, B} from {C, D}. To include BC, follow B, A, C in the tree. Remove the crossing edge AC and insert BC. The result still costs 5.",
+  "invariant": "At least one optimal tree contains every choice made so far. Its identity may change at each step. The witness procedure describes the proof, so a greedy implementation need never know T.",
+  "proof": "If e already belongs to T, the given tree suffices. Otherwise the simple path in T between the endpoints of e must cross the cut somewhere. Pick such an edge f. Removing f splits the tree into two components, separating the endpoints of e. Inserting e reconnects them without creating a cycle. The resulting tree uses only graph edges. Since the cut respects A, f cannot be in A, so all earlier choices survive. Lightness gives weight(e) ≤ weight(f). The new tree therefore costs at most T, which itself costs at most every competing spanning tree. This proves both optimality and the required containment.",
+  "cost": "The argument uses a single exchange to establish safety. Finding a light edge or maintaining components requires separate work.",
+  "limits": "Ties can make several edges safe individually. The theorem supplies no guarantee that all of them coexist in one optimal tree.",
+  "hint": "Give any tree containing BC the two cheapest possible remaining edges. Compare that lower bound with a concrete tree using AC."
+}

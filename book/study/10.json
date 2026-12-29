@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A first-in, first-out queue removes the earliest item still present. A deque supports insertion and removal at either end. Both can be described by the list of items a client would read.",
+  "representation": "A queue stores a cell function and two indices below n. The head names the first live cell when the queue is nonempty. The tail names the next write position. To advance, add one and wrap n back to zero.",
+  "specification": "Assume both indices are valid and advancing the tail misses the head. Enqueuing x must succeed with valid indices. Reading the new queue in order must give the old contents followed by the single item x.",
+  "pseudocode": "next = advance(tail)\nif next = head, return overflow\nwrite x at the old tail\nreturn ok(cells after the write, head, next)",
+  "trace": "Use four cells with head 2 and tail 3. Cell 2 holds A. Enqueue B by writing cell 3 and wrapping the tail to 0. Enqueue C at cell 0 and move the tail to 1. Reading cells 2, 3 and 0 gives [A, B, C]. The next advance would hit 2, so a further insertion fails.",
+  "invariant": "The forward distance d from head to tail is less than n. The live cells occupy offsets 0 through d - 1 from the head, with wraparound. Offset d reaches the tail.",
+  "proof": "View the queue as a deque with the same cells and head and with size d. If the tail comes before the head, d is n minus the head plus the tail. Otherwise it is the tail minus the head. In either case d is below n, so the deque can push at the back. Its write at offset d reaches exactly the queue tail. Since advancing the tail misses the head, the new distance is d + 1, including when the tail wraps. The head stays valid and the new tail is in range. The new deque and the view of the updated queue agree in all fields, so the deque's append equation gives the desired result.",
+  "cost": "In an indexed array model, a successful enqueue needs one advance, one fullness test and one cell write. Constructing the logical list is part of the specification.",
+  "limits": "One cell stays unused to distinguish full from empty. With n = 1, every enqueue reports overflow.",
+  "hint": "Track the read and write indices separately. Removing an item moves only one of them, and inserting the next item moves the other."
+}

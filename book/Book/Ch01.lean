@@ -20,12 +20,20 @@ A relation lets us describe the answer before choosing a procedure. To describe 
 
 Start with pending keys `[3, 1, 3]` and an empty accumulator. Each step takes the first pending key and merges its singleton list into the ordered accumulator. The accumulator becomes `[3]`, then `[1, 3]`, then `[1, 3, 3]`. Both copies of the largest key survive the last merge.
 
-After three steps the pending list is empty. The interpreter still needs a fourth step to inspect that state and return the accumulator. With only three units of fuel it reports `none` even though the data are already in final order. The check below isolates the last merge, where a careless implementation might discard an equal key.
+After three steps the pending list is empty. The interpreter still needs a fourth step to inspect that state and return the accumulator. With only three units of fuel it reports `none` even though the data are already in final order. This natural-number version combines the step and its interpreter. It tests both budgets and the duplicate.
 
 ```lean
-example :
-  List.merge [3] [1, 3] (fun a b => decide (a ≤ b)) =
-    [1, 3, 3] := by simp [List.merge]
+def insertRun :
+    Nat → List Nat → List Nat → Option (List Nat)
+  | 0, _, _ => none
+  | _+1, [], acc => some acc
+  | k+1, x :: xs, acc =>
+    insertRun k xs
+      (List.merge [x] acc (fun a b => decide (a ≤ b)))
+
+example : insertRun 3 [3,1,3] [] = none ∧
+    insertRun 4 [3,1,3] [] = some [1,3,3] := by
+  simp [insertRun, List.merge]
 ```
 
 # Induct on the work still pending

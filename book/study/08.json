@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Filtering a list keeps the selected records in their original order. The type Fin k contains the natural numbers from zero up to, but excluding, k. A key in this type is a safe bucket index.",
+  "representation": "A vector of length k stores a separate list for each key. The records can have arbitrary payloads. Gathering processes the tail before the head, so a newly inserted record precedes every later record in its bucket.",
+  "specification": "Given records and a bounded key function, gather and concatenate buckets in increasing key order. For each j in Fin k, filtering the result for key j must reproduce exactly the corresponding input subsequence, including payloads and repeated records.",
+  "pseudocode": "make k empty lists B[0] through B[k - 1]\nfor each record x from right to left\n  prepend x to B[key(x)]\nreturn the concatenation of B in increasing index order",
+  "trace": "Let k = 4 and write each record as a key followed by a letter. For [2a, 0b, 2c, 0d], the first two visits make B[0] = [0d] and B[2] = [2c]. The remaining visits give [0b, 0d] and [2a, 2c]. Buckets 1 and 3 stay empty. The output is [0b, 0d, 2a, 2c].",
+  "invariant": "After processing any suffix, bucket j equals that suffix filtered for key j. The statement applies simultaneously to all buckets.",
+  "proof": "Induct on the input. Empty buckets agree with filtering an empty list. Suppose gathering the tail gives the claimed lists. Prepending the head updates exactly its own bucket, matching how a filter either keeps the head or skips it. This proves the invariant. Now filter the concatenated output for j. Filtering distributes over concatenation. In every other bucket each record has a different key, so that bucket disappears. Bucket j survives intact. The enumeration of Fin k contains j exactly once, leaving precisely the input subsequence established by the invariant.",
+  "cost": "The unit model charges k initializations, n dispatches, k bucket visits and n output writes. The total 2(k + n) is linear in n when k is bounded by a fixed multiple of n.",
+  "limits": "The stability theorem concerns individual subsequences. Separate results establish global order and permutation. The unit charges assume indexed storage.",
+  "hint": "Group the four charges by what determines them. Which passes still have to visit an unused bucket?"
+}

@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Read a list from its head to its tail. A permutation keeps the number of occurrences of each value. Induction on a list treats the empty list first, then adds one head to a shorter list.",
+  "representation": "The state has two lists, pending and done. The first holds unprocessed keys in arrival order. The second holds an ordered collection, which may already contain keys when the machine starts. Fuel is a natural number.",
+  "specification": "For any linear order and any nondecreasing done, running insertionStep with one more unit of fuel than the length of pending succeeds. The returned list is nondecreasing and is a permutation of pending followed by done.",
+  "pseudocode": "while fuel > 0\n  spend one unit of fuel\n  if pending is empty, return some(done)\n  remove the first key x from pending\n  done = merge([x], done) in nondecreasing order\nreturn none",
+  "trace": "Start with pending [4, 2], done [2, 5] and fuel 3. The first merge gives [2, 4, 5]. The next inserts the new 2 before the old 2. One unit remains, so the empty-pending test returns some([2, 2, 4, 5]).",
+  "invariant": "Every original occurrence belongs to exactly one list. The done list stays ordered. Just before a step, the remaining fuel equals the number of pending keys plus one.",
+  "proof": "Induct on pending, keeping the claim general enough to accept any ordered done. With no pending keys, one unit returns done itself. Otherwise write the input as a head x and a tail T. Merging [x] into done preserves order because both arguments are ordered. Call the result D. The inductive claim for T and D applies with exactly the fuel left. Its answer is ordered and permutes T followed by D. Undo the merge permutation to get T followed by x and done. Moving x across T recovers the original input. Composing these permutations proves the claim even when several keys equal x.",
+  "cost": "Each inspection costs one unit. A single merge can scan many accumulated keys, so comparison counts need a separate analysis.",
+  "limits": "With zero fuel the interpreter returns none even if pending is empty. An empty answer would instead be some([]).",
+  "hint": "Write the state after the merge and mark the step that first inspects the new pending list. Check the order of the accumulator before you start."
+}
