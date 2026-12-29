@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A sublist keeps the order of its source while allowing omissions. Each job has a natural start and finish time. Touching endpoints are allowed, so a job starting at time 4 can follow one ending at 4.",
+  "representation": "The input list is already sorted by nondecreasing finish time. The threshold t is the earliest acceptable start. A competitor is eligible when every chosen job starts at or after t, and compatible when each job finishes by the start of every later one.",
+  "specification": "For every finish-sorted input xs, threshold t and compatible, eligible sublist ys of xs, the number of jobs in ys is at most the number selected by the scan. Jobs count equally.",
+  "pseudocode": "select(t, []) = []\nselect(t, x followed by rest)\n  if x.start < t then return select(t, rest)\n  return [x] ++ select(x.finish, rest)",
+  "trace": "Start at t = 2 with requests (0, 3), (2, 4), (3, 4), (4, 6). Skip the first. Accept (2, 4) and set t to 4. Skip (3, 4), then accept (4, 6). Choosing the other job finishing at 4 would leave the same final opportunity.",
+  "invariant": "Whenever the scan accepts a head job, any nonempty competitor can spend its first place on that job while keeping all its later jobs eligible at the new threshold.",
+  "proof": "Induct on the input list, allowing both threshold and competitor to vary. The empty list admits only the empty competitor. If head x starts too early, eligibility excludes it from the competitor. Apply induction to the remaining input with t unchanged. Otherwise the scan accepts x. An empty competitor already satisfies the bound. If the competitor uses this head, compatibility puts every remaining start at or after x's finish. If it skips x and begins with y, sortedness gives finish(x) ≤ finish(y). All jobs after y therefore start at or after finish(x) too. In either case the competitor's tail is a compatible sublist of the remaining requests. Apply induction there at finish(x), then add one to each count.",
+  "cost": "The scan tests each request once. Sorting an unsorted list is an additional step in the schedule wrapper.",
+  "limits": "The separate feasibility proof assumes every job starts strictly before it finishes. The count comparison gives no revenue guarantee for jobs with unequal payments.",
+  "hint": "Compare the best possible revenue with A included against an upper bound obtained by omitting A and taking every other request."
+}

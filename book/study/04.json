@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use zero-based positions and half-open intervals. The interval [i, j) starts at i and stops before j. Strong induction lets you assume the result for every smaller positive length.",
+  "representation": "An index function supplies values in a linearly ordered commutative ring, such as the integers. A segment stores two endpoints and a value. Its weight is the prefix sum at the end minus the prefix sum at the start.",
+  "specification": "Given l < h and any natural cutoff, return a nonempty segment inside [l, h). Its stored value must equal its weight and be at least the weight of every other legal segment.",
+  "pseudocode": "if h - l = 1, return (l, h, A[l])\nif h - l < cutoff, return the exhaustive search winner\nm = floor((l + h + 1) / 2)\nL, R = solve [l, m), solve [m, h) with the same cutoff\nC = join the best left suffix and best right prefix\nreturn the first maximum by value among L, R, C",
+  "trace": "With cutoff 0 and input [3, -2, 4, -1, 5], the split is at 3. The halves score 5 and 5. The suffix totals from the middle are 4, 2, 5. The prefix totals are -1, 4. Joining the winners returns (0, 5, 9).",
+  "invariant": "A scan keeps the running total and the highest total reached, together with the position where it was attained. Each candidate therefore carries endpoints that justify its score.",
+  "proof": "Induct on h - l. A single entry is the sole feasible answer. Below the cutoff, exhaustive search takes the best end for every start and compares all those winners. Otherwise the rounded midpoint lies strictly inside the interval. Both recursive answers are optimal by induction. Every crossing segment splits into a nonempty suffix and a nonempty prefix. The midpoint prefix sums cancel, so its weight is the sum of the two weights. Each is bounded by its scan winner, and joining the winners attains their sum. Every legal segment lies in one half or crosses the midpoint. The largest of the three certified values therefore wins overall.",
+  "cost": "For cutoff zero and length 2^k, the chapter counts (k + 1) times 2^k input reads. Exhaustive search on n entries uses n(n + 1)/2 reads.",
+  "limits": "A tie can leave several optimal intervals. The theorem allows any optimal endpoints.",
+  "hint": "Recompute the suffix totals from the split outwards. Compare the new crossing score with both local winners."
+}

@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use finite sets, complements and cardinalities. A witness for an existence statement is a particular object satisfying all its conditions. Here each witness is a subset of a fixed finite vertex set V with decidable equality.",
+  "representation": "G stores a symmetric Boolean test for edges and forbids loops. Its complement H keeps the same vertices and reverses adjacency only between distinct vertices. The complement of a set S instead keeps all vertices outside S.",
+  "specification": "Let n be the number of vertices and k a natural number at most n. The graph G has a clique of size at least k exactly when H has a vertex cover of size at most n - k.",
+  "pseudocode": "require k <= size(V)\nH.edge(u,v) = (u != v) and not G.edge(u,v)\nbudget = size(V) - k\nmap a supplied clique S to V minus S\nmap a supplied cover C back to V minus C",
+  "trace": "Take the four-cycle with edges AB, BC, CD, DA and ask for two mutually adjacent vertices. Its complement contains just AC and BD. The clique {A,B} leaves {C,D}, which meets both new edges. Starting instead with cover {A,D} leaves {B,C}, another original edge.",
+  "invariant": "For each set S, every distinct pair in S is adjacent in G precisely when no edge of H lies wholly inside S. The sizes of S and its complement always add to n.",
+  "proof": "Given a clique S, any edge of H must have distinct endpoints. They cannot both belong to S, since then the pair would already be adjacent in G. Thus the vertices outside S cover H. Removing at least k members leaves at most n - k. Conversely, let C cover H within the budget. No edge of H has both endpoints outside C. Every distinct pair outside C is therefore adjacent in G. The set outside C has at least n - (n - k) = k members because k is at most n. Taking the set complement twice recovers the starting witness.",
+  "cost": "The Boolean definition of a complementary edge uses a vertex comparison and at most one original adjacency test. The theorem provides no running time for building an encoded graph.",
+  "limits": "This establishes an equivalence of witnesses. A polynomial-time reduction at the machine level also requires an encoding and a time bound for the transformation.",
+  "hint": "Compute the natural-number subtraction first. Then list the edges that remain after complementing the complete two-vertex graph and try the smallest possible cover."
+}

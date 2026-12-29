@@ -5,9 +5,11 @@
 
 A chapter-by-chapter formalization of algorithms, data structures, and computational mathematics in **Lean 4**, using Mathlib.
 
-[**Read online**](https://aitobit.github.io/functional-data-structures-and-algorithms/) · [**Verso HTML**](https://aitobit.github.io/functional-data-structures-and-algorithms/verso/) · [**Download the PDF**](https://github.com/AItoBit/functional-data-structures-and-algorithms/raw/refs/heads/main/book/Algorithms.pdf) · [**Verso source and build instructions**](book/)
+[**Study guide PDF**](https://github.com/AItoBit/functional-data-structures-and-algorithms/raw/refs/heads/main/book/StudyGuide.pdf) · [**Read online**](https://aitobit.github.io/functional-data-structures-and-algorithms/) · [**Source atlas PDF**](https://github.com/AItoBit/functional-data-structures-and-algorithms/raw/refs/heads/main/book/Algorithms.pdf) · [**Verso HTML**](https://aitobit.github.io/functional-data-structures-and-algorithms/verso/) · [**Build the book**](book/)
 
-The expanded book contains all 1,026 Lean files from the 35 chapters, including complete implementations and proof bodies. Search by file or declaration in the online reader, or use the chapter and module bookmarks in the 3,509-page PDF. See the [per-file coverage report](book/coverage.json) for source hashes and page ranges.
+Start with the **286-page study guide**. Part 0 explains the notation. Each of the 35 chapters follows a problem from its specification and worked trace to a mathematical statement, a proof in words and the corresponding Lean proof. Try the three exercises before turning to the solutions. The coverage maps collect each project's assumptions and open work.
+
+The **3,509-page source atlas** contains all 1,026 Lean files. In the searchable reader, open a module marked with notes to see explanations above selected declarations. The [verification report](book/Verification.md) distinguishes example checks, editorial coverage and project builds. The [source inventory](book/coverage.json) gives hashes and atlas page ranges.
 
 This project follows *Introduction to Algorithms*, third edition (CLRS), by Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. Its goal is to turn textbook definitions, algorithms, correctness arguments, complexity bounds, and selected exercises into precise, machine-checkable mathematical developments.
 

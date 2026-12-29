@@ -20,13 +20,16 @@ The crucial comparison involves the first job in a competing schedule. If the gr
 
 The requests are A from 0 to 5, B from 1 to 3, C from 3 to 4, D from 4 to 7 and E from 7 to 8. Starting at time zero, the scan sees B and accepts it. C begins exactly when B ends. A is now too early, and both D and E fit.
 
-A competitor could book A and E. Replacing A with B preserves E because B finishes by 5. It also exposes enough space for C and D. The proof only needs the preservation step. The following check compares the two finish times and verifies each boundary in the longer schedule.
+A competitor could book A and E. Replacing A with B preserves E because B finishes by 5. It also exposes enough space for C and D. The proof only needs the preservation step. The following scan uses pairs of start and finish times, in finish order. It checks the entire schedule.
 
 ```lean
-example : 3 ≤ 5 ∧
-    ([3, 4, 7].zip [3, 4, 7]).all
-      (fun p => decide (p.1 ≤ p.2))
-      = true := by decide
+def bookJobs (t : Nat) : List (Nat × Nat) → List (Nat × Nat)
+  | [] => []
+  | j :: js => if t ≤ j.1 then j :: bookJobs j.2 js
+               else bookJobs t js
+
+example : bookJobs 0 [(1,3),(3,4),(0,5),(4,7),(7,8)] =
+    [(1,3),(3,4),(4,7),(7,8)] := by decide
 ```
 
 # Induct on the remaining requests

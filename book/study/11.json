@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A table lookup needs a way to decide equality of keys. A probe is a read of one slot. A tombstone is a marker recording that a slot was used and later deleted.",
+  "representation": "A table of size m maps each index in Fin m to empty, deleted or a stored key. A schedule assigns each key a finite list of valid indices. The list need not visit every slot or visit each slot only once.",
+  "specification": "Given a valid table and a key k, search its schedule. Replace the first matching slot by a tombstone if found. Return the table and the number of probes. The resulting table must still be valid for the same schedules.",
+  "pseudocode": "reads = 0\nfor each i in the schedule for k\n  reads += 1\n  if T[i] is empty, stop\n  if T[i] holds k, mark it deleted and stop\nreturn (T, reads)",
+  "trace": "Use four slots and probe from the key modulo 4, wrapping at the end. Inserting 3, 7 and 11 fills positions 3, 0 and 1. Deleting 3 costs one probe and marks position 3. Searching for 11 now reads the marker, then 7, then 11. Marking position 3 empty would have hidden both surviving keys.",
+  "invariant": "Each stored key has a path along its schedule to its slot with no earlier empty position. A deleted position counts as nonempty for this test.",
+  "proof": "First observe that a path remains usable whenever every previously nonempty slot remains nonempty. Induct on the path. If the first probe is the destination, there is nothing to check. Otherwise the first slot stays nonempty, and induction handles the remaining probes. Now consider deletion. A failed search leaves the original table valid. A successful search writes a nonempty marker at just one slot. Any key present afterward lies elsewhere, so it was stored at the same position before the write. Its old path exists by validity and remains usable by the observation. This proves validity for every surviving slot.",
+  "cost": "A search reads at most the length of its schedule. Even a table holding only tombstones can require that many probes.",
+  "limits": "Validity permits duplicate keys. Removing one matching slot need not eliminate the key from the entire table.",
+  "hint": "List the probed positions in order, including the wrap. Count the read that first gives the search a reason to stop."
+}

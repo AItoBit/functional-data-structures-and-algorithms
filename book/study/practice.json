@@ -1,0 +1,422 @@
+{
+  "01": [
+    {
+      "kind": "Check",
+      "question": "Which half of the sorting contract fails for input [1, 2, 2] and output [1, 2]? Give a different output that fails only the other half.",
+      "answer": "The shorter output is ordered but loses a copy of 2. The output [2, 1, 2] preserves all occurrences but has a descent."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that adding any amount of fuel to a successful deterministic run preserves its answer.",
+      "answer": "Induct on the original fuel, allowing the start state to vary. Zero fuel cannot succeed. With positive fuel both runs inspect the same step. A return gives the same answer immediately. A transition leaves both runs in the same next state with the same fuel difference, so induction applies."
+    }
+  ],
+  "02": [
+    {
+      "kind": "Check",
+      "question": "How many strict inversions does [4, 2, 4, 2] have? Identify them using one-based positions.",
+      "answer": "The inverted pairs are (1, 2), (1, 4) and (3, 4). The two pairs of tied keys contribute nothing. Inserting the second entry costs one shift and inserting the last costs two."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that reversing a list changes its inversion count to the number of unequal pairs of positions minus the original inversion count.",
+      "answer": "Track a fixed pair of occurrences through reversal. Equal keys never contribute. For unequal keys, exactly one of the two orders places the larger key first. Summing these contributions over all pairs proves the formula."
+    }
+  ],
+  "03": [
+    {
+      "kind": "Check",
+      "question": "Can the maximum have the same growth as the sum when neither stage is eventually the larger one? Give a pair of costs.",
+      "answer": "Let the first cost be 1 on even inputs and 0 on odd inputs. Let the other do the reverse. The maximum and sum are both constantly 1, while the larger stage alternates."
+    },
+    {
+      "kind": "Proof",
+      "question": "Suppose nonnegative stage costs f and g have sum bounded above by a fixed multiple of f eventually. Prove that g is eventually bounded by a fixed multiple of f, and prove the converse.",
+      "answer": "If f + g is at most Cf, then g is at most f + g and hence at most Cf. Conversely, if g is at most Df, adding f gives f + g at most (1 + D)f. Each argument works beyond the original threshold."
+    }
+  ],
+  "04": [
+    {
+      "kind": "Check",
+      "question": "Split [4, -4, 4] at index 2 with cutoff zero. Which interval does the stated tie rule choose?",
+      "answer": "The left winner [0, 1), the right winner [2, 3) and the crossing winner [0, 3) all score 4. The left winner comes first, so the result is (0, 1, 4)."
+    },
+    {
+      "kind": "Proof",
+      "question": "Show that if all entries are strictly negative, every optimal nonempty segment has length one. What changes when zero is allowed?",
+      "answer": "Removing the last entry of any longer segment strictly increases its sum and leaves a legal segment. Thus every winner has length one. With zeros allowed, [0, 0] has a two-entry winner tied with both singletons."
+    }
+  ],
+  "05": [
+    {
+      "kind": "Check",
+      "question": "Ranks 0, 1 and 2 arrive in one of the orders [0, 2, 1] or [2, 1, 0], each with probability one half. Find the mean hire count.",
+      "answer": "The first order gives two hires and the second gives one. The mean is 3/2. Equally weighting these two orders does not give a uniform distribution over all six permutations."
+    },
+    {
+      "kind": "Proof",
+      "question": "Assume n is positive and every ranking order is equally likely. Prove that the probability of exactly one hire is 1/n.",
+      "answer": "The first applicant is always hired. Exactly one hire occurs precisely when the first rank is the largest, since otherwise the largest rank will trigger another hire. Of the n! orders, exactly (n - 1)! put that rank first. Their ratio is 1/n."
+    }
+  ],
+  "06": [
+    {
+      "kind": "Check",
+      "question": "An array is split as [8, 3, 5 | 4, 9]. The active prefix is a heap and the suffix is ordered. Which condition still fails?",
+      "answer": "The prefix maximum 8 exceeds the first finished key 4. The next extraction would place 8 immediately before 4, spoiling the suffix order."
+    },
+    {
+      "kind": "Proof",
+      "question": "For a nonempty max-heap followed by a nonempty ordered suffix, prove that checking one pair of entries suffices to establish separation.",
+      "answer": "Compare the root with the first suffix entry. Every active key is bounded by the root along its parent chain. Every suffix entry is at least the first. Transitivity proves separation if this comparison passes. Conversely, separation includes that pair."
+    }
+  ],
+  "07": [
+    {
+      "kind": "Check",
+      "question": "If the initial tape index is zero, which tape entries do the root and its two children use? Does the left choice prevent termination?",
+      "answer": "For nonempty calls, the root and its left child both read tape(0), while the right child reads tape(1). Termination uses the lengths of the outer blocks, both shorter than the parent list. Reusing a tape entry cannot change that fact."
+    },
+    {
+      "kind": "Proof",
+      "question": "Show that on any nonempty input the sum of the two recursive lengths equals the input length minus the number of occurrences of the pivot value.",
+      "answer": "Selection removes one occurrence and partition puts it back in the middle. The split sends every other equal occurrence there too. All remaining entries enter exactly one outer block. Counting across the three disjoint groups of occurrences gives the identity."
+    }
+  ],
+  "08": [
+    {
+      "kind": "Check",
+      "question": "Process [1a, 0b, 1c, 1d] from left to right while prepending to each bucket. Which property fails after concatenation?",
+      "answer": "The result is [0b, 1d, 1c, 1a]. Keys are ordered and every record remains, but the subsequence for key 1 has been reversed. Stability fails."
+    },
+    {
+      "kind": "Proof",
+      "question": "Assume two outputs have nondecreasing bounded keys and both preserve every input subsequence of tied records. Prove the outputs coincide.",
+      "answer": "In either output, the records with a given key form one consecutive block whenever present. The key order fixes the order of blocks. Each block must equal the corresponding input filter, and absent keys contribute empty blocks. Concatenating these fixed lists determines the entire output."
+    }
+  ],
+  "09": [
+    {
+      "kind": "Check",
+      "question": "Give two bounds enclosing [4, 6, 5] that cannot be the answer returned by both. Which part of the contract rejects them?",
+      "answer": "The bounds 3 and 7 enclose every element. Neither occurs in the input, so both membership requirements fail."
+    },
+    {
+      "kind": "Proof",
+      "question": "For a list of length 2m with m positive, prove that the paired method saves exactly m - 1 comparisons against separate scans.",
+      "answer": "The final pair costs one comparison. Each of the other m - 1 pairs adds three, giving 3m - 2. Two independent scans each cost 2m - 1, for a total of 4m - 2. Subtracting gives m - 1."
+    }
+  ],
+  "10": [
+    {
+      "kind": "Check",
+      "question": "In a ring of six cells, head is 5 and tail is 4. Is the queue empty, full or neither? List its live positions.",
+      "answer": "The live positions are 5, 0, 1, 2 and 3. The tail would advance to 5, so the queue is full despite the unused cell at position 4."
+    },
+    {
+      "kind": "Proof",
+      "question": "Starting from any valid queue that accepts x, prove that immediately removing one item restores the old length. Which item leaves first?",
+      "answer": "Appending x raises the length by one. The result is nonempty, so removing its head decreases the length by one. An initially empty queue returns x. With earlier items, the old head leaves first, so the returned value depends on that head."
+    }
+  ],
+  "11": [
+    {
+      "kind": "Check",
+      "question": "A key probes slots [1, 0, 1, 2]. Slots 1 and 0 are tombstones, and slot 2 is empty. How many reads does an unsuccessful lookup charge?",
+      "answer": "All four probes count. Repeated indices still incur reads, and the first three encounters are with nonempty markers. Only the fourth read ends the search."
+    },
+    {
+      "kind": "Proof",
+      "question": "For fixed schedules, prove that changing any collection of stored keys into tombstones at once preserves table validity.",
+      "answer": "Take a surviving key. Its old path to its slot had no earlier empty position. Every formerly nonempty slot still contains a key or a marker, so the same path works. The changed slots hold no keys and contribute no new reachability obligations."
+    }
+  ],
+  "12": [
+    {
+      "kind": "Check",
+      "question": "A root 5 has an empty left subtree and a right child 8 with left child 6. Does the replacement policy affect deletion of 5?",
+      "answer": "No. Joining an empty left subtree with the right returns that entire right subtree. Both policies leave root 8 with left child 6, even though 6 is the least remaining key."
+    },
+    {
+      "kind": "Proof",
+      "question": "Show that deleting distinct keys x and y in either order gives the same inorder list, even when different replacement policies are used.",
+      "answer": "Each deletion erases its key from the traversal and preserves validity because a sublist of a strictly increasing list is strictly increasing. Both orders therefore retain exactly the original entries unequal to x and y, in their original order. This conclusion concerns the traversals alone."
+    }
+  ],
+  "13": [
+    {
+      "kind": "Check",
+      "question": "A black root has two red children, both leaves with empty children. What are the depths of the four empty children and the common black count?",
+      "answer": "Every path visits one black node followed by one red node. The depths are [2, 2, 2, 2]. The common black count is one, since the empty children contribute zero."
+    },
+    {
+      "kind": "Proof",
+      "question": "Show that the factor two in the depth comparison cannot be decreased, even for a black root.",
+      "answer": "Give a black root one empty child and one red child with two empty children. The black counts agree, and no red node has a red child. The empty children occur at depths 1, 2 and 2. Comparing the longest path with the shortest forces a factor of at least two."
+    }
+  ],
+  "14": [
+    {
+      "kind": "Check",
+      "question": "A tree has root 7, left leaf 9 and right leaf 2. All sizes are correct. What does selection at index zero return, and is it the smallest key?",
+      "answer": "The left size is one, so selection descends left and returns 9 after two visits. The smallest key is 2. The traversal [9, 7, 2] has the advertised element at position zero despite being unordered."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that for sound caches selection returns none exactly when the index is at least the size stored at the root. Use size zero for an empty tree.",
+      "answer": "Selection agrees with safe list lookup. The defined positions of a list of length m are precisely the natural numbers below m. Soundness identifies m with the cached size, including zero for the empty tree. All other positions therefore return none."
+    }
+  ],
+  "15": [
+    {
+      "kind": "Check",
+      "question": "Prices for lengths 1 and 2 are -2 and -5. What is the best plan for length two? Why would initializing the best revenue to zero be unsafe?",
+      "answer": "Two pieces of length one earn -4, beating the uncut piece at -5. A fictitious zero-revenue candidate beats both legal alternatives and need never be replaced, even though no feasible plan earns zero."
+    },
+    {
+      "kind": "Proof",
+      "question": "Suppose each positive length i costs the buyer exactly ci, for a fixed integer c. Prove that every feasible plan for length m is optimal, even if c is negative.",
+      "answer": "Each piece of length i contributes ci. Summing and factoring out c gives c times the sum of all lengths. Feasibility makes that sum m. Thus every feasible plan earns cm regardless of the number and order of pieces."
+    }
+  ],
+  "16": [
+    {
+      "kind": "Check",
+      "question": "At threshold zero, scan (0, 6), (1, 2), (2, 3) in the displayed order. Why does the count guarantee fail?",
+      "answer": "The scan accepts (0, 6) and skips both remaining requests. The last two form a compatible sublist of length two. Finish times are out of order, so the first accepted job need not finish before a competitor's first job."
+    },
+    {
+      "kind": "Proof",
+      "question": "For a finish-sorted input, prove that increasing the initial threshold cannot increase the greedy count. Assume all jobs have positive duration.",
+      "answer": "The schedule produced at the higher threshold is compatible by feasibility. Every chosen start also meets the lower threshold. It is therefore a permissible competitor for the lower-threshold scan, whose count dominates every such competitor."
+    }
+  ],
+  "17": [
+    {
+      "kind": "Check",
+      "question": "Insert into a full table with eight entries. Find the cost and the credit balance P before and after the operation.",
+      "answer": "The new state is (9, 16). Eight copies and one insertion cost 9. The old balance is 16 and the new balance is 4. Twice the cost plus the new balance equals 22, exactly the old balance plus six."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that any m operations taking a reachable half-full table to another half-full table cost at most 3m, even if the table starts nonempty.",
+      "answer": "At each step, twice the cost plus the new balance is at most the old balance plus six. Sum these inequalities. Intermediate balances cancel. For a half-full table both expressions in the maximum defining P vanish. The initial and final balances therefore vanish, leaving twice total cost at most 6m."
+    }
+  ],
+  "18": [
+    {
+      "kind": "Check",
+      "question": "At minimum degree two, can six keys support a tree of height two? Count a root-to-leaf edge as one level.",
+      "answer": "No. The smallest root has one key and two children. Each child needs a key and at least two leaves with one key apiece. The minimum total is 1 + 2 + 4 = 7."
+    },
+    {
+      "kind": "Proof",
+      "question": "Show that the lower bound of 2 times t^h minus one keys is attainable at every height h for minimum degree t at least two.",
+      "answer": "Use a one-key root and t - 1 keys per nonroot page. Give each internal nonroot page t children and an internal root two. Stop every branch at depth h. At height zero the total is one. Otherwise each root child has weight t^h by multiplying leaf weight t by t at each ascent. This gives root weight 2 times t^h. Subtract one for the key count."
+    }
+  ],
+  "19": [
+    {
+      "kind": "Check",
+      "question": "A root has three surviving children, all leaves. Which child violates the rule that the zero-based index i cannot exceed the child's degree plus one?",
+      "answer": "The third child has index 2 and degree zero, so the required bound would read 2 at most 1. The first two leaves satisfy the inequality."
+    },
+    {
+      "kind": "Proof",
+      "question": "Using only the size bound and the Fibonacci recurrence, prove that a valid degree 2m node has at least 2^m nodes in its subtree.",
+      "answer": "The size bound gives at least F(2m + 2) nodes. This is one at m = 0. Since Fibonacci numbers never decrease, F(j + 2) = F(j + 1) + F(j) is at least twice F(j). Iterating this inequality m times from F(2) gives the result."
+    }
+  ],
+  "20": [
+    {
+      "kind": "Check",
+      "question": "For four-bit keys {1, 3, 6, 12} and cluster width B = 4, what is the strict successor of 3? Which entry of the summary identifies its cluster?",
+      "answer": "Cluster zero has no offset larger than 3. The next occupied cluster is 1, whose minimum offset is 2. Recombining yields 4 times 1 plus 2, or 6."
+    },
+    {
+      "kind": "Proof",
+      "question": "Suppose y is the strict successor of x. Prove that every query z with x at most z and z below y also has successor y.",
+      "answer": "Since y is above z, it remains a candidate. Any stored key above z is also above x and must therefore be at least y by minimality at x. Thus y remains the least candidate throughout the interval."
+    }
+  ],
+  "21": [
+    {
+      "kind": "Check",
+      "question": "Merge groups of sizes three and five, then request another union of two elements now in that same group. How many representative rewrites occur in total?",
+      "answer": "The first union redirects the three members of the smaller group. The second detects identical representatives and changes nothing. The total is three rewrites."
+    },
+    {
+      "kind": "Proof",
+      "question": "Suppose an element starts in a group of size three and ends in a group of size at most twenty. Prove that its representative can change at most twice under weighted union.",
+      "answer": "Each rewrite places the element in a group at least twice the size of its previous group. Other unions never shrink its group. Three rewrites would force final size at least 3 times 8, which is 24 and exceeds twenty."
+    }
+  ],
+  "22": [
+    {
+      "kind": "Check",
+      "question": "A source s has outgoing list [s, a, a]. Vertex a has outgoing list [s]. What are the active lists at rounds zero, one and two?",
+      "answer": "Initially [s] is active. Filtering removes the loop to s and deduplication leaves [a] at round one. Vertex a then reaches only the already seen source, so round two is empty."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that if the active list first becomes empty at round k, every reachable vertex has distance strictly below k.",
+      "answer": "Expanding an empty list produces no candidates. Induction keeps every subsequent active list empty. A reachable vertex of distance d must appear in the active list at round d. Hence d cannot equal or exceed k."
+    }
+  ],
+  "23": [
+    {
+      "kind": "Check",
+      "question": "A triangle has three edges of weight one. Is each edge contained in some minimum spanning tree? Can one tree contain them all?",
+      "answer": "Any two edges connect all three vertices at cost two. Thus each edge belongs to a minimum spanning tree. All three together form a cycle, so no tree contains them all."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that an edge strictly lighter than every other edge crossing a cut belongs to every minimum spanning tree. Assume the graph is connected.",
+      "answer": "Suppose a minimum tree omits the edge. The tree path between its endpoints must cross the cut. Replace one crossing edge on that path by the omitted edge. This reconnects the two components after removal and strictly lowers total weight, contradicting minimality."
+    }
+  ],
+  "24": [
+    {
+      "kind": "Check",
+      "question": "All labels initially equal none, and the edge list is nonempty. With budget five, how many scans does early stopping perform?",
+      "answer": "Exactly one. Every candidate obtained by extending a missing label is still missing, so the first scan records no change. Without a finite starting label, no finite distance can propagate."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that if a complete scan ends with the same labels it started with, no individual relaxation during that scan made a strict improvement.",
+      "answer": "Each relaxation takes a minimum and thus never increases a label. A strict improvement of any label would leave its final value strictly below its initial value, since later steps cannot undo the decrease. This contradicts equality of the initial and final labels."
+    }
+  ],
+  "25": [
+    {
+      "kind": "Check",
+      "question": "A to B costs 3, B to C costs -3, and there are no other edges. Allow B as a transfer. Which ordered pairs of distinct vertices have a fare of exactly zero?",
+      "answer": "Only A to C has fare zero. The two available legs sum to zero. Pairs with no directed walk have missing fares, which fail even a zero budget."
+    },
+    {
+      "kind": "Proof",
+      "question": "Under the chapter's hypotheses, prove that two pivot lists allowing the same set of transfer vertices give identical distance tables.",
+      "answer": "For fixed endpoints, the same walks are permitted by either list. Hence their entries fit exactly the same integer budgets. A missing entry fits no budget, while a finite entry fits its own value. If both entries are finite and unequal, the smaller value is a budget distinguishing them. Equality follows."
+    }
+  ],
+  "26": [
+    {
+      "kind": "Check",
+      "question": "A network has only s and t. Send 5 units from s to t at capacity 5, and 2 from t to s at capacity 2. Does saturating the outgoing arc certify optimality?",
+      "answer": "No. The net value is 3 because the reverse arc carries 2. Setting that reverse flow to zero raises the value to 5 while preserving feasibility. The cut then certifies optimality."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that if a feasible flow and a terminal cut have equal value and capacity, every outgoing arc is saturated and every incoming arc carries zero.",
+      "answer": "Subtract the flow value from the cut capacity. The cut identity rewrites this difference as the sum of all outgoing unused capacities plus all incoming flows. Each term is nonnegative. Since the sum is zero, every term vanishes, proving both properties."
+    }
+  ],
+  "27": [
+    {
+      "kind": "Check",
+      "question": "Seven independent unit tasks run greedily on three processors. How many rounds and how many idle processor slots occur?",
+      "answer": "Batch sizes are 3, 3 and 1. The run takes three rounds with two idle slots. Work is seven and span is one, so the bound allows exactly nine slots."
+    },
+    {
+      "kind": "Proof",
+      "question": "Show that every greedy run on a single chain of n tasks attains equality in the schedule bound for any positive processor count p.",
+      "answer": "Only the first remaining task is ready in each nonempty round. Thus the run takes n rounds. Work and span are both n, so work plus (p - 1) times span is pn, exactly the number of available slots. The empty chain also gives equality."
+    }
+  ],
+  "28": [
+    {
+      "kind": "Check",
+      "question": "A single observation is 5. The model predicts the sum of two parameters. Give two distinct parameter pairs with minimum residual energy.",
+      "answer": "Both (5, 0) and (2, 3) predict 5 exactly. Each has zero residual energy, the smallest possible sum of squares. Their difference leaves the prediction unchanged."
+    },
+    {
+      "kind": "Proof",
+      "question": "Suppose x satisfies the normal equations and y has the same residual energy. Prove that both give identical predictions, without assuming independent columns.",
+      "answer": "The energy identity makes the difference of the two residual energies equal to the sum of squares of the entries of A(y - x). That sum vanishes. Each square is nonnegative, so all entries must vanish. Linearity then gives Ay = Ax."
+    }
+  ],
+  "29": [
+    {
+      "kind": "Check",
+      "question": "A product earns 6 and consumes two hours. There are eight hours available. A plan makes three units and prices each hour at 3. Is this a certificate of optimality?",
+      "answer": "Both sides are feasible, but the plan earns 18 while the stock is valued at 24. The gap is 6. Producing four units earns 24 and supplies equality with the given prices."
+    },
+    {
+      "kind": "Proof",
+      "question": "Show that any resource left partly unused by a feasible plan must have price zero in an equal-value feasible certificate.",
+      "answer": "The objective gap includes the sum of unused amounts times their resource prices, together with nonnegative excess product costs. Equality forces all these nonnegative terms to vanish. A strictly positive unused amount can then only be multiplied by a zero price."
+    }
+  ],
+  "30": [
+    {
+      "kind": "Check",
+      "question": "Use length two, coefficients [3, 5] and w = -1. What are the two transform entries? Confirm them by polynomial evaluation.",
+      "answer": "The butterfly adds and subtracts the two coefficients, giving [8, -2]. The polynomial 3 + 5x takes these same values at 1 and -1."
+    },
+    {
+      "kind": "Proof",
+      "question": "For length 2n with w^n = -1, prove that setting every odd-indexed coefficient to zero makes the second half of the transform repeat the first.",
+      "answer": "The odd subarray is zero, so every entry of its transform O is zero by the defining sum. At each index j below n, the butterfly adds or subtracts w^j times zero from the same even entry E[j]. The paired outputs therefore agree."
+    }
+  ],
+  "31": [
+    {
+      "kind": "Check",
+      "question": "Starting from the Fibonacci pair (3, 5) at index four, what pairs appear at indices five and six? Which earlier entry is still needed when computing each sum?",
+      "answer": "The next pairs are (5, 8) and (8, 13). Both previous entries are needed for each sum. Keep the old first entry until the addition is complete, first 3 for 3 + 5 and then 5 for 5 + 8."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that the sum of the Fibonacci numbers from F(0) through F(n), plus one, equals the sum of the two components of rolling(n).",
+      "answer": "At n = 0 both sides equal one. Assume the equality at n. Passing to n + 1 adds F(n + 1) on the left. The pair (a, b) becomes (b, a + b), so its sum also increases by b = F(n + 1). Induction proves the identity."
+    }
+  ],
+  "32": [
+    {
+      "kind": "Check",
+      "question": "For the pattern aba and text ababa, which starting shifts are reported? Which prefix survives the first full match?",
+      "answer": "The shifts are 0 and 2. The longest proper border of aba is a, so the reset retains length one. The remaining b and a extend it to the second full match."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that two distinct occurrences of a nonempty pattern with no nonempty proper border cannot overlap.",
+      "answer": "Suppose the later occurrence begins d positions after the first, with d positive and smaller than the pattern length m. Their overlap is a suffix of the first copy and a prefix of the second. Its length m - d is positive and below m, contradicting the border assumption."
+    }
+  ],
+  "33": [
+    {
+      "kind": "Check",
+      "question": "For the segment from (0, 0) to (2, 2), find one point passing only the box test and another passing only the determinant test.",
+      "answer": "The point (1, 0) is inside the box but has determinant -2. The point (3, 3) has determinant zero but exceeds both coordinate bounds."
+    },
+    {
+      "kind": "Proof",
+      "question": "Prove that reversing the two endpoints preserves membership of a point in a closed segment, including when the endpoints coincide.",
+      "answer": "If P = A + t(B - A) with t between zero and one, rearranging gives P = B + (1 - t)(A - B). The new parameter is also between zero and one. Swapping endpoints again proves the converse, and no division by a displacement is needed."
+    }
+  ],
+  "34": [
+    {
+      "kind": "Check",
+      "question": "In the four-cycle AB, BC, CD, DA, try the pair {A, C} as a clique. Which edge of the complement is missed by the remaining vertices?",
+      "answer": "The pair fails because AC is absent from the cycle. In the complement, AC is an edge and the remaining set {B, D} touches neither of its endpoints."
+    },
+    {
+      "kind": "Proof",
+      "question": "For this same four-cycle, prove that every two-vertex cover of its complement leaves a pair adjacent in the original cycle.",
+      "answer": "The two complement edges AC and BD have disjoint endpoints. A cover of size two must take exactly one endpoint of each. It therefore leaves one vertex from {A, C} and one from {B, D}. Every such pair is an edge of the cycle."
+    }
+  ],
+  "35": [
+    {
+      "kind": "Check",
+      "question": "For the path AB, BC, CD, compare the output covers for edge orders [AB, BC, CD] and [BC, AB, CD].",
+      "answer": "The first order chooses AB and CD, yielding {A, B, C, D}. The second chooses BC and skips both remaining edges, yielding {B, C}. The disjoint edges AB and CD force any cover to have at least two vertices."
+    },
+    {
+      "kind": "Proof",
+      "question": "Show that after the scan no further input edge can be added to the chosen matching while keeping its edges disjoint.",
+      "answer": "Every input edge is covered at the end. Every vertex in the cover is an endpoint of a chosen edge. Thus every unchosen input edge shares at least one endpoint with the matching, making it impossible to add that edge while preserving disjointness."
+    }
+  ]
+}

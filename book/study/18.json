@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Measure height in edges, giving a single page height zero. For base t ≥ 2, the integer logarithm of a positive number q is the greatest exponent h with t^h ≤ q.",
+  "representation": "A shape records the number of keys on each page and its ordered list of child shapes. Every page holds at most 2t − 1 keys. The nonempty root holds at least one and every other page at least t − 1. An internal page with k keys has k + 1 children. All leaves lie at one depth.",
+  "specification": "Given a valid nonempty shape of height h and minimum degree t ≥ 2, count its total N of keys. Then h is at most the integer logarithm to base t of the quotient (N + 1) divided by two, rounded down before taking the logarithm.",
+  "pseudocode": "count(page)\n  total = page.keys\n  for child in page.children\n    total = total + count(child)\n  return total\nbound(root, t) = floorLog(t, (count(root) + 1) / 2)",
+  "trace": "At degree 3 take a root with one key and two children. Give each child two keys and three leaves containing two keys each. Each child subtree contributes 2 + 3 × 2 = 8 keys. The root total is 17. Halving 18 gives 9, whose base-three logarithm is 2, exactly the height.",
+  "invariant": "Give each subtree a weight equal to its key count plus one. For an internal page this weight is exactly the sum of the children's weights, since the number of children already accounts for the parent keys plus one.",
+  "proof": "Induct on height. A nonroot leaf has weight at least t and a root leaf at least two. For positive height h every child is a nonroot subtree of height h − 1, hence has weight at least t^h by induction. A nonroot parent has at least t children and therefore weight at least t^(h + 1). The root has at least two, giving N + 1 ≥ 2 × t^h. Since t^h is an integer, rounding down (N + 1)/2 retains this lower bound. The definition of integer logarithm now gives the result.",
+  "cost": "A descent to a leaf visits h + 1 pages. Counting the whole shape instead visits every page.",
+  "limits": "Shape validity omits separator ordering. The height estimate alone says nothing about comparisons within a page or cache hits.",
+  "hint": "Use the smallest permissible root. Count how many children it forces, then apply the nonroot weight estimate at height two."
+}

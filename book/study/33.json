@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use coordinate pairs and inequalities over an ordered field such as the rationals. A closed interval contains its endpoints even when they coincide.",
+  "representation": "Write D = B - A and U = P - A. The signed determinant orient is Dx times Uy minus Dy times Ux. InBox requires each coordinate of P to lie between the corresponding endpoint coordinates in either order.",
+  "specification": "Decide whether some t between zero and one satisfies P = A + tD. The test below uses arithmetic and comparisons alone. The proof recovers a suitable t whenever both tests pass.",
+  "pseudocode": "D = B - A\nU = P - A\nif Dx * Uy != Dy * Ux: return false\nfor axis in [x, y]:\n    low, high = sorted(A[axis], B[axis])\n    if P[axis] lies outside [low, high]: return false\nreturn true",
+  "trace": "For A = (2,7), B = (2,1) and P = (2,4), the displacements are (0,-6) and (0,-3). The determinant vanishes. The x interval is [2,2] and the y interval is [1,7], so the test accepts. The vertical quotient gives t = (-3)/(-6) = 1/2.",
+  "invariant": "The same parameter must work for both coordinates. The determinant checks their compatibility, while the box keeps a point on the allowed portion of the line.",
+  "proof": "Suppose P = A + tD for t in [0,1]. Substituting U = tD cancels the determinant. Each coordinate is a weighted average of the corresponding endpoint values, so the box inequalities follow. Conversely, suppose both tests pass. If Dx is nonzero, choose t = Ux/Dx. The horizontal bounds put t in [0,1], reversing inequalities when dividing by a negative displacement. The determinant equation then gives Uy = tDy, as required. If Dx is zero but Dy is nonzero, use the vertical quotient and recover the horizontal coordinate the same way. If both vanish, the box forces P = A and zero is a valid parameter.",
+  "cost": "The determinant uses two products after forming the displacements. The remaining comparisons involve only two coordinates. Exact rational operation costs can still vary with operand size.",
+  "limits": "Replacing exact zero by a tolerance changes the membership test. The equivalence here specifies a closed segment in exact arithmetic.",
+  "hint": "When the endpoints coincide, compute D before choosing a candidate. Then write down the two coordinate intervals independently."
+}

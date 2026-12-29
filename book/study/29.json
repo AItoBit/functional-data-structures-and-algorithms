@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use finite sums, matrix products and inequalities over an ordered field. Vector inequalities apply to every coordinate. Multiplying an inequality by a nonnegative number preserves its direction.",
+  "representation": "A has one row per resource and one column per product. A plan x uses Ax out of the available stock b and earns c dot x. A row of prices y assigns cost yA to the products and values the stock at y dot b.",
+  "specification": "Given a plan x and prices y, test whether both are feasible and their objective values agree. Success proves that x maximizes revenue and y minimizes the value assigned to the stock among all feasible prices.",
+  "pseudocode": "check x >= 0 and A x <= b\ncheck y >= 0 and c <= y A\nrevenue = dot(c,x)\nbound = dot(y,b)\ncheck revenue = bound\nreturn revenue",
+  "trace": "One product earns 4 and uses two hours and one board. With six hours and five boards, make three units. Consumption is (6,3), leaving two boards. Prices (2,0) value each unit at 4 and all resources at 12. The revenue of 12 matches that bound despite the unused boards.",
+  "invariant": "For any feasible pair the gap equals the price of unused stock plus the excess of priced inputs over rewards on goods actually made. Both terms are nonnegative.",
+  "proof": "Choose any feasible plan u and any feasible prices v. Since c is bounded by vA in each coordinate, multiplying by the corresponding nonnegative amount and summing bounds c dot u by (vA) dot u. Exchange the finite sums to get v dot (Au). Since Au is bounded by b and every price is nonnegative, this is at most v dot b. Now keep y fixed. Every plan earns at most y dot b, which equals the supplied revenue. Next keep x fixed. Every price vector gives a bound at least as large as that revenue. Feasibility of x and y completes both conclusions.",
+  "cost": "Checking the supplied pair directly requires one matrix product with a column vector, one with a row vector and two objective dot products.",
+  "limits": "This theorem assumes equal feasible values. Existence of such a pair and termination of simplex require additional arguments.",
+  "hint": "Check the proposed prices on a single chair and on a single stool. Then price the entire resource stock and compare it with the original revenue."
+}

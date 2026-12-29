@@ -1,13 +1,16 @@
 """Offline reader for the expanded Verso document, with the original Lean text in the HTML."""
 from html import escape
 import json
+import re
 from pathlib import Path
 from urllib.parse import unquote
+import study
 
 ROOT = Path(__file__).resolve().parent
 REPO = "https://github.com/AItoBit/functional-data-structures-and-algorithms"
 VERSO = "https://aitobit.github.io/functional-data-structures-and-algorithms/verso/"
 PDF = REPO + "/raw/refs/heads/main/book/Algorithms.pdf"
+GUIDE = REPO + "/raw/refs/heads/main/book/StudyGuide.pdf"
 
 
 def _paras(lines):
@@ -19,24 +22,29 @@ def _figure(code, label):
             f'<pre><code>{escape(code, quote=False)}</code></pre></figure>')
 
 
-def _module(item):
+def _module(item, notes):
     path = escape(item["path"])
     key = escape(item["id"])
     source = item["source"]
     lines = source.count("\n") + int(bool(source) and not source.endswith("\n"))
     counts = f'{lines:,} lines'
+    if key in notes:
+        counts += ' · ' + _plural(len(notes[key]), 'note')
     if item["defs"]:
         counts += f' · {item["defs"]:,} def'
         if item['defs'] != 1:
             counts += 's'
     if item["proofs"]:
         counts += ' · ' + _plural(item['proofs'], 'proof')
+    # Preserve trailing spaces inside verbatim sources without introducing
+    # trailing whitespace on generated HTML lines.
+    listing = re.sub(r" +(?=\n)", lambda x: "&#32;" * len(x[0]), escape(source, quote=False))
     return f'''
 <details class="module" id="{key}">
 <summary><span>{path}</span><small>{counts}</small></summary>
 <div class="source-area">
 <div class="tools"><a href="{escape(item['url'])}">GitHub ↗</a></div>
-<pre tabindex="0" aria-label="{path}"><code data-source-id="{key}">{escape(source, quote=False)}</code></pre>
+<pre tabindex="0" aria-label="{path}"><code data-source-id="{key}">{listing}</code></pre>
 </div>
 </details>'''
 
@@ -57,32 +65,50 @@ def _proof_link(chapter, files):
     return f'<a href="{escape(chapter["tlink"])}">{name} ↗</a>'
 
 
-def _chapter(d, files, nxt):
+def _chapter(d, files, nxt, notes):
     n = d["n"]
     following = (f'<a href="#ch{nxt["n"]:02}">Next · {escape(nxt["topic"])} →</a>'
                  if nxt else '<a href="#start">Return to the introduction ↑</a>')
-    body = "".join(_module(m) for m in files)
+    body = "".join(_module(m, notes) for m in files)
     guide = '<p>' + escape(d["guide"]) + '</p>' if d.get("guide") else ''
+    project = ''
+    if ex := d["project"]:
+        project = (f'<h3>In the project</h3><p>{escape(ex["explanation"])}</p>'
+                   + _figure(ex["code"], f'<a href="#{ex["anchor"]}" data-line="{ex["first"]}">'
+                             f'{escape(ex["path"])} · line {ex["first"]} ↓</a>'))
+    problems = ''.join(
+        f'<p><strong>{escape(x["kind"])}.</strong> {escape(x["question"])}</p>'
+        f'<details class="solution"><summary>Show solution</summary><p>{escape(x["answer"])}</p></details>'
+        for x in d["practice"])
     return f'''
 <article id="ch{n:02}">
   <div class="overline"><a href="{escape(d['clink'])}">{n:02} &nbsp; {escape(d['topic'])} ↗</a></div>
   <h2>{escape(d['title'])}</h2>
   <p class="lead">{d['lead']}</p>
+  <p><strong>Prerequisites.</strong> {escape(d["note"]["prerequisites"])}</p>
   <nav class="jump" aria-label="In chapter {n}">
     <a href="#files{n:02}">Browse {_plural(len(files), 'Lean file')} ↓</a>
     <a href="#practice{n:02}">Practice ↓</a>
+    <a href="#map{n:02}">Coverage and limitations ↓</a>
   </nav>
   {_paras(d['concept'])}
+  {study.walkthrough(d)}
   <h3>{escape(d['exampleTitle'])}</h3>
   {_paras(d['example'])}
-  {_figure(d['lean'], 'Checked example · Lean 4')}
-  <h3>{escape(d['proofTitle'])}</h3>
-  {_figure(d['sig'], _proof_link(d, files))}
-  {_paras(d['proof'])}
-  <p class="scope"><strong>Scope.</strong> {d['limit']}</p>
+  {_figure(d['lean'], d["checked"] + ' · checked by Verso')}
+  {study.argument(d)}
+  {_figure(d["fullProof"], _proof_link(d, files))}
+  <details class="solution"><summary>Reading the Lean argument</summary>{_paras(d['proof'])}</details>
+  {study.limits(d)}
+  {project}
   <h3 id="practice{n:02}">Practice</h3>
   <p>{d['exercise']}</p>
+  <details class="solution"><summary>Hint</summary><p>{escape(d["note"]["hint"])}</p></details>
   <details class="solution"><summary>Show solution</summary><p>{d['answer']}</p></details>
+  {problems}
+  <details class="coverage" id="map{n:02}"><summary>CLRS coverage, assumptions and open work</summary>
+  {d["coverage"]}</details>
+  <nav class="jump">{following}</nav>
   <section class="modules" id="files{n:02}" aria-labelledby="label{n:02}">
     <div class="overline">Chapter {n:02} &nbsp; / &nbsp; {_plural(len(files), 'file')}</div>
     <h3 id="label{n:02}">Lean sources and proofs</h3>
@@ -102,19 +128,21 @@ def build(intro, chapters, modules, dest):
     """Write a portable HTML document. No fetches, library imports or server are needed to read it."""
     nav, body, options = [], [], []
     index = {}
+    notes = study.annotations(chapters, modules)
     for i, d in enumerate(chapters):
         n = d["n"]
         files = modules[n]
         topic = escape(d['topic'])
         nav.append(f'<a href="#ch{n:02}"><b>{n:02}</b><span>{topic}</span></a>')
         options.append(f'<option value="{n}">{n:02} · {topic}</option>')
-        body.append(_chapter(d, files, chapters[i + 1] if i + 1 < len(chapters) else None))
+        body.append(_chapter(d, files, chapters[i + 1] if i + 1 < len(chapters) else None, notes))
         for m in files:
             if m['id'] in index:
                 raise ValueError(f"Duplicate module ID {m['id']}")
             index[m['id']] = [n, m['path'], m['symbols']]
     # Avoid an accidental closing script tag even in a quoted Lean identifier.
     data = json.dumps(index, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
+    annotations = json.dumps(notes, ensure_ascii=False, separators=(",", ":")).replace("<", r"\u003c")
     css = (ROOT / "reader.css").read_text(encoding="utf-8")
     html = f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -128,27 +156,30 @@ def build(intro, chapters, modules, dest):
  <a class="brand" href="#start">AItoBit <span>/ Lean 4</span></a>
  <nav aria-label="Book">
  <button type="button" class="enhanced" data-action="find" aria-haspopup="dialog">Search <kbd>/</kbd></button>
- <a href="#contents">Contents</a><a href="{PDF}">PDF</a><a href="{VERSO}">Verso</a>
+ <a href="#contents">Contents</a><a href="{GUIDE}">Guide PDF</a><a href="{PDF}">Atlas</a><a href="{VERSO}">Verso</a>
  <a class="github" href="{REPO}/tree/main/book">Source ↗</a></nav>
 </header>
 <div class="layout">
 <aside id="contents"><h2>Contents</h2>
-<a href="#start"><b>00</b><span>Reading the book</span></a>{''.join(nav)}</aside>
+<a href="#start"><b>00</b><span>Reading the book</span></a>
+<a href="#foundations"><b>§</b><span>Notation and prerequisites</span></a>{''.join(nav)}</aside>
 <main id="start">
-<div class="overline">Expanded edition &nbsp; / &nbsp; {_plural(len(chapters), 'chapter')} &nbsp; / &nbsp; {_plural(len(index), 'Lean file')}</div>
+<div class="overline">Study edition · {study.DATE} &nbsp; / &nbsp; {_plural(len(chapters), 'chapter')} &nbsp; / &nbsp; {_plural(len(index), 'Lean file')}</div>
 <h1>Functional Data Structures and Algorithms <em>in Lean 4</em></h1>
+<p class="overline">A verified companion to CLRS · Selective coverage</p>
 <p class="lead">{intro[0]}</p>
 {_paras(intro[1:4])}
 <div class="guide">
 <strong>From a statement to its proof</strong>
 <p>Open a chapter’s file list to read the Lean code in context.
 <span class="enhanced">Use Search to find a file or declaration, then choose a result to jump to its line.
-Inside a file, select a line number to link to it.</span></p>
-<a href="#files01">Browse chapter 1 files →</a>
+Inside a file, select a line number to link to it. Files marked with notes put the explanation above the corresponding declaration. Toggle notes to see the source alone.</span></p>
+<a href="#foundations">Learn the notation</a> · <a href="{study.CHECKS}">Verification report</a>
 </div>
 <h2 class="minor">{intro[4]}</h2><p>{intro[5]}</p>{_figure(intro[6], 'A proof by induction')}
 {_paras(intro[7:9])}
 <h2 class="minor">{intro[9]}</h2>{_paras(intro[10:])}
+<article id="foundations">{study.foundations().replace("<h1>", "<h2>").replace("</h1>", "</h2>")}</article>
 <footer><a href="#contents">Contents ↑</a><a href="#ch01">Begin chapter 1 →</a></footer>
 {''.join(body)}
 </main>
@@ -168,6 +199,7 @@ Inside a file, select a line number to link to it.</span></p>
  <div id="hits"></div>
 </dialog>
 <script type="application/json" id="index">{data}</script>
+<script type="application/json" id="notes">{annotations}</script>
 <script>{_SCRIPT}</script>
 </body></html>'''
     Path(dest).write_text(html, encoding="utf-8", newline="\n")
@@ -178,6 +210,7 @@ _SCRIPT = r"""
   'use strict';
   const el = id => document.getElementById(id);
   const book = JSON.parse(el('index').textContent);
+  const notes = JSON.parse(el('notes').textContent);
   const search = el('search'), query = el('query'), scope = el('chapter'), kind = el('kind');
   const hits = el('hits'), count = el('matches');
   let activeLine = null, results = [], shown = 0, marked = null;
@@ -196,8 +229,33 @@ _SCRIPT = r"""
     const code = box.querySelector('code');
     const raw = code.textContent, lines = raw.split('\n');
     const frag = document.createDocumentFragment();
+    const commentary = notes[box.id];
+    if (commentary) {
+      const toggle = make('button', 'Hide notes');
+      toggle.type = 'button';
+      toggle.setAttribute('aria-pressed', 'true');
+      toggle.onclick = () => {
+        const off = code.classList.toggle('plain');
+        toggle.setAttribute('aria-pressed', String(!off));
+        toggle.textContent = off ? 'Show notes' : 'Hide notes';
+        if (activeLine && box.contains(activeLine)) go();
+      };
+      tools.append(toggle);
+    }
     for (let i = 0; i < lines.length; i++) {
       if (i === lines.length - 1 && !lines[i]) break;
+      const note = commentary?.[i + 1];
+      if (note) {
+        const block = make('span', null, 'explanation');
+        block.setAttribute('role', 'note');
+        for (const [key, label] of [['specification','Specification'],['statement','Theorem'],['proof','Proof']]) {
+          if (!note[key]) continue;
+          const para = make('span');
+          para.append(make('strong', label + '. '), note[key]);
+          block.append(para);
+        }
+        frag.append(block);
+      }
       const line = make('span', null, 'row');
       line.id = box.id + '-L' + (i + 1);
       const link = make('a', null, 'num');
@@ -242,10 +300,12 @@ _SCRIPT = r"""
     copy.setAttribute('aria-live', 'polite');
     copy.onclick = async () => {
       try {
-        await navigator.clipboard.writeText(code.textContent);
+        await navigator.clipboard.writeText(raw);
         copy.textContent = 'Copied';
       } catch {
         const selection = window.getSelection(), range = document.createRange();
+        if (commentary && !code.classList.contains('plain'))
+          tools.querySelector('button[aria-pressed]').click();
         range.selectNodeContents(code);
         selection.removeAllRanges();
         selection.addRange(range);
@@ -264,6 +324,7 @@ _SCRIPT = r"""
     const box = el(match ? match[1] : key);
     if (activeLine) activeLine.classList.remove('selected');
     activeLine = null;
+    if (box?.classList.contains('coverage')) box.open = true;
     if (!box || !box.classList.contains('module')) return;
     box.open = true;
     enhance(box);
@@ -271,8 +332,12 @@ _SCRIPT = r"""
     if (activeLine) activeLine.classList.add('selected');
     const pre = box.querySelector('pre');
     box.scrollIntoView({block:'start'});
-    pre.scrollTop = activeLine
-      ? activeLine.getBoundingClientRect().top - pre.getBoundingClientRect().top + pre.scrollTop - pre.clientHeight * .22
+    const note = activeLine?.previousElementSibling;
+    const showNote = note?.classList.contains('explanation') && note.offsetHeight;
+    const target = showNote ? note : activeLine;
+    pre.scrollTop = target
+      ? target.getBoundingClientRect().top - pre.getBoundingClientRect().top + pre.scrollTop
+        - (showNote ? 10 : pre.clientHeight * .22)
       : 0;
     pre.scrollLeft = 0;
   }

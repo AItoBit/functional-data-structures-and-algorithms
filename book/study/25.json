@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use directed walks, induction on lists and the distinction between a missing value and the integer zero. An empty walk starts and ends at the same vertex.",
+  "representation": "Weights maps each ordered pair of vertices to an optional integer. The operation plus joins two available legs and fails if either is missing. The operation least keeps the cheaper available offer, returning none only when both are missing.",
+  "specification": "Given decidable vertex equality, weights with no negative closed walk and a list of permitted transfer vertices, compute a distance for each ordered pair. For every integer budget d the entry must fit d exactly when some permitted walk costs at most d.",
+  "pseudocode": "D = direct fares, also offering zero at each (a,a)\nfor k in reverse(pivots):\n    old = D\n    D = a fresh table with entries\n        D[a,b] = least(old[a,b],\n                       plus(old[a,k], old[k,b]))\nreturn D",
+  "trace": "Let the only edges be A to B for 6, B to C for -4, and C to B for 5. With pivots [C, B], B first gives A to C a fare of 2. C then offers 2 + 5 = 7 for A to B, so 6 survives. C to A stays missing.",
+  "invariant": "After processing a suffix of the pivot list, the budget test describes walks whose intermediate vertices belong to that suffix. Endpoints can be anywhere.",
+  "proof": "Induct on the pivot list, allowing the endpoints and budget to vary. With no pivots only an empty walk or an edge qualifies, exactly the initial offers. For a new pivot k, take any affordable walk. If k occurs several times internally, remove the stretch between its first and last internal visits. That closed stretch has nonnegative cost. The walk now either uses only old pivots or splits at k into two old walks. Their costs supply budgets with sum at most d. By induction the old entry or the joined offer therefore fits d. Conversely, induction realizes any affordable old offer by a walk. For an affordable joined offer, concatenate the two witnesses at k. Their summed cost still fits d.",
+  "cost": "For n vertices, writes_run counts n^3 + n^2 cell writes in the indexed model, including initialization. The functional recurrence alone gives no bound on recomputation.",
+  "limits": "A negative closed walk invalidates the deletion argument. The budget equivalence requires its explicit nonnegativity hypothesis.",
+  "hint": "To process C first, put it last in the pivot list. Look for an edge into C whose origin is reachable directly from A."
+}

@@ -62,6 +62,14 @@ pre code { color:var(--ink); tab-size:2 }
 .scope { font:.94rem/1.56 var(--ui); color:var(--teal) }
 .solution { border-left:3px solid var(--gold); padding:.5rem 1rem }
 .solution p { margin-bottom:0 }
+.coverage { margin:2rem 0; padding:1rem; border:1px solid var(--rule); overflow-wrap:anywhere }
+.coverage h2,#foundations h2:not(:first-child) { font-size:1.3rem; margin:2rem 0 .7rem }
+.coverage pre { overflow-wrap:anywhere }
+main table { width:100%; border-collapse:collapse; margin:1rem 0 1.6rem; font:.89rem/1.48 var(--ui) }
+main th,main td { text-align:left; vertical-align:top; padding:.55rem .65rem; border-bottom:1px solid var(--rule); overflow-wrap:anywhere }
+main th { color:var(--teal); background:var(--tint) }
+main td:first-child { font-weight:550 }
+main p,main h3,main figure { overflow-wrap:anywhere }
 summary { font-size:.9rem; font-weight:650; cursor:pointer }
 summary::marker { color:var(--teal) }
 .modules { scroll-margin-top:1rem; margin-top:2.5rem; border-top:2px solid var(--ink); padding-top:1.5rem }
@@ -87,6 +95,12 @@ summary::marker { color:var(--teal) }
 .source-area pre { margin:0; max-height:min(64vh,38rem); overflow:auto; padding:.7rem 0; position:relative; white-space:pre; background:var(--paper) }
 .source-area pre code { display:block; min-width:100%; width:max-content; font: .82rem/1.65 var(--code); font-variant-ligatures:none; padding:0 1rem }
 .source-area pre .wrap { width:auto; white-space:pre-wrap; overflow-wrap:anywhere }
+.source-area pre { container-type:inline-size }
+.explanation { display:block; white-space:normal; width:min(39rem,88cqw); margin:1rem .8rem; padding:.7rem 1rem; background:var(--tint); border-left:3px solid var(--gold); font:1rem/1.55 Georgia,serif; overflow-wrap:anywhere; user-select:none }
+.explanation > span { display:block }
+.explanation > span + span { margin-top:.6rem }
+.explanation strong { color:var(--teal) }
+.plain .explanation { display:none }
 .module[data-ready] pre code { padding:0 }
 .row { display:block; min-height:1.65em; padding:0 .9rem 0 4.3rem; position:relative }
 .num { position:absolute; display:block; width:3.55rem; left:0; text-align:right; padding-right:.7rem; border-right:1px solid var(--rule); text-decoration:none; user-select:none; color:var(--muted) }
@@ -117,6 +131,9 @@ dialog input { width:100%; font-size:1rem; border-color:var(--muted) }
   main { width:100%; max-width:45rem }
 }
 @media(max-width:680px) {
+  header nav { flex-wrap:wrap; justify-content:flex-end }
+  main table { display:block; overflow:auto; font-size:.83rem }
+  main td,main th { min-width:6rem; overflow-wrap:normal }
   :root { font-size:16px }
   header { font-size:.77rem; padding:.8rem 1rem; gap:.4rem }
   .brand { font-size:.86rem }

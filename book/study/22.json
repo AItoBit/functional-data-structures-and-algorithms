@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A directed walk follows edges in order and may revisit vertices. Its length is the number of edges. The source has a walk of length zero to itself. Fin n denotes the n vertex indices from zero through n − 1.",
+  "representation": "The graph maps each vertex to a list of outgoing neighbors. The search state holds a list of all vertices seen so far and an active list of the most recent discoveries. Both start with the source alone.",
+  "specification": "After k rounds of breadth-first search from s, vertex v is active exactly when a walk of length k reaches it from s and no shorter walk does. A vertex unreachable from s will never be active.",
+  "pseudocode": "seen = [s]\nactive = [s]\nrepeat k times\n  candidates = concatenate g[u] for u in active\n  fresh = [v for v in candidates if v not in seen]\n  active = keepFirstOccurrenceOfEach(fresh)\n  seen = seen ++ active",
+  "trace": "Take g[0] = [1, 2], g[1] = [3], g[2] = [3, 0], g[3] = [4] and g[4] = []. The first expansion gives [1, 2]. The second gives [3, 3, 0]. The filter drops 0 and duplicate removal leaves [3]. The third frontier is [4] and the fourth is empty.",
+  "invariant": "At the end of round k, seen contains exactly the vertices reachable by walks of at most k edges. An active vertex in any positive round was absent from the preceding seen list.",
+  "proof": "Prove the seen invariant by induction. At round zero only s qualifies. In the next round every new discovery extends a walk to an active vertex by one edge. Conversely, consider the last edge of any walk reaching the new length bound. Its predecessor was already seen. If newly active, it is expanded now. If discovered earlier, its outgoing edges were already processed and their destinations remain seen. Either way the endpoint is present. For k positive, being active means being seen at k but absent at k − 1. Applying the invariant twice gives a walk of length at most k and rules out every shorter one, forcing length k. Conversely such a shortest walk guarantees precisely that difference in membership. At zero the assertion follows from the source initialization.",
+  "cost": "Each reached vertex is expanded at most once. Testing membership in a list can take many comparisons per edge.",
+  "limits": "The result measures unweighted distance. The frontier alone loses the number of shortest walks.",
+  "hint": "Recompute the very first frontier after adding the edge. Mark everything in it as seen before expanding any of its vertices."
+}

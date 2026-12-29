@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A partial order records precedence, including transitive dependencies. A chain is a sequence of tasks in which each task precedes every later one. Count tasks, including both endpoints, when measuring its length.",
+  "representation": "S is the finite set of unfinished tasks. A task in S is ready when no smaller task remains there. Work is the size of S. Span is the maximum length of a chain in S, with span zero for the empty set.",
+  "specification": "With p positive, repeatedly choose a batch of ready tasks as large as p permits. Every such run finishing in t rounds must satisfy p times t at most work plus (p - 1) times span. Ties may be resolved arbitrarily.",
+  "pseudocode": "rounds = 0\nwhile S is nonempty:\n    R = tasks with no predecessor in S\n    B = any min(p, size(R)) members of R\n    S = S minus B\n    rounds = rounds + 1\nreturn rounds",
+  "trace": "Let A precede B and C, let both precede D, and leave E independent. With two processors, choose {A,E}, then {B,C}, then {D}. The successive pairs (work, span) are (5,3), (3,2), (1,1), (0,0). Six processor slots were available and one went unused.",
+  "invariant": "The quantity work + (p - 1) times span decreases by at least p per batch. A decrease larger than p explains why the final inequality can be strict.",
+  "proof": "Induct on the evidence for a greedy run. The empty run takes zero rounds. For a full batch, work falls by p and every remaining chain was already present. For a smaller batch, at least one task runs and all ready tasks run. Take a longest chain after the round. If it is empty, the old nonempty set contained a chain of length one. Otherwise its first task was previously unready, so an earlier predecessor can be prepended to make a longer chain in the old set. In either case span falls by at least one. The combined decrease is at least 1 + (p - 1). Add the current p slots to the inductive bound for the tail.",
+  "cost": "The model charges one round for a batch of unit tasks. Its bound includes idle slots but excludes time spent discovering ready tasks.",
+  "limits": "Greedy is a predicate on schedules. An actual scheduler may incur communication costs or run tasks of unequal duration.",
+  "hint": "Find a dependency chain that no number of processors can shorten. Count how many middle tasks fit in one round with the new processor count."
+}

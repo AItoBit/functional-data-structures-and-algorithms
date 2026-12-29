@@ -20,12 +20,16 @@ A change to the return type makes one recursive call enough. Define the result a
 
 Start at (0, 1). Each step moves the second entry to the front and writes the sum of the old entries at the back. The first three updates produce (1, 1), (1, 2) and (2, 3). Two more yield (3, 5) and (5, 8). Read 5 from the first position and 8 from the second.
 
-One more step gives (8, 13). Both new entries depend only on the old pair, so the earlier pairs may be discarded when evaluating the updates in order. In the check below, a fold uses one list element per update. Its values are immaterial. The length of the list supplies the number of steps.
+One more step gives (8, 13). Both new entries depend only on the old pair, so the earlier pairs may be discarded when evaluating the updates in order. Here are the recursive equations used by the chapter. Checking two adjacent pairs tests the update as well as the fifth term.
 
 ```lean
-example : (List.range 5).foldl
-    (fun (p : Nat × Nat) _ => (p.2, p.1 + p.2)) (0, 1) =
-    ((5, 8) : Nat × Nat) := by decide
+def rolling : Nat → Nat × Nat
+  | 0 => (0, 1)
+  | n+1 =>
+    let (a, b) := rolling n
+    (b, a+b)
+
+example : rolling 5 = (5, 8) ∧ rolling 6 = (8, 13) := by decide
 ```
 
 # Strengthen the induction hypothesis

@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Inorder traversal visits the left subtree, the root and the right subtree in that order. Erasing a value from a list removes its first occurrence and leaves the list unchanged when the value is absent.",
+  "representation": "A tree is empty or a node with two subtrees and a key in a linear order. Validity means the inorder list is strictly increasing. The replacement policy chooses either the next larger key or the next smaller key.",
+  "specification": "Given a valid tree, a target x and either policy, return a tree whose inorder traversal equals the old traversal with x erased. A successful deletion removes exactly one key. A missing target leaves the traversal unchanged.",
+  "pseudocode": "if the tree is empty, return it\nlet L, y, R be the left subtree, key and right subtree\nif x < y, return node(delete x from L, y, R)\nif y < x, return node(L, y, delete x from R)\nif either subtree is empty, return the other\nextract the minimum of R or maximum of L as directed\nreturn a node with that key and the remaining subtrees",
+  "trace": "Use a root 8 with left child 3 and right child 12. Give 3 the children 1 and 5. To delete 3 descend left once. Promoting 5 leaves 1 as its left child. Promoting 1 instead leaves 5 as its right child. Both traversals give [1, 5, 8, 12].",
+  "invariant": "Every key left of a node is smaller than its key, and every key on the right is larger. Joining two subtrees preserves the concatenation of their inorder lists.",
+  "proof": "Induct on the tree. Erasing from an empty traversal makes no change. At a node with key y, both subtrees are valid. If x is smaller, it cannot occur at y or on the right. Erasing from the left traversal therefore suffices, even if x is absent, and induction gives that result. For larger x the same reasoning applies on the right. At equality, erasure skips the entire left traversal and removes y. Joining must produce the two remaining traversals in sequence. An empty side is immediate. Otherwise extracting the first key on the right or the last on the left places precisely that key at the boundary. This proves the equation.",
+  "cost": "The chapter bounds deletion visits by the tree height measured in internal nodes, including the descent to extract a replacement.",
+  "limits": "Erasure preserves strict order because it gives a sublist. The resulting tree can still have linear height.",
+  "hint": "Draw each replacement root, then trace comparisons with the target. Include the first comparison even when it ends the search."
+}

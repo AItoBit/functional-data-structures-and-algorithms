@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Review matrix multiplication, transposition and the dot product, which sums products of corresponding coordinates. All row and column sets are finite and all arithmetic takes place in an ordered field.",
+  "representation": "Each column of A describes how one parameter affects the measurements. At parameters x the predictions are Ax. The residual r = b - Ax measures their discrepancy from observations b. Its energy is the sum of the squares of its entries.",
+  "specification": "Given x satisfying the normal equations (transpose A)Ax = (transpose A)b and any alternative y, compute the change in residual energy from the prediction change alone. The following comparison assumes that x is supplied.",
+  "pseudocode": "r = b - A x\ncheck (transpose A) r = 0\nv = y - x\nu = A v\nreturn dot(r,r) + dot(u,u)",
+  "trace": "Fit a single scale factor to the column (1,2) with observations (3,1). At x = 1 the residual (2,-1) has dot product zero with the column. Its energy is 5. Moving to y = 3 changes predictions by (2,4), adding 20. Directly, the residual becomes (0,-5), giving the same 25.",
+  "invariant": "Every change in the predictions is perpendicular to the original residual. Checking this on the individual columns suffices because all prediction changes are linear combinations of them.",
+  "proof": "Write T for the transpose of A. The hypothesis gives Tr = Tb - (TA)x = 0. For any parameter displacement v, regroup the finite sums in the dot product of Av with r. The result is the dot product of v with Tr, hence zero. Take v = y - x and put u = Av. By linearity the residual at y is r - u. Expanding its dot product with itself gives two energies minus the two cross terms. One cross term vanishes by the preceding calculation and the other by symmetry. This proves the identity. Since each square is nonnegative, x minimizes residual energy.",
+  "cost": "Direct evaluation uses two products by A and one by its transpose, plus vector operations. Finding a solution to the normal equations is a separate calculation.",
+  "limits": "If a nonzero v satisfies Av = 0, moving from x to x + v changes nothing. The separate uniqueness theorem requires injectivity.",
+  "hint": "First find the change in the constant prediction. Write that same change in every row before taking its dot product with itself."
+}

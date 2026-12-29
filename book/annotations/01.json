@@ -1,0 +1,59 @@
+{
+  "path": "Role/Algorithms.lean",
+  "notes": {
+    "12": {
+      "specification": "Given a relation between inputs and acceptable outputs and a function from inputs to outputs, require that every input and its computed answer satisfy the relation. Several answers may be acceptable for the same input."
+    },
+    "17": {
+      "specification": "Given a deterministic step, a natural fuel budget and a starting state, inspect at most that many steps. Each inspection either supplies the next state or returns an answer wrapped in some. Exhausting the budget before a return yields none."
+    },
+    "25": {
+      "statement": "Two successful runs from the same state under the same step function give equal answers, even if their fuel budgets differ.",
+      "proof": "Induct on the first budget, leaving the second budget and state arbitrary. Neither budget can be zero, and both runs see the same first step. A return fixes both answers immediately, while a transition puts both runs in the same new state with one unit removed from each budget, so induction applies."
+    },
+    "43": {
+      "specification": "Given an input specification, an initialization function and a step function, require that each input has some finite budget under which the machine returns an answer satisfying the specification. The budget may depend on the input."
+    },
+    "48": {
+      "statement": "A deterministic machine solves the specification exactly when every input has a successful run and every successful run, at any budget, satisfies the specification.",
+      "proof": "A successful correct run witnesses termination, and uniqueness identifies its result with the answer of any other successful run from that input. Conversely, take the successful run guaranteed by termination and apply the correctness assumption to that very run."
+    },
+    "73": {
+      "specification": "For lists over a linear order, accept a proposed output when it retains every input occurrence and each entry is at most every entry that follows it. The permutation requirement accounts for repeated values."
+    },
+    "76": {
+      "specification": "Sort a list of values in nondecreasing order by merge sort. Compare two values by deciding whether the first is less than or equal to the second, allowing equality."
+    },
+    "79": {
+      "statement": "For every input list, sortValues returns a permutation of the input.",
+      "proof": "Apply the library permutation theorem for merge sort with the chosen comparison. It accounts for every occurrence independently of the order in which the merge selects heads."
+    },
+    "82": {
+      "statement": "For every input list, each entry of sortValues is at most every later entry.",
+      "proof": "The library ordering theorem for merge sort requires a transitive comparison that orders each pair in at least one direction. Reading a successful Boolean test as the corresponding inequality reduces these conditions to transitivity and totality of the given linear order."
+    },
+    "88": {
+      "statement": "On every list over a linear order, sortValues solves the sorting problem.",
+      "proof": "Fix an input. The permutation theorem supplies preservation of all occurrences, and the ordering theorem supplies the comparison of every earlier entry with every later one. Together they are exactly the two requirements of the sorting relation."
+    },
+    "92": {
+      "specification": "Take a pair consisting of pending keys and an accumulator. If no keys remain, return the accumulator. Otherwise remove the first pending key, merge its singleton list with the accumulator and continue with the resulting pair. An ordered accumulator keeps the merge ordered."
+    },
+    "96": {
+      "statement": "For any key x and accumulator, merging [x] with the accumulator permutes the list obtained by placing x at its front. This holds even for an unordered accumulator.",
+      "proof": "The library merge theorem identifies the output as a permutation of the concatenated inputs. Concatenating [x] with the accumulator simply places x at its front."
+    },
+    "100": {
+      "statement": "If the accumulator is nondecreasing, merging a singleton [x] into it gives a nondecreasing list.",
+      "proof": "A singleton has no pair out of order, and the second list is ordered by hypothesis. Transitivity and totality of the linear order justify the Boolean comparison in the library theorem on merging two ordered lists."
+    },
+    "109": {
+      "statement": "For any pending list and nondecreasing accumulator, a budget of one more than the number of pending keys yields a sorted permutation of the pending list followed by the accumulator.",
+      "proof": "Induct on the pending list with the accumulator arbitrary. An empty list needs one inspection to return the accumulator, while a nonempty one spends a step merging its head into an ordered accumulator and leaves exactly the budget needed by induction. Undo the merge permutation and move the inserted key back across the pending tail to recover the original concatenation."
+    },
+    "121": {
+      "statement": "Starting with the entire input pending and the accumulator empty, the insertion machine solves the sorting problem on every list.",
+      "proof": "The empty accumulator is ordered. Apply the preceding run theorem with this accumulator and the budget equal to the input length plus one. Appending the empty list leaves the original input unchanged."
+    }
+  }
+}

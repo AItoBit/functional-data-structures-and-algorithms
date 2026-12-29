@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use the Fibonacci numbers F(0) = 0, F(1) = 1 and F(i + 2) = F(i + 1) + F(i). These numbers never decrease. The degree of a node in this chapter counts its children, excluding its parent.",
+  "representation": "Keep only the shape of a rooted heap tree. Each node lists its surviving children in the order their edges were created. The oldest has index zero. The size of the tree includes its root.",
+  "specification": "Compute the number of nodes in a shape by summing child sizes and adding one. If the linkage conditions of Valid 2 hold throughout the shape and its root has degree k, its size must be at least F(k + 2).",
+  "pseudocode": "size(node)\n  count = 1\n  for child in node.children\n    count = count + size(child)\n  return count",
+  "trace": "Build a root with four children. The first two are leaves. The third has one leaf and the fourth has two leaves. The child sizes are 1, 1, 2, 3. Adding the root gives 8, exactly F(6). For the four child degrees 0, 0, 1, 2, the inequalities i + 1 ≤ degree + 2 all hold.",
+  "invariant": "At linkage the parent already had at least the i surviving older children. The new child had the same degree as the parent. It may have lost at most one child while remaining attached. This information must hold recursively on every edge.",
+  "proof": "Induct over the child subtrees. A leaf contributes one node, equal to F(2). For a child at position i, let d be its present degree. The linkage evidence implies i ≤ d + 1, so F(i + 1) ≤ F(d + 2). By induction this last quantity is at most the child's size. Adding the k bounds and one for the root gives at least 1 + F(1) + ... + F(k). This equals F(k + 2). Indeed the empty sum gives F(2), and increasing k by one adds exactly the next term required by the recurrence.",
+  "cost": "The separate golden-ratio estimate converts this lower bound on size into a logarithmic upper bound on degree. Height can still grow linearly.",
+  "limits": "The theorem assumes the linkage evidence. Preservation of that evidence by every executable heap update remains open.",
+  "hint": "Find the Fibonacci index corresponding to degree six and compare the required size with the available nodes."
+}

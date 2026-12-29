@@ -47,7 +47,7 @@ A sorting routine can return a perfectly ordered list and still lose half its in
 
 The 35 chapters of this book contain all 1,026 Lean files from the [AItoBit formalization](https://github.com/AItoBit/functional-data-structures-and-algorithms) at [revision e5524e7](https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420). Start with the worked example in a chapter, then follow its reading guide into the definitions, algorithms and proofs. Each file includes its imports and surrounding context.
 
-Verso checks the introductory examples. The short theorem statement beside each example is a preview. The complete proof appears in the chapter’s source collection, followed by the rest of its file. Use the original Lake project to check these listings against their Mathlib dependencies.
+Verso checks the introductory examples. Some test a calculation or a small model. The [study guide](https://github.com/AItoBit/functional-data-structures-and-algorithms/raw/refs/heads/main/book/StudyGuide.pdf) pairs each featured proof with its mathematical argument and the chapter’s coverage map. Use the original Lake project to check the full listings against Mathlib.
 
 For a first pass, read chapters 1, 2 and 8 together. Each adds something to the meaning of sorting. For a second route, follow the witnesses of optimality in chapters 23, 26 and 29. A cut, a flow or a set of prices can settle a question without repeating the search.
 

@@ -1,0 +1,12 @@
+{
+  "prerequisites": "A linear order lets one comparison place a pair in nondecreasing order. The minimum of two values is one of them, as is the maximum. Even and odd lengths lead to different base cases.",
+  "representation": "The result of both is optional. An empty input produces none. A successful result contains a lower value, an upper value and a natural number counting key comparisons. Positions of the witnesses are unnecessary.",
+  "specification": "For every nonempty list of length n, return two values that occur in it and enclose every entry, including equal ones. The third component must equal floor((3n + 1)/2) - 2.",
+  "pseudocode": "if the list is empty, return none\nif it contains only x, return some(x, x, 0)\norder its first pair as a <= b with one comparison\nresult = both(the remaining list)\nif result is none, return some(a, b, 1)\nlet (l, u, c) be the returned triple\nreturn some(min(a, l), max(b, u), c + 3)",
+  "trace": "Try [6, 1, 4, 6, 2, 3]. The final pair supplies (2, 3, 1). Incorporating [4, 6] gives (2, 6, 4). The first pair then gives (1, 6, 7). The two occurrences of 6 need no tie-breaking rule.",
+  "invariant": "A completed recursive call gives witnesses drawn from the processed suffix. They bound every key in that suffix, and the count depends only on its length.",
+  "proof": "A singleton supplies both witnesses without a comparison. For two entries, ordering the pair gives both witnesses at cost one. The formula agrees in both cases. For a longer list, apply the induction hypothesis to the nonempty tail after the first pair. Take the smaller of the two lower candidates and the larger of the two upper candidates. Each selected value still belongs to the input. The new interval contains both the ordered pair and the entire tail interval, hence every key. Increasing the tail length by two adds six to the numerator before division by two, so the formula increases by exactly three, as required.",
+  "cost": "Each additional pair costs one internal comparison and two comparisons against the tail bounds. Separate scans use 2(n - 1) comparisons.",
+  "limits": "The count covers key comparisons. It excludes list traversal and allocation of the optional result.",
+  "hint": "Write the length as a number of full recursive steps plus a base case. Compare the last base case before and after extending the list."
+}

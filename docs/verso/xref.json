@@ -20957,8 +20957,14 @@
  {"title": "Verso.Genre.Manual.example",
   "description": null,
   "contents":
-  {"drain_spec": [{"id": "drain_spec", "data": null, "address": "/"}],
-   "drain": [{"id": "drain_spec", "data": null, "address": "/"}]}},
+  {"rolling": [{"id": "rolling", "data": null, "address": "/"}],
+   "move": [{"id": "move", "data": null, "address": "/"}],
+   "insertRun": [{"id": "insertRun", "data": null, "address": "/"}],
+   "drain_spec": [{"id": "drain_spec", "data": null, "address": "/"}],
+   "drain": [{"id": "drain_spec", "data": null, "address": "/"}],
+   "coverScan": [{"id": "coverScan", "data": null, "address": "/"}],
+   "byTens": [{"id": "byTens", "data": null, "address": "/"}],
+   "bookJobs": [{"id": "bookJobs", "data": null, "address": "/"}]}},
  "Verso.Genre.Manual.doc.tech":
  {"title": "Terminology",
   "description": "Definitions of technical terms",

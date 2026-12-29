@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Use polynomial evaluation and induction on an exponent. Coefficients belong to a commutative ring, so sums and products can be rearranged. No division is needed for the forward transform.",
+  "representation": "A length N = 2^d input maps indices 0 through N - 1 to coefficients in ascending degree. The output is an array carrying a proof of its length. A twiddle is a stored power of w.",
+  "specification": "Return at index k the sum of a[j] times w^(j*k) over the input indices j. When N = 2n, assume w^n = -1. At length one there is no condition on w.",
+  "pseudocode": "if N = 1: return [a[0]]\nE = FFT(even positions, w^2)\nO = FFT(odd positions, w^2)\nfor j from 0 through N/2 - 1:\n    t = w^j * O[j]\n    out[j], out[j+N/2] = E[j] + t, E[j] - t\nreturn out",
+  "trace": "For [2,1,0,3] and w = i with i^2 = -1, the smaller transforms use -1 and give E = [2,2], O = [4,-2]. At j = 0 the pair is (6,-2). At j = 1 it is (2 - 2i, 2 + 2i). Reading the array in index order gives [6, 2 - 2i, -2, 2 + 2i].",
+  "invariant": "At each merge, the two subarrays represent evaluations of the even and odd coefficient lists at powers of the squared root.",
+  "proof": "Induct on d. At length one only k = 0 is possible, so the sum is the sole coefficient. At length 2n the squared root satisfies the smaller hypothesis whenever n exceeds one, since (w^2)^(n/2) = w^n. Apply induction to both halves. Splitting the defining sum into even and odd indices gives E[j] + w^j O[j] for j below n. At j + n both smaller sums repeat because (w^2)^n = 1. The extra factor w^n reverses the sign of the odd contribution. These are precisely the two stored entries.",
+  "cost": "The ringWork model charges four operations per butterfly including a twiddle update, plus one squaring per internal call. Its proved bound is (2d + 1) times N.",
+  "limits": "The proof uses exact arithmetic. It gives no numerical error estimate for floating-point butterflies.",
+  "hint": "Track the coefficient at index zero through the defining sum. What is its multiplier for an arbitrary output index k?"
+}

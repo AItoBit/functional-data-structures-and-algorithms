@@ -1,0 +1,12 @@
+{
+  "prerequisites": "Recall array indexing from zero and a left fold, which updates an accumulator once per list element. Piece lengths are positive natural numbers. Prices and revenues can be negative integers.",
+  "representation": "A row stores a list of lengths and a revenue. A feasible list sums to the requested length and uses only positive pieces. The row for zero is the empty list with revenue zero.",
+  "specification": "Suppose every row read at index j from 0 through n gives a feasible plan of maximum revenue for j, with its revenue recorded correctly. Then choose p n a must produce such a row for length n + 1, using the same price function p.",
+  "pseudocode": "m = n + 1\ncandidate(j) = ([m - j] ++ a[j].cuts,\n                p(m - j) + a[j].revenue)\nbest = candidate(n)\nfor j in range(n)\n  if candidate(j).revenue >= best.revenue\n    best = candidate(j)",
+  "trace": "With prices 2, 6, 7, 11, the length-three row first tries [1, 2] for 8. The whole piece earns 7, then [2, 1] earns 8 and wins the tie. At length four the residual lengths are tried in order 3, 0, 1, 2. Their revenues are 10, 11, 9, 12. The final row contains [2, 2] and 12.",
+  "invariant": "The running winner is one of the candidates already examined and earns at least as much as each of them. Starting with a real candidate matters when all prices are negative.",
+  "proof": "For every j ≤ n, the new piece has length n + 1 − j, which is positive. The row at j supplies exactly the remaining length. Adding the new price gives the true value of that candidate, so the fold winner is feasible and priced correctly. Now take any feasible competing plan. It has a first piece x since its total length is positive. The tail sums to j = n + 1 − x ≤ n. By hypothesis the stored row for j earns at least the tail's value. Adding p(x) preserves this inequality. That candidate occurs either as the initial winner or in the subsequent scan. The final winner therefore matches or exceeds the competitor.",
+  "cost": "Row m considers m candidates. Through length N the model counts N(N + 1)/2 candidate scans.",
+  "limits": "The recurrence adds independent piece prices. A cut fee needs a separate charge for each genuine split.",
+  "hint": "Write the earnings of each plan as its original revenue minus the fee times its number of cuts. A single piece requires no cut."
+}
