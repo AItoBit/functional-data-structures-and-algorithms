@@ -45,9 +45,9 @@ authors := ["AItoBit"]
 
 A sorting routine can return a perfectly ordered list and still lose half its input. A search tree can have short paths and still send a lookup in the wrong direction. How do we write a claim strong enough to rule out the bug we care about?
 
-This book follows the 35 chapters of the [AItoBit formalization](https://github.com/AItoBit/functional-data-structures-and-algorithms). Each chapter works through one question, checks a small example in Lean and traces the argument behind a general result. Follow the chapter topic to its project or the theorem name to its declaration at [revision e5524e7](https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420).
+The 35 chapters of this book contain all 1,026 Lean files from the [AItoBit formalization](https://github.com/AItoBit/functional-data-structures-and-algorithms) at [revision e5524e7](https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420). Start with the worked example in a chapter, then follow its reading guide into the definitions, algorithms and proofs. Each file includes its imports and surrounding context.
 
-The first code block in each chapter is a checked example. The second is a declaration excerpt from the linked project, where surrounding variables, type classes and definitions give the statement its meaning. The book checks its own examples independently of those Mathlib projects.
+Verso checks the introductory examples. The short theorem statement beside each example is a preview. The complete proof appears in the chapter’s source collection, followed by the rest of its file. Use the original Lake project to check these listings against their Mathlib dependencies.
 
 For a first pass, read chapters 1, 2 and 8 together. Each adds something to the meaning of sorting. For a second route, follow the witnesses of optimality in chapters 23, 26 and 29. A cut, a flow or a set of prices can settle a question without repeating the search.
 
@@ -76,7 +76,7 @@ The phrase `generalizing acc` keeps that suffix arbitrary in the induction hypot
 
 *Sources and editions*
 
-The chapter sequence follows Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein, Introduction to Algorithms, third edition, MIT Press, 2009. This companion presents selected developments from AItoBit’s repository. The linked projects document the rest of their coverage.
+The chapter sequence follows Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein, Introduction to Algorithms, third edition, MIT Press, 2009. The source collection covers the repository as published. Each project’s README records assumptions and open problems.
 
 [Read the PDF](https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/main/book/Algorithms.pdf) or [build the Verso edition](https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/main/book). For background, see [Theorem Proving in Lean 4](https://lean-lang.org/theorem_proving_in_lean4/) and [Verso](https://github.com/leanprover/verso).
 

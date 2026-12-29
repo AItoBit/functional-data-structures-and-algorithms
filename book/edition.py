@@ -10,12 +10,16 @@ from reportlab.lib.styles import ParagraphStyle
 from reportlab.pdfbase import pdfmetrics as fm
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.platypus import Paragraph
+from reportlab import rl_config
+import library
+import full_reader
+import print_source
+
+rl_config.useA85 = 0
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "_out"
 TITLE = "Functional Data Structures and Algorithms in Lean 4"
-REPO = "https://github.com/AItoBit/functional-data-structures-and-algorithms"
-PDF = REPO + "/blob/main/book/Algorithms.pdf"
 
 def inline(nodes):
     out = []
@@ -61,8 +65,8 @@ def read_book():
     intro = blocks(root)
     chapters = []
     for n, part in enumerate(root["sections"], 1):
-        a, b, c = part["sections"]
-        topic, lead, p, q = blocks(part)
+        a, b, c, collection = part["sections"]
+        topic, lead, p, q, nav = blocks(part)
         x, y, code = blocks(a)
         theorem, sig, m, k, scope = blocks(b)
         question, answer = blocks(c)
@@ -73,62 +77,10 @@ def read_book():
             lead=lead, concept=[p, q], exampleTitle=a["title"], example=[x, y],
             lean=code, proofTitle=b["title"], proof=[m, k], limit=scope,
             exercise=question, answer=answer.removeprefix("<strong>Solution.</strong> "),
-            theorem=thm, sig=sig, clink=tc, tlink=ts))
+            theorem=thm, sig=sig, clink=tc, tlink=ts,
+            guide=collection["blocks"][0]["para"][0]["text"]))
     assert len(chapters) == 35 and len(intro) == 12
-    return intro, chapters
-
-def reader(intro, chapters):
-    contents, body = [], []
-    def paras(lines):
-        return "".join(f"<p>{s}</p>" for s in lines)
-    def block(code, label):
-        return f'<figure><figcaption>{label}</figcaption><pre><code>{escape(code)}</code></pre></figure>'
-    for d in chapters:
-        n = d['n']
-        contents.append(f'<a href="#ch{n:02}"><b>{n:02}</b> {d["topic"]}</a>')
-        after = (f'<a href="#ch{n+1:02}">Next · {chapters[n]["topic"]} →</a>'
-                 if n < len(chapters) else '<a href="#start">Return to the introduction ↑</a>')
-        body.append(f'''
-<article id="ch{n:02}">
-  <div class="label"><a href="{d['clink']}">{n:02} &nbsp; {d['topic']}</a></div>
-  <h2>{d['title']}</h2>
-  <p class="lead">{d['lead']}</p>
-  {paras(d['concept'])}
-  <h3>{d['exampleTitle']}</h3>
-  {paras(d['example'])}
-  {block(d['lean'], "Checked example · Lean 4")}
-  <h3>{d['proofTitle']}</h3>
-  {block(d['sig'], f'<a href="{d["tlink"]}">Source · {d["theorem"]} ↗</a>')}
-  {paras(d['proof'])}
-  <p class="scope"><strong>Scope.</strong> {d['limit']}</p>
-  <h3>Practice</h3>
-  <p>{d['exercise']}</p>
-  <details><summary>Show solution</summary><p>{d['answer']}</p></details>
-  <footer><a href="#contents">Contents ↑</a> {after}</footer>
-</article>''')
-    doc = f'''<!doctype html>
-<html lang="en"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{TITLE}</title>
-<style>
-{(HERE / "reader.css").read_text(encoding="utf-8")}
-</style></head>
-<body>
-<header><a href="#start">AItoBit &nbsp; / &nbsp; Lean 4</a>
-<nav><a href="#contents">Contents</a><a href="{PDF}">PDF</a><a href="https://aitobit.github.io/functional-data-structures-and-algorithms/verso/">Verso</a><a href="{REPO}/tree/main/book">Source ↗</a></nav></header>
-<div class="layout"><aside id="contents"><h2>Contents</h2>
-<a href="#start"><b>00</b> Reading the book</a>{''.join(contents)}</aside>
-<main id="start">
-<div class="label">A companion to the AItoBit formalization</div>
-<h1>Functional Data Structures and Algorithms <em>in Lean 4</em></h1>
-<p class="lead">{intro[0]}</p>
-{paras(intro[1:4])}
-<h3>{intro[4]}</h3><p>{intro[5]}</p>{block(intro[6], 'A proof by induction')}
-{paras(intro[7:9])}<h3>{intro[9]}</h3>{paras(intro[10:])}
-<footer><a href="#contents">Contents ↑</a><a href="#ch01">Begin chapter 1 →</a></footer>
-{''.join(body)}
-</main></div></body></html>'''
-    (OUT / 'index.html').write_text(doc, encoding='utf-8')
+    return intro, chapters, library.load_sources(root)
 
 W, H, M = 594, 810, 54
 TW = W - 2*M
@@ -155,7 +107,7 @@ class Print:
         self.c = canvas.Canvas(str(path), pagesize=(W,H), pageCompression=1, invariant=1)
         self.c.setTitle(TITLE)
         self.c.setAuthor("AItoBit")
-        self.c.setSubject("Worked examples and proof techniques from 35 Lean projects")
+        self.c.setSubject("35 chapters with the algorithms and Lean proofs from all 1,026 source files")
         self.c.setCreator("Verso and ReportLab")
         self.on = True
         self.pg = 0
@@ -191,8 +143,9 @@ class Print:
 
     def start(self, key, name, right=None, level=0):
         self.pg += 1
-        self.c.bookmarkPage(key)
-        self.c.addOutlineEntry(name, key, level, closed=False)
+        if key:
+            self.c.bookmarkPage(key)
+            self.c.addOutlineEntry(name, key, level, closed=(level==0))
         if right is None:
             return
         self.txt(M,35,'FUNCTIONAL ALGORITHMS     /     LEAN 4','Bold',8.4,TEAL)
@@ -242,12 +195,12 @@ class Print:
         self.start('cover',TITLE)
         self.rect(0,0,W,H,NAVY)
         self.txt(M,60,'AItoBit','Bold',17,WHITE)
-        self.txt(W-M,59,'VERSO EDITION     /     35 CHAPTERS','Bold',9,MINT,'right')
+        self.txt(W-M,59,'EXPANDED EDITION     /     35 CHAPTERS','Bold',9,MINT,'right')
         self.rule(80,color='#466171')
         for i,s in enumerate(['Functional Data','Structures and','Algorithms']):
             self.txt(M-3,158+i*55,s,'Bold',48,WHITE)
         self.txt(M-2,323,'in Lean 4','Bold',48,MINT)
-        self.txt(M,374,'Worked examples, invariants and proofs','Body',17,WHITE)
+        self.txt(M,374,'Implementations and proofs from 1,026 Lean files','Body',15.2,WHITE)
         # Every coloured path tracks a single key through a stable merge sort.
         values=[7,3,8,1,5,3,6,2]
         orders=[]
@@ -315,7 +268,7 @@ class Print:
                 self.rule(y)
                 self.txt(M,y+22,f'{n:02}','Bold',11.2,TEAL)
                 self.txt(M+36,y+22,d['topic'],'Sans',11.3)
-                self.txt(W-M,y+22,str(4+2*n).zfill(2),'Bold',10.4,MUTED,'right')
+                self.txt(W-M,y+22,str(d['page']).zfill(2),'Bold',10.4,MUTED,'right')
                 self.jump(f'c{n}',M,y,TW,34)
             self.c.showPage()
 
@@ -337,8 +290,8 @@ class Print:
         self.start(f'c{n}',f'{n:02}   {d["topic"]}',d['topic'])
         def first(s):
             self.txt(M,80,f'CHAPTER  {n:02}     /     WORKED EXAMPLE','Bold',9.5,TEAL)
-            self.txt(W-M,80,'CHAPTER FILES  >','Bold',8.1,TEAL,'right')
-            self.jump(d['clink'],W-M-111,60,111,32)
+            self.txt(W-M,80,'MODULE INDEX  /  '+str(d['page']+2)+'  >','Bold',8.1,TEAL,'right')
+            self.jump(f'map{n}',W-M-145,60,145,32)
             size=min(25.5, (TW-2)/width(d['title'],'Bold',1))
             y=self.para(d['title'],95,size,1.18,'Bold',NAVY)
             y=self.para(d['lead'],y+13,s+1.45,1.4,'Body',TEAL)
@@ -353,6 +306,8 @@ class Print:
         self.start(f'p{n}',d['proofTitle'],d['topic'],1)
         def second(s):
             self.txt(M,80,f'CHAPTER  {n:02}     /     PROOF AND PRACTICE','Bold',9.5,TEAL)
+            self.txt(W-M,80,'FULL PROOF  /  '+str(d['proofpage'])+'  >','Bold',8.1,TEAL,'right')
+            self.jump(f'full{n}',W-M-145,60,145,32)
             size=min(21.5, (TW-2)/width(d['proofTitle'],'Bold',1))
             y=self.para(d['proofTitle'],95,size,1.17,'Bold',NAVY)
             y=self.code(y+16,d['sig'],'THEOREM     /     '+d['theorem'],d['tlink'])
@@ -367,16 +322,112 @@ class Print:
         self.fit(second)
         self.c.showPage()
 
-    def render(self, intro, ds):
+    @staticmethod
+    def index_groups(files):
+        if len(files)<=26:
+            return [files]
+        split=min(26,(len(files)+1)//2)
+        return [files[:split], files[split:]]
+
+    def paginate(self,ds,modules):
+        page=6
+        for d in ds:
+            n=d['n']
+            d['page']=page
+            ms=modules[n]
+            page+=2+len(self.index_groups(ms))
+            target,_,line=d['tlink'].partition('#L')
+            for m in ms:
+                plan=print_source.plan(m)
+                m.update(page=page, pages=len(plan))
+                reconstructed=''.join(r.text for rows in plan for r in rows)
+                if reconstructed!=m['source'].replace(chr(10),''):
+                    raise ValueError(f'Text mismatch during page layout in {m["path"]}')
+                if m['url']==target:
+                    d['proofpage']=page+next(idx for idx,rows in enumerate(plan)
+                                             if rows[0].line<=int(line)<=rows[-1].line)
+                page+=len(plan)
+            assert 'proofpage' in d
+        return page-1
+
+    def module_index(self, chapter, files):
+        n=chapter['n']
+        groups=self.index_groups(files)
+        for k,group in enumerate(groups):
+            key=f'map{n}' if k==0 else f'more{n}'
+            self.start(key,'Module index' if not k else 'Module index (continued)',chapter['topic'],1)
+            self.txt(M,78,f'CHAPTER  {n:02}     /     READING GUIDE','Bold',9.3,TEAL)
+            self.txt(W-M,78,'CHAPTER ON GITHUB  >','Bold',8.1,TEAL,'right')
+            self.jump(chapter['clink'],W-M-135,54,135,34)
+            self.txt(M,112,'Algorithms and Lean proofs','Bold',21.7,NAVY)
+            if k==0:
+                y=self.para(escape(chapter['guide']),130,10.65,1.4)+19
+            else:
+                y=146
+            assert y<=256, (n,y)
+            self.txt(M,y,f'{len(files)} files   /   {sum(m["lines"] for m in files):,} lines','Bold',9,TEAL)
+            if len(groups)>1:
+                dest=f'more{n}' if k==0 else f'map{n}'
+                label='MORE MODULES  >' if k==0 else '<  PREVIOUS MODULES'
+                self.txt(W-M,y,label,'Bold',8,TEAL,'right')
+                self.jump(dest,W-M-130,y-15,130,22)
+            y+=12
+            self.rect(M,y,TW,20,GRAY)
+            self.txt(M+5,y+13,'LEAN FILE','Bold',8,NAVY)
+            for x,label in [(393,'DEFS'),(444,'PROOFS'),(490,'LINES'),(534,'PAGE')]:
+                self.txt(x,y+13,label,'Bold',7.9,NAVY,'right')
+            y+=20
+            rowheight=min(24,(720-y)/len(group))
+            assert rowheight>=15
+            for m in group:
+                h=y+rowheight*.5+3
+                fs=min(9.5,306/width(m['path'],'Mono',1))
+                self.txt(M+5,h,m['path'],'Mono',fs,NAVY)
+                for x,field in [(393,'defs'),(444,'proofs'),(490,'lines')]:
+                    self.txt(x,h,str(m[field]),'Sans',8.8,MUTED,'right')
+                self.txt(534,h,str(m['page']),'Bold',9.2,TEAL,'right')
+                self.jump(m['id'],M,y,TW,rowheight)
+                y+=rowheight
+                self.rule(y)
+            self.txt(M,y+18,'Counts include written def and abbrev declarations, and theorem and lemma statements.',
+                     'Sans',8.55,MUTED)
+            self.c.showPage()
+
+    def render(self, intro, ds, modules):
+        print_source.prepare()
+        total=self.paginate(ds,modules)
         self.cover()
         self.front(intro)
         self.contents(ds)
         for d in ds:
+            n=d['n']
+            assert self.pg+1==d['page']
             self.chapter(d)
+            self.module_index(d,modules[n])
+            for m in modules[n]:
+                assert self.pg+1==m['page']
+                print_source.render(self,d,m,print_source.plan(m))
+            print(f'Chapter {n:02} ends on page {self.pg:,}',flush=True)
+        assert self.pg==total
         self.c.save()
+        save_index(ds,modules,total)
 
-if __name__ == '__main__':
-    intro, chapters = read_book()
-    reader(intro, chapters)
-    Print(OUT / 'Algorithms.pdf').render(intro, chapters)
-    print("Rendered 35 chapters from Verso into _out/Algorithms.pdf and _out/index.html")
+def save_index(chapters,modules,total):
+    entries=[]
+    for d in chapters:
+        ms=modules[d['n']]
+        entries.append({'chapter':d['n'],'topic':d['topic'],'page':d['page'],
+                        'modules':[{k:v for k,v in m.items() if k not in ('source','symbols')}
+                                   for m in ms]})
+    summary={key:sum(m[key] for ms in modules.values() for m in ms)
+             for key in ('lines','defs','proofs')}
+    summary.update(files=sum(len(ms) for ms in modules.values()),pages=total)
+    result={'revision':library.REVISION,'totals':summary,'chapters':entries}
+    (OUT/'coverage.json').write_text(json.dumps(result,indent=2,ensure_ascii=False)+chr(10),
+                                     encoding='utf-8',newline=chr(10))
+    print('Coverage',summary,flush=True)
+
+if __name__=='__main__':
+    intro,chapters,modules=read_book()
+    full_reader.build(intro,chapters,modules,OUT/'index.html')
+    Print(OUT/'Algorithms.pdf').render(intro,chapters,modules)
