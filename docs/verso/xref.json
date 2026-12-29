@@ -1,0 +1,518 @@
+{"Verso.Genre.Manual.section":
+ {"title": "Sections or chapters of the manual",
+  "description": null,
+  "contents":
+  {"ch35":
+   [{"id": "ch35",
+     "data":
+     {"title": "A matching pays for a vertex cover",
+      "shortTitle": null,
+      "sectionNum": "35.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "A matching pays for a vertex cover",
+        "shortTitle": null,
+        "number": "35"}]},
+     "address": "/"}],
+   "ch34":
+   [{"id": "ch34",
+     "data":
+     {"title": "From clique to cover in two complements",
+      "shortTitle": null,
+      "sectionNum": "34.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "From clique to cover in two complements",
+        "shortTitle": null,
+        "number": "34"}]},
+     "address": "/"}],
+   "ch33":
+   [{"id": "ch33",
+     "data":
+     {"title": "When a point lies on a segment",
+      "shortTitle": null,
+      "sectionNum": "33.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "When a point lies on a segment",
+        "shortTitle": null,
+        "number": "33"}]},
+     "address": "/"}],
+   "ch32":
+   [{"id": "ch32",
+     "data":
+     {"title": "Keep the overlap after a match",
+      "shortTitle": null,
+      "sectionNum": "32.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Keep the overlap after a match",
+        "shortTitle": null,
+        "number": "32"}]},
+     "address": "/"}],
+   "ch31":
+   [{"id": "ch31",
+     "data":
+     {"title": "Two Fibonacci numbers at a time",
+      "shortTitle": null,
+      "sectionNum": "31.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Two Fibonacci numbers at a time",
+        "shortTitle": null,
+        "number": "31"}]},
+     "address": "/"}],
+   "ch30":
+   [{"id": "ch30",
+     "data":
+     {"title": "Two Fourier outputs for one product",
+      "shortTitle": null,
+      "sectionNum": "30.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Two Fourier outputs for one product",
+        "shortTitle": null,
+        "number": "30"}]},
+     "address": "/"}],
+   "ch29":
+   [{"id": "ch29",
+     "data":
+     {"title": "Put a price on every constraint",
+      "shortTitle": null,
+      "sectionNum": "29.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Put a price on every constraint",
+        "shortTitle": null,
+        "number": "29"}]},
+     "address": "/"}],
+   "ch28":
+   [{"id": "ch28",
+     "data":
+     {"title": "The price of moving away from a fit",
+      "shortTitle": null,
+      "sectionNum": "28.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "The price of moving away from a fit",
+        "shortTitle": null,
+        "number": "28"}]},
+     "address": "/"}],
+   "ch27":
+   [{"id": "ch27",
+     "data":
+     {"title": "Where the idle processors go",
+      "shortTitle": null,
+      "sectionNum": "27.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Where the idle processors go",
+        "shortTitle": null,
+        "number": "27"}]},
+     "address": "/"}],
+   "ch26":
+   [{"id": "ch26",
+     "data":
+     {"title": "A cut that proves a flow is best",
+      "shortTitle": null,
+      "sectionNum": "26.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "A cut that proves a flow is best",
+        "shortTitle": null,
+        "number": "26"}]},
+     "address": "/"}],
+   "ch25":
+   [{"id": "ch25",
+     "data":
+     {"title": "One more stop on the route",
+      "shortTitle": null,
+      "sectionNum": "25.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "One more stop on the route",
+        "shortTitle": null,
+        "number": "25"}]},
+     "address": "/"}],
+   "ch24":
+   [{"id": "ch24",
+     "data":
+     {"title": "When Bellman-Ford can stop",
+      "shortTitle": null,
+      "sectionNum": "24.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "When Bellman-Ford can stop",
+        "shortTitle": null,
+        "number": "24"}]},
+     "address": "/"}],
+   "ch23":
+   [{"id": "ch23",
+     "data":
+     {"title": "A safe edge across a cut",
+      "shortTitle": null,
+      "sectionNum": "23.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "A safe edge across a cut",
+        "shortTitle": null,
+        "number": "23"}]},
+     "address": "/"}],
+   "ch22":
+   [{"id": "ch22",
+     "data":
+     {"title": "When a BFS layer proves a distance",
+      "shortTitle": null,
+      "sectionNum": "22.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "When a BFS layer proves a distance",
+        "shortTitle": null,
+        "number": "22"}]},
+     "address": "/"}],
+   "ch21":
+   [{"id": "ch21",
+     "data":
+     {"title": "Whose representative should change?",
+      "shortTitle": null,
+      "sectionNum": "21.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Whose representative should change?",
+        "shortTitle": null,
+        "number": "21"}]},
+     "address": "/"}],
+   "ch20":
+   [{"id": "ch20",
+     "data":
+     {"title": "Finding the next key in a vEB tree",
+      "shortTitle": null,
+      "sectionNum": "20.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Finding the next key in a vEB tree",
+        "shortTitle": null,
+        "number": "20"}]},
+     "address": "/"}],
+   "ch19":
+   [{"id": "ch19",
+     "data":
+     {"title": "Why Fibonacci numbers appear in heaps",
+      "shortTitle": null,
+      "sectionNum": "19.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Why Fibonacci numbers appear in heaps",
+        "shortTitle": null,
+        "number": "19"}]},
+     "address": "/"}],
+   "ch18":
+   [{"id": "ch18",
+     "data":
+     {"title": "How many levels can a B-tree afford?",
+      "shortTitle": null,
+      "sectionNum": "18.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "How many levels can a B-tree afford?",
+        "shortTitle": null,
+        "number": "18"}]},
+     "address": "/"}],
+   "ch17":
+   [{"id": "ch17",
+     "data":
+     {"title": "Paying for a table resize",
+      "shortTitle": null,
+      "sectionNum": "17.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Paying for a table resize",
+        "shortTitle": null,
+        "number": "17"}]},
+     "address": "/"}],
+   "ch16":
+   [{"id": "ch16",
+     "data":
+     {"title": "The first job in a greedy schedule",
+      "shortTitle": null,
+      "sectionNum": "16.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "The first job in a greedy schedule",
+        "shortTitle": null,
+        "number": "16"}]},
+     "address": "/"}],
+   "ch15":
+   [{"id": "ch15",
+     "data":
+     {"title": "Rod cutting with a witness",
+      "shortTitle": null,
+      "sectionNum": "15.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Rod cutting with a witness",
+        "shortTitle": null,
+        "number": "15"}]},
+     "address": "/"}],
+   "ch14":
+   [{"id": "ch14",
+     "data":
+     {"title": "Selecting a key by its position",
+      "shortTitle": null,
+      "sectionNum": "14.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Selecting a key by its position",
+        "shortTitle": null,
+        "number": "14"}]},
+     "address": "/"}],
+   "ch13":
+   [{"id": "ch13",
+     "data":
+     {"title": "Why red-black paths stay short",
+      "shortTitle": null,
+      "sectionNum": "13.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Why red-black paths stay short",
+        "shortTitle": null,
+        "number": "13"}]},
+     "address": "/"}],
+   "ch12":
+   [{"id": "ch12",
+     "data":
+     {"title": "Delete a node, keep the order",
+      "shortTitle": null,
+      "sectionNum": "12.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Delete a node, keep the order",
+        "shortTitle": null,
+        "number": "12"}]},
+     "address": "/"}],
+   "ch11":
+   [{"id": "ch11",
+     "data":
+     {"title": "Why a deleted slot still matters",
+      "shortTitle": null,
+      "sectionNum": "11.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Why a deleted slot still matters",
+        "shortTitle": null,
+        "number": "11"}]},
+     "address": "/"}],
+   "ch10":
+   [{"id": "ch10",
+     "data":
+     {"title": "The queue with one spare slot",
+      "shortTitle": null,
+      "sectionNum": "10.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "The queue with one spare slot",
+        "shortTitle": null,
+        "number": "10"}]},
+     "address": "/"}],
+   "ch09":
+   [{"id": "ch09",
+     "data":
+     {"title": "Pair the keys to find both extremes",
+      "shortTitle": null,
+      "sectionNum": "9.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Pair the keys to find both extremes",
+        "shortTitle": null,
+        "number": "9"}]},
+     "address": "/"}],
+   "ch08":
+   [{"id": "ch08",
+     "data":
+     {"title": "Preserve the order inside each bucket",
+      "shortTitle": null,
+      "sectionNum": "8.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Preserve the order inside each bucket",
+        "shortTitle": null,
+        "number": "8"}]},
+     "address": "/"}],
+   "ch07":
+   [{"id": "ch07",
+     "data":
+     {"title": "Give equal keys their own block",
+      "shortTitle": null,
+      "sectionNum": "7.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Give equal keys their own block",
+        "shortTitle": null,
+        "number": "7"}]},
+     "address": "/"}],
+   "ch06":
+   [{"id": "ch06",
+     "data":
+     {"title": "Shrink the heap, grow the answer",
+      "shortTitle": null,
+      "sectionNum": "6.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Shrink the heap, grow the answer",
+        "shortTitle": null,
+        "number": "6"}]},
+     "address": "/"}],
+   "ch05":
+   [{"id": "ch05",
+     "data":
+     {"title": "How often does a record fall?",
+      "shortTitle": null,
+      "sectionNum": "5.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "How often does a record fall?",
+        "shortTitle": null,
+        "number": "5"}]},
+     "address": "/"}],
+   "ch04":
+   [{"id": "ch04",
+     "data":
+     {"title": "What crosses the midpoint?",
+      "shortTitle": null,
+      "sectionNum": "4.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "What crosses the midpoint?",
+        "shortTitle": null,
+        "number": "4"}]},
+     "address": "/"}],
+   "ch03":
+   [{"id": "ch03",
+     "data":
+     {"title": "One bound for two costs",
+      "shortTitle": null,
+      "sectionNum": "3.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "One bound for two costs",
+        "shortTitle": null,
+        "number": "3"}]},
+     "address": "/"}],
+   "ch02":
+   [{"id": "ch02",
+     "data":
+     {"title": "Count shifts before sorting",
+      "shortTitle": null,
+      "sectionNum": "2.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Count shifts before sorting",
+        "shortTitle": null,
+        "number": "2"}]},
+     "address": "/"}],
+   "ch01":
+   [{"id": "ch01",
+     "data":
+     {"title": "When has a sort finished?",
+      "shortTitle": null,
+      "sectionNum": "1.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "When has a sort finished?",
+        "shortTitle": null,
+        "number": "1"}]},
+     "address": "/"}]}},
+ "Verso.Genre.Manual.example":
+ {"title": "Verso.Genre.Manual.example",
+  "description": null,
+  "contents":
+  {"drain_spec": [{"id": "drain_spec", "data": null, "address": "/"}],
+   "drain": [{"id": "drain_spec", "data": null, "address": "/"}]}},
+ "Verso.Genre.Manual.doc.tech":
+ {"title": "Terminology",
+  "description": "Definitions of technical terms",
+  "contents": {}},
+ "Verso.Genre.Manual.doc.tactic.conv":
+ {"title": "Conversion Tactics",
+  "description": "Tactics for performing targeted rewriting of subterms",
+  "contents": {}},
+ "Verso.Genre.Manual.doc.tactic":
+ {"title": "Tactic Documentation",
+  "description": "Detailed descriptions of tactics",
+  "contents": {}},
+ "Verso.Genre.Manual.doc.option":
+ {"title": "Compiler options", "description": null, "contents": {}},
+ "Verso.Genre.Manual.doc":
+ {"title": "Lean constant reference",
+  "description": "Documentation for Lean constants",
+  "contents": {}}}

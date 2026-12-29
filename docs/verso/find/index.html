@@ -1,0 +1,1508 @@
+<!DOCTYPE html><html>
+  <head>
+    <script>
+      (function(){
+  const {protocol:proto, host:hostName, pathname:path, search:srch, hash:hsh} = window.location;
+  if (!(path.endsWith("/") || path.endsWith(".html"))) {
+    window.location.replace(`${proto}//${hostName}${path}/${srch}${hsh}`);
+  }
+})()</script>
+    <base href="./../"><meta charset="utf-8">
+    <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1, minimum-scale=1, maximum-scale=1">
+    <title>Cross-Reference Redirection</title><link rel="stylesheet" href="book.css">
+    <script>
+      const __versoSiteRoot = document.baseURI;</script>
+    <script src="https://cdn.jsdelivr.net/npm/marked@11.1.1/marked.min.js" integrity="sha384-zbcZAIxlvJtNE3Dp5nxLXdXtXyxwOdnILY1TDPVmKFhl4r4nSUG1r8bcFXGVa4Te" crossorigin="anonymous"></script>
+    <script src="-verso-js/popper.js"></script>
+    <script src="-verso-js/tippy.js"></script>
+    <link rel="stylesheet" href="-verso-css/tippy-border.css">
+    <style>
+
+.hl.lean {
+  white-space: pre;
+  font-weight: normal;
+  font-style: normal;
+}
+
+.hl.lean .keyword {
+  font-weight : bold;
+}
+
+.hl.lean .var {
+  font-style: italic;
+  position: relative;
+}
+
+.hover-container {
+  width: 0;
+  height: 0;
+  position: relative;
+  display: inline;
+}
+
+.hl.lean a {
+  color: inherit;
+  text-decoration: currentcolor underline dotted;
+}
+
+.hl.lean a:hover {
+  text-decoration: currentcolor underline solid;
+}
+
+.hl.lean .hover-info {
+  white-space: normal;
+}
+
+.hl.lean .token .hover-info {
+  display: none;
+  position: absolute;
+  background-color: #e5e5e5;
+  border: 1px solid black;
+  padding: 0.5rem;
+  z-index: 300;
+  font-size: inherit;
+}
+
+.hl.lean .hover-info.messages {
+  max-height: 10rem;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-gutter: stable;
+  padding: 0 0.5rem 0 0;
+  display: block;
+}
+
+.hl.lean .hover-info code {
+  white-space: pre-wrap;
+}
+
+.hl.lean .hover-info.messages > code {
+  padding: 0.5rem;
+  display: block;
+  width: fit-content;
+}
+
+.hl.lean .hover-info.messages > code:only-child {
+  margin: 0;
+}
+
+.hl.lean .hover-info.messages > code {
+  margin: 0.1rem;
+}
+
+.hl.lean .hover-info.messages > code:not(:first-child) {
+  margin-top: 0rem;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .has-info:hover > .hover-container > .hover-info:not(.tactic *),
+  .hl.lean .tactic:has(> .tactic-toggle:checked) .has-info:hover > .hover-container > .hover-info,
+  .hl.lean .token:hover > .hover-container > .hover-info:not(.has-info *):not(.tactic *),
+  .hl.lean .tactic:has(> .tactic-toggle:checked) .token:hover > .hover-container > .hover-info:not(.has-info *) {
+    display: inline-block;
+    position: absolute;
+    top: 1rem;
+    font-weight: normal;
+    font-style: normal;
+    width: min-content;
+  }
+}
+*/
+
+.hl.lean.block {
+  display: block;
+}
+
+.hl.lean.inline {
+  display: inline;
+  white-space: pre-wrap;
+}
+
+.hl.lean .token {
+  transition: all 0.25s; /* Slight fade for highlights */
+}
+
+@media (hover: hover) {
+  .hl.lean .token.binding-hl, .hl.lean .literal.string:hover, .hl.lean .token.typed:hover {
+    background-color: #eee;
+    border-radius: 2px;
+    transition: none;
+  }
+}
+
+
+.hl.lean .has-info {
+  text-decoration-style: wavy;
+  text-decoration-line: underline;
+  text-decoration-thickness: from-font;
+}
+
+.hl.lean .has-info .hover-info {
+  display: none;
+  position: absolute;
+  transform: translate(0.25rem, 0.3rem);
+  border: 1px solid black;
+  padding: 0.5rem;
+  z-index: 400;
+  text-align: left;
+}
+
+.hl.lean .has-info.error {
+  text-decoration-color: red;
+}
+
+@media (hover: hover) {
+  .hl.lean .has-info.error:hover {
+    background-color: #ffb3b3;
+  }
+}
+
+.hl.lean .hover-info.messages > code.error {
+  background-color: #e5e5e5;
+  border-left: 0.2rem solid #ffb3b3;
+}
+
+.tippy-box[data-theme~='error'] .hl.lean .hover-info.messages > code.error {
+  background: none;
+  border: none;
+}
+
+.error pre {
+    color: red;
+}
+
+.hl.lean .has-info.warning {
+  text-decoration-color: var(--verso-warning-color);
+}
+
+@media (hover: hover) {
+  .hl.lean .has-info.warning:hover {
+    background-color:var(--verso-warning-color);
+  }
+}
+
+.hl.lean .hover-info.messages > code.warning {
+  background-color: var(--verso-warning-color);
+}
+
+.hl.lean .hover-info.messages > code.error {
+  background-color: #e5e5e5;
+  border-left: 0.2rem solid var(--verso-warning-color);
+}
+
+.tippy-box[data-theme~='warning'] .hl.lean .hover-info.messages > code.warning {
+  background: none;
+  border: none;
+}
+
+
+.hl.lean .has-info.info {
+  text-decoration-color: blue;
+}
+
+@media (hover: hover) {
+  .hl.lean .has-info.info:hover {
+    background-color: #4777ff;
+  }
+}
+
+
+.hl.lean .hover-info.messages > code.info {
+  background-color: #e5e5e5;
+  border-left: 0.2rem solid #4777ff;
+}
+
+.tippy-box[data-theme~='info'] .hl.lean .hover-info.messages > code.info {
+  background: none;
+  border: none;
+}
+
+.hl.lean div.docstring {
+  font-family: sans-serif;
+  white-space: normal;
+  max-width: 40rem;
+  width: max-content;
+}
+
+.hl.lean div.docstring > :last-child {
+  margin-bottom: 0;
+}
+
+.hl.lean div.docstring > :first-child {
+  margin-top: 0;
+}
+
+.hl.lean .hover-info .sep {
+  display: block;
+  width: auto;
+  margin-left: 1rem;
+  margin-right: 1rem;
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+  padding: 0;
+  height: 1px;
+  border-top: 1px solid #ccc;
+}
+
+.hl.lean code {
+  font-family: monospace;
+}
+
+.hl.lean .tactic-state {
+  display: none;
+  position: relative;
+  left: 2rem;
+  width: fit-content;
+  border: 1px solid #888888;
+  border-radius: 0.1rem;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  background-color: #ffffff;
+  z-index: 200;
+}
+
+.hl.lean.popup .tactic-state {
+  position: static;
+  display: block;
+  width: auto;
+  border: none;
+  padding: 0.5rem;
+  font-family: sans-serif;
+  background-color: #ffffff;
+}
+
+
+.hl.lean .tactic {
+  position: relative;
+}
+
+.hl.lean .tactic-toggle:checked ~ .tactic-state {
+  display: block;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .tactic:hover > .tactic-toggle:not(:checked) ~ .tactic-state {
+    display: block;
+    position: absolute;
+    left: 0;
+    transform: translate(0.25rem, 0);
+    z-index: 250;
+  }
+}
+*/
+
+.hl.lean .tactic > label {
+  position: relative;
+  transition: all 0.5s;
+}
+
+@media (hover: hover) {
+  .hl.lean .tactic > label:hover {
+    border-bottom: 1px dotted #bbbbbb;
+  }
+}
+
+.hl.lean .tactic-toggle {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .tactic > label::after {
+  content: "";
+  border: 1px solid #bbbbbb;
+  border-radius: 1rem;
+  height: 0.25rem;
+  vertical-align: middle;
+  width: 0.6rem;
+  margin-left: 0.1rem;
+  margin-right: 0.1rem;
+  display: inline-block;
+  transition: all 0.5s;
+}
+
+/*
+@media (hover: hover) {
+  .hl.lean .tactic > label:hover::after {
+    border: 1px solid #aaaaaa;
+    background-color: #aaaaaa;
+    transition: all 0.5s;
+  }
+}
+*/
+
+.hl.lean .tactic > label:has(+ .tactic-toggle:checked)::after {
+  border: 1px solid #999999;
+  background-color: #999999;
+  transition: all 0.5s;
+}
+
+.hl.lean .tactic-state .goal + .goal {
+  margin-top: 1.5rem;
+}
+
+.hl.lean .tactic-state summary {
+  margin-left: -0.5rem;
+}
+
+.hl.lean .tactic-state details {
+  padding-left: 0.5rem;
+}
+
+.hl.lean .case-label {
+  display: block;
+  position: relative;
+}
+
+.hl.lean .case-label input[type="checkbox"] {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+  height: 0;
+  width: 0;
+  z-index: -10;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"])::before {
+  width: 1rem;
+  height: 1rem;
+  display: inline-block;
+  background-color: black;
+  content: ' ';
+  transition: ease 0.2s;
+  margin-right: 0.7rem;
+  clip-path: polygon(100% 0, 0 0, 50% 100%);
+  width: 0.6rem;
+  height: 0.6rem;
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:not(:checked))::before {
+  transform: rotate(-90deg);
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]) {
+
+}
+
+.hl.lean .case-label:has(input[type="checkbox"]:checked) {
+
+}
+
+
+.hl.lean .tactic-state .labeled-case > :not(:first-child) {
+  max-height: 0px;
+  display: block;
+  overflow: hidden;
+  transition: max-height 0.1s ease-in;
+  margin-left: 0.5rem;
+  margin-top: 0.1rem;
+}
+
+.hl.lean .labeled-case:has(.case-label input[type="checkbox"]:checked) > :not(:first-child) {
+  max-height: 100%;
+}
+
+
+.hl.lean .tactic-state .goal-name::before {
+  font-style: normal;
+  content: "case ";
+}
+
+.hl.lean .tactic-state .goal-name {
+  font-style: italic;
+  font-family: monospace;
+}
+
+.hl.lean .tactic-state .hypotheses {
+  display: table;
+}
+
+.hl.lean .tactic-state .hypothesis {
+  display: table-row;
+}
+
+.hl.lean .tactic-state .hypothesis > * {
+  display: table-cell;
+}
+
+
+.hl.lean .tactic-state .hypotheses .colon {
+  text-align: center;
+  min-width: 1rem;
+}
+
+.hl.lean .tactic-state .hypotheses .name {
+  text-align: right;
+}
+
+.hl.lean .tactic-state .hypotheses .name,
+.hl.lean .tactic-state .hypotheses .type,
+.hl.lean .tactic-state .conclusion .type {
+  font-family: monospace;
+}
+
+.tippy-box[data-theme~='lean'] {
+  background-color: #e5e5e5;
+  color: black;
+  border: 1px solid black;
+}
+.tippy-box[data-theme~='lean'][data-placement^='top'] > .tippy-arrow::before {
+  border-top-color: #e5e5e5;
+}
+.tippy-box[data-theme~='lean'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-bottom-color: #e5e5e5;
+}
+.tippy-box[data-theme~='lean'][data-placement^='left'] > .tippy-arrow::before {
+  border-left-color: #e5e5e5;
+}
+.tippy-box[data-theme~='lean'][data-placement^='right'] > .tippy-arrow::before {
+  border-right-color: #e5e5e5;
+}
+
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::before {
+  border-top-color: #e5e5e5;
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='top'] > .tippy-arrow::after {
+  bottom: -11px;
+  border-width: 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='bottom'] > .tippy-arrow::after {
+  top: -11px;
+  border-width: 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::before {
+  border-left-color: #e5e5e5;
+  border-width: 11px 0 11px 11px;
+}
+.tippy-box[data-theme~='message'][data-placement^='left'] > .tippy-arrow::after {
+  right: -11px;
+  border-width: 11px 0 11px 11px;
+}
+
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::before {
+  border-right-color: #e5e5e5;
+  border-width: 11px 11px 11px 0;
+}
+.tippy-box[data-theme~='message'][data-placement^='right'] > .tippy-arrow::after {
+  left: -11px;
+  border-width: 11px 11px 11px 0;
+}
+
+
+
+.tippy-box[data-theme~='warning'] {
+  background-color: #e5e5e5;
+  color: black;
+  border: 3px solid var(--verso-warning-color);
+}
+
+.tippy-box[data-theme~='error'] {
+  background-color: #e5e5e5;
+  color: black;
+  border: 3px solid #f7a7af;
+}
+
+.tippy-box[data-theme~='info'] {
+  background-color: #e5e5e5;
+  color: black;
+  border: 3px solid #99b3c2;
+}
+
+
+
+.tippy-box[data-theme~='tactic'] {
+  background-color: white;
+  color: black;
+  border: 1px solid black;
+}
+.tippy-box[data-theme~='tactic'][data-placement^='top'] > .tippy-arrow::before {
+  border-top-color: white;
+}
+.tippy-box[data-theme~='tactic'][data-placement^='bottom'] > .tippy-arrow::before {
+  border-bottom-color: white;
+}
+.tippy-box[data-theme~='tactic'][data-placement^='left'] > .tippy-arrow::before {
+  border-left-color: white;
+}
+.tippy-box[data-theme~='tactic'][data-placement^='right'] > .tippy-arrow::before {
+  border-right-color: white;
+}
+
+</style><script>
+      
+window.onload = () => {
+
+    // Don't show hovers inside of closed tactic states
+    function blockedByTactic(elem) {
+      let parent = elem.parentNode;
+      while (parent && "classList" in parent) {
+        if (parent.classList.contains("tactic")) {
+          const toggle = parent.querySelector("input.tactic-toggle");
+          if (toggle) {
+            return !toggle.checked;
+          }
+        }
+        parent = parent.parentNode;
+      }
+      return false;
+    }
+
+    function blockedByTippy(elem) {
+      // Don't show a new hover until the old ones are all closed.
+      // Scoped to the nearest "top-level block" to avoid being O(n) in the size of the document.
+      var block = elem;
+      const topLevel = new Set(["section", "body", "html", "nav", "header"]);
+      while (block.parentNode && !topLevel.has(block.parentNode.nodeName.toLowerCase())) {
+        block = block.parentNode;
+      }
+      for (const child of block.querySelectorAll(".token, .has-info")) {
+        if (child._tippy && child._tippy.state.isVisible) { return true };
+      }
+      return false;
+    }
+
+    for (const c of document.querySelectorAll(".hl.lean .token")) {
+        if (c.dataset.binding != "") {
+            c.addEventListener("mouseover", (event) => {
+                if (blockedByTactic(c)) {return;}
+                const context = c.closest(".hl.lean").dataset.leanContext;
+                for (const example of document.querySelectorAll(".hl.lean")) {
+                    if (example.dataset.leanContext == context) {
+                        for (const tok of example.querySelectorAll(".token")) {
+                            if (c.dataset.binding == tok.dataset.binding) {
+                                tok.classList.add("binding-hl");
+                            }
+                        }
+                    }
+                }
+            });
+        }
+        c.addEventListener("mouseout", (event) => {
+            for (const tok of document.querySelectorAll(".hl.lean .token")) {
+                tok.classList.remove("binding-hl");
+            }
+        });
+    }
+    /* Render docstrings */
+    if ('undefined' !== typeof marked) {
+        for (const d of document.querySelectorAll("code.docstring, pre.docstring")) {
+            const str = d.innerText;
+            const html = marked.parse(str);
+            const rendered = document.createElement("div");
+            rendered.classList.add("docstring");
+            rendered.innerHTML = html;
+            d.parentNode.replaceChild(rendered, d);
+        }
+    }
+    // Add hovers
+    let siteRoot = typeof __versoSiteRoot !== 'undefined' ? __versoSiteRoot : "/";
+    let docsJson = siteRoot + "-verso-docs.json";
+    fetch(docsJson).then((resp) => resp.json()).then((versoDocData) => {
+
+      const defaultTippyProps = {
+        /* DEBUG -- remove the space: * /
+        onHide(any) { return false; },
+        trigger: "click",
+        // */
+        theme: "lean",
+        maxWidth: "none",
+        appendTo: () => document.body,
+        interactive: true,
+        delay: [100, null],
+        ignoreAttributes: true,
+        onShow(inst) {
+          if (inst.reference.querySelector(".hover-info") || "versoHover" in inst.reference.dataset) {
+            if (blockedByTactic(inst.reference)) { return false };
+            if (blockedByTippy(inst.reference)) { return false; }
+          } else { // Nothing to show here!
+            return false;
+          }
+        },
+        content (tgt) {
+          const content = document.createElement("span");
+          content.className = "hl lean";
+          content.style.display = "block";
+          content.style.maxHeight = "300px";
+          content.style.overflowY = "auto";
+          content.style.overflowX = "hidden";
+          const hoverId = tgt.dataset.versoHover;
+          const hoverInfo = tgt.querySelector(".hover-info");
+          if (hoverId) { // Docstrings from the table
+            // TODO stop doing an implicit conversion from string to number here
+            let data = versoDocData[hoverId];
+            if (data) {
+              const info = document.createElement("span");
+              info.className = "hover-info";
+              info.style.display = "block";
+              info.innerHTML = data;
+              content.appendChild(info);
+              /* Render docstrings - TODO server-side */
+              if ('undefined' !== typeof marked) {
+                  for (const d of content.querySelectorAll("code.docstring, pre.docstring")) {
+                      const str = d.innerText;
+                      const html = marked.parse(str);
+                      const rendered = document.createElement("div");
+                      rendered.classList.add("docstring");
+                      rendered.innerHTML = html;
+                      d.parentNode.replaceChild(rendered, d);
+                  }
+              }
+            } else {
+              content.innerHTML = "Failed to load doc ID: " + hoverId;
+            }
+          } else if (hoverInfo) { // The inline info, still used for compiler messages
+            content.appendChild(hoverInfo.cloneNode(true));
+          }
+          return content;
+        }
+      };
+
+      const addTippy = (selector, props) => {
+        tippy(selector, Object.assign({}, defaultTippyProps, props));
+      };
+      addTippy('.hl.lean .const.token, .hl.lean .keyword.token, .hl.lean .literal.token, .hl.lean .option.token, .hl.lean .var.token, .hl.lean .typed.token', {theme: 'lean'});
+      addTippy('.hl.lean .has-info.warning', {theme: 'warning message'});
+      addTippy('.hl.lean .has-info.info', {theme: 'info message'});
+      addTippy('.hl.lean .has-info.error', {theme: 'error message'});
+
+      tippy('.hl.lean .tactic', {
+        allowHtml: true,
+        /* DEBUG -- remove the space: * /
+        onHide(any) { return false; },
+        trigger: "click",
+        // */
+        maxWidth: "none",
+        onShow(inst) {
+          const toggle = inst.reference.querySelector("input.tactic-toggle");
+          if (toggle && toggle.checked) {
+            return false;
+          }
+          if (blockedByTippy(inst.reference)) { return false; }
+        },
+        theme: "tactic",
+        placement: 'bottom-start',
+        content (tgt) {
+          const content = document.createElement("span");
+          const state = tgt.querySelector(".tactic-state").cloneNode(true);
+          state.style.display = "block";
+          content.appendChild(state);
+          content.style.display = "block";
+          content.className = "hl lean popup";
+          return content;
+        }
+      });
+  });
+}
+</script>
+    <script>
+      window.xref = {"Verso.Genre.Manual.section":
+ {"title": "Sections or chapters of the manual",
+  "description": null,
+  "contents":
+  {"ch35":
+   [{"id": "ch35",
+     "data":
+     {"title": "A matching pays for a vertex cover",
+      "shortTitle": null,
+      "sectionNum": "35.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "A matching pays for a vertex cover",
+        "shortTitle": null,
+        "number": "35"}]},
+     "address": "/"}],
+   "ch34":
+   [{"id": "ch34",
+     "data":
+     {"title": "From clique to cover in two complements",
+      "shortTitle": null,
+      "sectionNum": "34.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "From clique to cover in two complements",
+        "shortTitle": null,
+        "number": "34"}]},
+     "address": "/"}],
+   "ch33":
+   [{"id": "ch33",
+     "data":
+     {"title": "When a point lies on a segment",
+      "shortTitle": null,
+      "sectionNum": "33.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "When a point lies on a segment",
+        "shortTitle": null,
+        "number": "33"}]},
+     "address": "/"}],
+   "ch32":
+   [{"id": "ch32",
+     "data":
+     {"title": "Keep the overlap after a match",
+      "shortTitle": null,
+      "sectionNum": "32.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Keep the overlap after a match",
+        "shortTitle": null,
+        "number": "32"}]},
+     "address": "/"}],
+   "ch31":
+   [{"id": "ch31",
+     "data":
+     {"title": "Two Fibonacci numbers at a time",
+      "shortTitle": null,
+      "sectionNum": "31.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Two Fibonacci numbers at a time",
+        "shortTitle": null,
+        "number": "31"}]},
+     "address": "/"}],
+   "ch30":
+   [{"id": "ch30",
+     "data":
+     {"title": "Two Fourier outputs for one product",
+      "shortTitle": null,
+      "sectionNum": "30.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Two Fourier outputs for one product",
+        "shortTitle": null,
+        "number": "30"}]},
+     "address": "/"}],
+   "ch29":
+   [{"id": "ch29",
+     "data":
+     {"title": "Put a price on every constraint",
+      "shortTitle": null,
+      "sectionNum": "29.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Put a price on every constraint",
+        "shortTitle": null,
+        "number": "29"}]},
+     "address": "/"}],
+   "ch28":
+   [{"id": "ch28",
+     "data":
+     {"title": "The price of moving away from a fit",
+      "shortTitle": null,
+      "sectionNum": "28.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "The price of moving away from a fit",
+        "shortTitle": null,
+        "number": "28"}]},
+     "address": "/"}],
+   "ch27":
+   [{"id": "ch27",
+     "data":
+     {"title": "Where the idle processors go",
+      "shortTitle": null,
+      "sectionNum": "27.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Where the idle processors go",
+        "shortTitle": null,
+        "number": "27"}]},
+     "address": "/"}],
+   "ch26":
+   [{"id": "ch26",
+     "data":
+     {"title": "A cut that proves a flow is best",
+      "shortTitle": null,
+      "sectionNum": "26.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "A cut that proves a flow is best",
+        "shortTitle": null,
+        "number": "26"}]},
+     "address": "/"}],
+   "ch25":
+   [{"id": "ch25",
+     "data":
+     {"title": "One more stop on the route",
+      "shortTitle": null,
+      "sectionNum": "25.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "One more stop on the route",
+        "shortTitle": null,
+        "number": "25"}]},
+     "address": "/"}],
+   "ch24":
+   [{"id": "ch24",
+     "data":
+     {"title": "When Bellman-Ford can stop",
+      "shortTitle": null,
+      "sectionNum": "24.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "When Bellman-Ford can stop",
+        "shortTitle": null,
+        "number": "24"}]},
+     "address": "/"}],
+   "ch23":
+   [{"id": "ch23",
+     "data":
+     {"title": "A safe edge across a cut",
+      "shortTitle": null,
+      "sectionNum": "23.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "A safe edge across a cut",
+        "shortTitle": null,
+        "number": "23"}]},
+     "address": "/"}],
+   "ch22":
+   [{"id": "ch22",
+     "data":
+     {"title": "When a BFS layer proves a distance",
+      "shortTitle": null,
+      "sectionNum": "22.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "When a BFS layer proves a distance",
+        "shortTitle": null,
+        "number": "22"}]},
+     "address": "/"}],
+   "ch21":
+   [{"id": "ch21",
+     "data":
+     {"title": "Whose representative should change?",
+      "shortTitle": null,
+      "sectionNum": "21.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Whose representative should change?",
+        "shortTitle": null,
+        "number": "21"}]},
+     "address": "/"}],
+   "ch20":
+   [{"id": "ch20",
+     "data":
+     {"title": "Finding the next key in a vEB tree",
+      "shortTitle": null,
+      "sectionNum": "20.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Finding the next key in a vEB tree",
+        "shortTitle": null,
+        "number": "20"}]},
+     "address": "/"}],
+   "ch19":
+   [{"id": "ch19",
+     "data":
+     {"title": "Why Fibonacci numbers appear in heaps",
+      "shortTitle": null,
+      "sectionNum": "19.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Why Fibonacci numbers appear in heaps",
+        "shortTitle": null,
+        "number": "19"}]},
+     "address": "/"}],
+   "ch18":
+   [{"id": "ch18",
+     "data":
+     {"title": "How many levels can a B-tree afford?",
+      "shortTitle": null,
+      "sectionNum": "18.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "How many levels can a B-tree afford?",
+        "shortTitle": null,
+        "number": "18"}]},
+     "address": "/"}],
+   "ch17":
+   [{"id": "ch17",
+     "data":
+     {"title": "Paying for a table resize",
+      "shortTitle": null,
+      "sectionNum": "17.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Paying for a table resize",
+        "shortTitle": null,
+        "number": "17"}]},
+     "address": "/"}],
+   "ch16":
+   [{"id": "ch16",
+     "data":
+     {"title": "The first job in a greedy schedule",
+      "shortTitle": null,
+      "sectionNum": "16.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "The first job in a greedy schedule",
+        "shortTitle": null,
+        "number": "16"}]},
+     "address": "/"}],
+   "ch15":
+   [{"id": "ch15",
+     "data":
+     {"title": "Rod cutting with a witness",
+      "shortTitle": null,
+      "sectionNum": "15.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Rod cutting with a witness",
+        "shortTitle": null,
+        "number": "15"}]},
+     "address": "/"}],
+   "ch14":
+   [{"id": "ch14",
+     "data":
+     {"title": "Selecting a key by its position",
+      "shortTitle": null,
+      "sectionNum": "14.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Selecting a key by its position",
+        "shortTitle": null,
+        "number": "14"}]},
+     "address": "/"}],
+   "ch13":
+   [{"id": "ch13",
+     "data":
+     {"title": "Why red-black paths stay short",
+      "shortTitle": null,
+      "sectionNum": "13.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Why red-black paths stay short",
+        "shortTitle": null,
+        "number": "13"}]},
+     "address": "/"}],
+   "ch12":
+   [{"id": "ch12",
+     "data":
+     {"title": "Delete a node, keep the order",
+      "shortTitle": null,
+      "sectionNum": "12.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Delete a node, keep the order",
+        "shortTitle": null,
+        "number": "12"}]},
+     "address": "/"}],
+   "ch11":
+   [{"id": "ch11",
+     "data":
+     {"title": "Why a deleted slot still matters",
+      "shortTitle": null,
+      "sectionNum": "11.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Why a deleted slot still matters",
+        "shortTitle": null,
+        "number": "11"}]},
+     "address": "/"}],
+   "ch10":
+   [{"id": "ch10",
+     "data":
+     {"title": "The queue with one spare slot",
+      "shortTitle": null,
+      "sectionNum": "10.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "The queue with one spare slot",
+        "shortTitle": null,
+        "number": "10"}]},
+     "address": "/"}],
+   "ch09":
+   [{"id": "ch09",
+     "data":
+     {"title": "Pair the keys to find both extremes",
+      "shortTitle": null,
+      "sectionNum": "9.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Pair the keys to find both extremes",
+        "shortTitle": null,
+        "number": "9"}]},
+     "address": "/"}],
+   "ch08":
+   [{"id": "ch08",
+     "data":
+     {"title": "Preserve the order inside each bucket",
+      "shortTitle": null,
+      "sectionNum": "8.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Preserve the order inside each bucket",
+        "shortTitle": null,
+        "number": "8"}]},
+     "address": "/"}],
+   "ch07":
+   [{"id": "ch07",
+     "data":
+     {"title": "Give equal keys their own block",
+      "shortTitle": null,
+      "sectionNum": "7.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Give equal keys their own block",
+        "shortTitle": null,
+        "number": "7"}]},
+     "address": "/"}],
+   "ch06":
+   [{"id": "ch06",
+     "data":
+     {"title": "Shrink the heap, grow the answer",
+      "shortTitle": null,
+      "sectionNum": "6.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Shrink the heap, grow the answer",
+        "shortTitle": null,
+        "number": "6"}]},
+     "address": "/"}],
+   "ch05":
+   [{"id": "ch05",
+     "data":
+     {"title": "How often does a record fall?",
+      "shortTitle": null,
+      "sectionNum": "5.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "How often does a record fall?",
+        "shortTitle": null,
+        "number": "5"}]},
+     "address": "/"}],
+   "ch04":
+   [{"id": "ch04",
+     "data":
+     {"title": "What crosses the midpoint?",
+      "shortTitle": null,
+      "sectionNum": "4.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "What crosses the midpoint?",
+        "shortTitle": null,
+        "number": "4"}]},
+     "address": "/"}],
+   "ch03":
+   [{"id": "ch03",
+     "data":
+     {"title": "One bound for two costs",
+      "shortTitle": null,
+      "sectionNum": "3.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "One bound for two costs",
+        "shortTitle": null,
+        "number": "3"}]},
+     "address": "/"}],
+   "ch02":
+   [{"id": "ch02",
+     "data":
+     {"title": "Count shifts before sorting",
+      "shortTitle": null,
+      "sectionNum": "2.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "Count shifts before sorting",
+        "shortTitle": null,
+        "number": "2"}]},
+     "address": "/"}],
+   "ch01":
+   [{"id": "ch01",
+     "data":
+     {"title": "When has a sort finished?",
+      "shortTitle": null,
+      "sectionNum": "1.",
+      "context":
+      [{"title": "Functional Data Structures and Algorithms in Lean 4",
+        "shortTitle": null,
+        "number": null},
+       {"title": "When has a sort finished?",
+        "shortTitle": null,
+        "number": "1"}]},
+     "address": "/"}]}},
+ "Verso.Genre.Manual.example":
+ {"title": "Verso.Genre.Manual.example",
+  "description": null,
+  "contents":
+  {"drain_spec": [{"id": "drain_spec", "data": null, "address": "/"}],
+   "drain": [{"id": "drain_spec", "data": null, "address": "/"}]}},
+ "Verso.Genre.Manual.doc.tech":
+ {"title": "Terminology",
+  "description": "Definitions of technical terms",
+  "contents": {}},
+ "Verso.Genre.Manual.doc.tactic.conv":
+ {"title": "Conversion Tactics",
+  "description": "Tactics for performing targeted rewriting of subterms",
+  "contents": {}},
+ "Verso.Genre.Manual.doc.tactic":
+ {"title": "Tactic Documentation",
+  "description": "Detailed descriptions of tactics",
+  "contents": {}},
+ "Verso.Genre.Manual.doc.option":
+ {"title": "Compiler options", "description": null, "contents": {}},
+ "Verso.Genre.Manual.doc":
+ {"title": "Lean constant reference",
+  "description": "Documentation for Lean constants",
+  "contents": {}}};
+/**
+ * Copyright (c) 2024 Lean FRO LLC. All rights reserved.
+ * Released under Apache 2.0 license as described in the file LICENSE.
+ * Author: David Thrane Christiansen
+ */
+
+// Enable typescript
+// @ts-check
+
+/**
+ * @typedef {{id: string, address: string, data: unknown}} Item // Metadata for one particular item. The `data` depends on the domain.
+ * @typedef {Record<string, Item[]>} DomainData // A mapping from canonical names to metadata. The array is usually a singleton.
+ * @typedef {{title: string | null, description: string | null, contents: DomainData}} Domain
+ * @typedef {Record<string, Domain>} XRef
+ * @typedef {Item & {domain: string}} Option // An item together with the name of the domain that contains it.
+ */
+
+/**
+ * The replacements for characters that are not valid in slugs. This mirrors the mangling table in
+ * MultiVerso.Slug.
+ * @type {Record<string, string>}
+ */
+const slugReplacements = {
+    "<": "_LT_",
+    ">": "_GT_",
+    ";": "_SEMI_",
+    "‹": "_FLQ_",
+    "›": "_FRQ_",
+    "«": "_FLQQ_",
+    "»": "_FLQQ_",
+    "⟨": "_LANGLE_",
+    "⟩": "_RANGLE_",
+    "(": "_LPAR_",
+    ")": "_RPAR_",
+    "[": "_LSQ_",
+    "]": "_RSQ_",
+    "→": "_ARR_",
+    "↦": "_MAPSTO_",
+    "⊢": "_VDASH_",
+};
+
+/**
+ * Converts a string to a valid slug, mangling as appropriate. This mirrors the slug computation in
+ * MultiVerso.Slug, so names can be compared with links that were minted from their slugs.
+ * @param {string} s
+ * @returns {string}
+ */
+function sluggify(s) {
+    let out = "";
+    for (const c of s) {
+        if (/^[a-zA-Z0-9_-]$/.test(c)) out += c;
+        else if (c === " " || c === "\t" || c === "\r" || c === "\n") out += "-";
+        else out += slugReplacements[c] ?? "___";
+    }
+    return out;
+}
+
+/**
+ * Creates an element whose children are the given nodes and strings.
+ * @template {keyof HTMLElementTagNameMap} K
+ * @param {K} tag
+ * @param {...(Node | string)} children
+ * @returns {HTMLElementTagNameMap[K]}
+ */
+function el(tag, ...children) {
+    const elem = document.createElement(tag);
+    elem.append(...children);
+    return elem;
+}
+
+/**
+ * Shows a heading and an explanatory message once the page has loaded.
+ * @param {string} title
+ * @param {...Node} message
+ */
+function show(title, ...message) {
+    const render = () => {
+        document.title = title;
+        document.querySelector("#title")?.replaceChildren(title);
+        document.querySelector("#message")?.replaceChildren(...message);
+    };
+    if (document.readyState === "loading") {
+        addEventListener("DOMContentLoaded", render);
+    } else {
+        render();
+    }
+}
+
+/**
+ * Finds the items with the given name in the given domains. If there are none, then it finds the
+ * items whose names have the same slug.
+ * @param {XRef} xref
+ * @param {string[]} domains
+ * @param {string} name
+ * @returns {Option[]}
+ */
+function lookup(xref, domains, name) {
+    /** @type {Option[]} */
+    const options = [];
+    for (const domain of domains) {
+        const items = xref[domain]?.contents;
+        if (items && Object.hasOwn(items, name)) {
+            for (const item of items[name] ?? []) {
+                options.push({ ...item, domain });
+            }
+        }
+    }
+    if (options.length > 0) return options;
+
+    // Permalinks from before a bug fix that separated sections' HTML IDs from their canonical names
+    // in the section domain were mangled as slugs. The slug comparison recovers them. This
+    // workaround was introduced in August 2026 and should be removed when it seems unlikely for old
+    // permalinks to be a significant problem.
+    const nameSlug = sluggify(name);
+    for (const domain of domains) {
+        const items = xref[domain]?.contents ?? {};
+        for (const [key, keyItems] of Object.entries(items)) {
+            if (sluggify(key) === nameSlug) {
+                for (const item of keyItems) {
+                    options.push({ ...item, domain });
+                }
+            }
+        }
+    }
+    return options;
+}
+
+/**
+ * Computes the URL of an item.
+ *
+ * Stored addresses look like absolute paths ('/Axiom'). The URL is relative to the `<base>` tag, so
+ * the leading slash is removed.
+ * @param {Option} option
+ * @returns {URL}
+ */
+function optionUrl(option) {
+    const url = new URL(option.address.replace(/^\//, ""), document.baseURI);
+    url.hash = option.id;
+    return url;
+}
+
+/**
+ * Describes a domain by its title, falling back to its name.
+ * @param {XRef} xref
+ * @param {string} domain
+ * @returns {(Node | string)[]}
+ */
+function describeDomain(xref, domain) {
+    const title = xref[domain]?.title;
+    return title ? [el("code", domain), ": ", title] : [el("code", domain)];
+}
+
+function main() {
+    const params = new URLSearchParams(document.location.search);
+    const name = params.get("name");
+    const xref = /** @type {{xref?: XRef}} */ (/** @type {unknown} */ (window)).xref;
+
+    if (!xref) {
+        show(
+            "Cross-reference data is unavailable",
+            el(
+                "p",
+                "The cross-reference database for this site did not load, so no names can be found.",
+            ),
+        );
+        return;
+    }
+
+    if (!name) {
+        show(
+            "No name provided",
+            el(
+                "p",
+                "This page expects a ",
+                el("code", "name"),
+                " query parameter, along with documentation domains.",
+            ),
+        );
+        return;
+    }
+
+    const requested = [...new Set(params.getAll("domain"))];
+    const unknown = requested.filter((d) => !Object.hasOwn(xref, d));
+    const domains =
+        requested.length > 0 ? requested.filter((d) => Object.hasOwn(xref, d)) : Object.keys(xref);
+
+    /** @type {Node[]} */
+    const unknownNote =
+        unknown.length > 0
+            ? [
+                  el(
+                      "p",
+                      unknown.length === 1
+                          ? "This domain does not exist:"
+                          : "These domains do not exist:",
+                  ),
+                  el("ul", ...unknown.map((d) => el("li", el("code", d)))),
+              ]
+            : [];
+
+    const options = lookup(xref, domains, name);
+    const [only] = options;
+
+    if (only && options.length === 1) {
+        window.location.replace(optionUrl(only));
+    } else if (options.length === 0) {
+        show(
+            `Not found: '${name}'`,
+            el("p", "The name ", el("code", name), " was not found."),
+            ...unknownNote,
+            ...(domains.length > 0
+                ? [
+                      el("p", "Searched domains:"),
+                      el("ul", ...domains.map((d) => el("li", ...describeDomain(xref, d)))),
+                  ]
+                : [el("p", "No domains were searched.")]),
+        );
+    } else {
+        show(
+            `Ambiguous: '${name}'`,
+            el("p", "The name ", el("code", name), " refers to more than one item. Options:"),
+            el(
+                "ul",
+                ...options.map((option) => {
+                    const link = el("a", "From ", ...describeDomain(xref, option.domain));
+                    link.href = optionUrl(option).href;
+                    return el("li", el("p", link));
+                }),
+            ),
+            ...unknownNote,
+        );
+    }
+}
+
+main();
+</script>
+    </head>
+  <body>
+    <header>
+      <div class="header-logo-wrapper"></div>
+      <div class="header-title-wrapper">
+        <a href="" class="header-title"><h1>
+            Cross-Reference Redirection</h1>
+          </a></div>
+      </header>
+    <label for="toggle-toc" id="toggle-toc-click"><span class="line line1"></span><span class="line line2"></span><span class="line line3"></span></label><div class="with-toc">
+      <div class="toc-backdrop" onclick="document.getElementById('toggle-toc-click')?.click()"></div>
+      <nav id="toc">
+        <input type="checkbox" id="toggle-toc"><div class="first">
+          <a href="" class="toc-title"><h1>
+              Cross-Reference Redirection</h1>
+            </a><div class="split-tocs">
+            <div class="split-toc book">
+              <div class="title">
+                <label for="--verso-manual-toc-----bookRoot" class="toggle-split-toc"><input type="checkbox" class="toggle-split-toc" id="--verso-manual-toc-----bookRoot" checked="checked"></label><span class="">Table of Contents</span></div>
+              <table><tr class="current numbered"><td class="num"></td><td><a href="#ch01">When has a sort finished?</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch02">Count shifts before sorting</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch03">One bound for two costs</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch04">What crosses the midpoint?</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch05">How often does a record fall?</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch06">Shrink the heap, grow the answer</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch07">Give equal keys their own block</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch08">Preserve the order inside each bucket</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch09">Pair the keys to find both extremes</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch10">The queue with one spare slot</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch11">Why a deleted slot still matters</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch12">Delete a node, keep the order</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch13">Why red-black paths stay short</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch14">Selecting a key by its position</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch15">Rod cutting with a witness</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch16">The first job in a greedy schedule</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch17">Paying for a table resize</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch18">How many levels can a B-tree afford?</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch19">Why Fibonacci numbers appear in heaps</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch20">Finding the next key in a vEB tree</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch21">Whose representative should change?</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch22">When a BFS layer proves a distance</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch23">A safe edge across a cut</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch24">When Bellman-Ford can stop</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch25">One more stop on the route</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch26">A cut that proves a flow is best</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch27">Where the idle processors go</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch28">The price of moving away from a fit</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch29">Put a price on every constraint</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch30">Two Fourier outputs for one product</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch31">Two Fibonacci numbers at a time</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch32">Keep the overlap after a match</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch33">When a point lies on a segment</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch34">From clique to cover in two complements</a></td></tr><tr class="current numbered"><td class="num"></td><td><a href="#ch35">A matching pays for a vertex cover</a></td></tr></table></div>
+            </div>
+          </div>
+        <div class="last">
+          <ul id="meta-links">
+            <li>
+              <a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/main/book">Source Code</a></li>
+            </ul>
+          </div>
+        </nav>
+      <main><div class="content-wrapper">
+          <nav class="prev-next-buttons">
+            <div></div>
+            <div></div>
+            </nav>
+          <section>
+            <h1 id="title"></h1>
+            <div id="message"></div>
+            </section>
+          <nav class="prev-next-buttons">
+            <div></div>
+            <div></div>
+            </nav>
+          </div>
+        </main></div>
+    </body>
+  </html>

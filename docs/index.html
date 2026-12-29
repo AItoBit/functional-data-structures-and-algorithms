@@ -1,0 +1,788 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Functional Data Structures and Algorithms in Lean 4</title>
+<style>
+:root { --ink:#10283b; --teal:#006d68; --rule:#d8e2e4; --paper:#fff; --tint:#eff6f6; font:17px/1.66 Georgia,serif; color:var(--ink); background:var(--paper); scroll-padding-top:5rem }
+* { box-sizing:border-box }
+body,figure,h1,h2,h3 { margin:0 }
+a { color:var(--teal); text-underline-offset:.2em }
+a:hover, a:focus-visible { text-decoration:underline; text-decoration-thickness:2px }
+header,nav,footer,.label,figcaption,h1,h2,h3,summary,aside { font-family:system-ui,sans-serif }
+header,footer,nav { display:flex; align-items:center; justify-content:space-between; gap:1.35rem }
+header { background:#10283b; padding:1.1rem max(calc((100vw - 68rem)/2),1.4rem); position:sticky; top:0; z-index:1; font-size:.85rem; font-weight:650 }
+header a { color:white; text-decoration:none }
+header>a { color:#8ae2cb; font-size:1rem }
+.layout { max-width:71rem; margin:auto; display:grid; grid-template-columns:18.8rem minmax(0,1fr); column-gap:4.6rem; padding:0 1.5rem }
+aside { position:sticky; top:4rem; align-self:start; height:calc(100vh - 4rem); overflow:auto; padding:2rem 1.2rem 3rem 0; border-right:1px solid var(--rule) }
+aside h2 { font-size:1.1rem; margin:0 0 1rem }
+aside a { color:var(--ink); display:grid; grid-template-columns:2rem 1fr; font-size:.81rem; line-height:1.4; padding:.45rem 0; text-decoration:none }
+aside b { color:var(--teal); font-variant-numeric:tabular-nums }
+main { padding:3.8rem 0 4rem; min-width:0; max-width:42rem }
+article { border-top:1px solid var(--rule); margin-top:3.5rem; padding-top:2.4rem }
+.label,figcaption { color:var(--teal); font:bold .76rem/1.5 system-ui,sans-serif; letter-spacing:.075em }
+.label { text-transform:uppercase }
+.label a,figcaption a { text-decoration:none }
+h1,h2 { font-size:2.38rem; line-height:1.12; letter-spacing:-.036em; margin:.85rem 0 1.25rem }
+h1 { font-size:clamp(2.4rem,4.8vw,3.75rem); line-height:1.05 }
+h1 em { color:var(--teal); font-style:normal }
+.lead { font-size:1.26rem; line-height:1.48; color:var(--teal) }
+h3 { font-size:1.28rem; line-height:1.27; margin-top:2.4rem }
+code { font: .91em/1.55 ui-monospace,Consolas,monospace; color:var(--teal); overflow-wrap:anywhere }
+figure { margin:1.6rem 0; padding:1rem 1.1rem; border-left:3px solid var(--teal); background:var(--tint) }
+figcaption { overflow-wrap:anywhere; letter-spacing:.02em }
+pre { white-space:pre-wrap; margin:.5rem 0 0; font-size:.93rem; line-height:1.48 }
+pre code { color:var(--ink) }
+.scope { font: .94rem/1.56 system-ui,sans-serif; color:var(--teal) }
+details { border-left:3px solid #edaf57; padding:.5rem 1rem }
+details p { margin-bottom:0 }
+summary { font-size:.9rem; font-weight:650; cursor:pointer }
+footer { flex-wrap:wrap; font-size:.85rem; margin:2rem 0 1rem }
+@media(max-width:950px){
+  .layout { display:flex; flex-direction:column; align-items:center }
+  aside { order:2; position:static; height:auto; border:0; width:min(100%,42rem); margin:auto }
+  main { width:100% }
+}
+@media(max-width:640px){
+  :root { font-size:16px }
+  header { font-size:.76rem; padding:1rem; gap:.6rem }
+  header>a { font-size:.8rem }
+  nav { gap:.75rem }
+  h2 { font-size:1.85rem }
+  .layout { padding:0 1.1rem }
+  main { padding-top:2rem }
+  pre { font-size:.84rem }
+}
+@media(prefers-color-scheme:dark){
+  :root { --ink:#e1edf2; --teal:#87dece; --rule:#3f555e; --paper:#0f202d; --tint:#193346 }
+}
+@media print {
+  header,footer,aside { display:none }
+  .layout { display:block; padding:0 }
+  main { max-width:none }
+  article { break-before:page }
+  details > * { display:block!important }
+}
+
+</style></head>
+<body>
+<header><a href="#start">AItoBit &nbsp; / &nbsp; Lean 4</a>
+<nav><a href="#contents">Contents</a><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/main/book/Algorithms.pdf">PDF</a><a href="https://aitobit.github.io/functional-data-structures-and-algorithms/verso/">Verso</a><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/main/book">Source ↗</a></nav></header>
+<div class="layout"><aside id="contents"><h2>Contents</h2>
+<a href="#start"><b>00</b> Reading the book</a><a href="#ch01"><b>01</b> The Role of Algorithms in Computing</a><a href="#ch02"><b>02</b> Getting Started</a><a href="#ch03"><b>03</b> Growth of Functions</a><a href="#ch04"><b>04</b> Divide-and-Conquer</a><a href="#ch05"><b>05</b> Probabilistic Analysis and Randomized Algorithms</a><a href="#ch06"><b>06</b> Heapsort</a><a href="#ch07"><b>07</b> Quicksort</a><a href="#ch08"><b>08</b> Sorting in Linear Time</a><a href="#ch09"><b>09</b> Medians and Order Statistics</a><a href="#ch10"><b>10</b> Elementary Data Structures</a><a href="#ch11"><b>11</b> Hash Tables</a><a href="#ch12"><b>12</b> Binary Search Trees</a><a href="#ch13"><b>13</b> Red-Black Trees</a><a href="#ch14"><b>14</b> Augmenting Data Structures</a><a href="#ch15"><b>15</b> Dynamic Programming</a><a href="#ch16"><b>16</b> Greedy Algorithms</a><a href="#ch17"><b>17</b> Amortized Analysis</a><a href="#ch18"><b>18</b> B-Trees</a><a href="#ch19"><b>19</b> Fibonacci Heaps</a><a href="#ch20"><b>20</b> van Emde Boas Trees</a><a href="#ch21"><b>21</b> Data Structures for Disjoint Sets</a><a href="#ch22"><b>22</b> Elementary Graph Algorithms</a><a href="#ch23"><b>23</b> Minimum Spanning Trees</a><a href="#ch24"><b>24</b> Single-Source Shortest Paths</a><a href="#ch25"><b>25</b> All-Pairs Shortest Paths</a><a href="#ch26"><b>26</b> Maximum Flow</a><a href="#ch27"><b>27</b> Multithreaded Algorithms</a><a href="#ch28"><b>28</b> Matrix Operations</a><a href="#ch29"><b>29</b> Linear Programming</a><a href="#ch30"><b>30</b> Polynomials and the FFT</a><a href="#ch31"><b>31</b> Number-Theoretic Algorithms</a><a href="#ch32"><b>32</b> String Matching</a><a href="#ch33"><b>33</b> Computational Geometry</a><a href="#ch34"><b>34</b> NP-Completeness</a><a href="#ch35"><b>35</b> Approximation Algorithms</a></aside>
+<main id="start">
+<div class="label">A companion to the AItoBit formalization</div>
+<h1>Functional Data Structures and Algorithms <em>in Lean 4</em></h1>
+<p class="lead">A sorting routine can return a perfectly ordered list and still lose half its input. A search tree can have short paths and still send a lookup in the wrong direction. How do we write a claim strong enough to rule out the bug we care about?</p>
+<p>This book follows the 35 chapters of the <a href="https://github.com/AItoBit/functional-data-structures-and-algorithms">AItoBit formalization</a>. Each chapter works through one question, checks a small example in Lean and traces the argument behind a general result. Follow the chapter topic to its project or the theorem name to its declaration at <a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420">revision e5524e7</a>.</p><p>The first code block in each chapter is a checked example. The second is a declaration excerpt from the linked project, where surrounding variables, type classes and definitions give the statement its meaning. The book checks its own examples independently of those Mathlib projects.</p><p>For a first pass, read chapters 1, 2 and 8 together. Each adds something to the meaning of sorting. For a second route, follow the witnesses of optimality in chapters 23, 26 and 29. A cut, a flow or a set of prices can settle a question without repeating the search.</p>
+<h3><strong>An accumulator that changes</strong></h3><p>Suppose we move the head of a list onto a second list until the first list is empty. At the first call the second list is empty too. After one step it holds an element. A proof that talks only about the empty accumulator loses its induction hypothesis precisely when we need it.</p><figure><figcaption>A proof by induction</figcaption><pre><code>def drain {α : Type} : List α → List α → List α
+  | [], acc =&gt; acc
+  | x :: xs, acc =&gt; drain xs (x :: acc)
+
+theorem drain_spec {α : Type} (xs acc : List α) :
+    drain xs acc = xs.reverse ++ acc := by
+  induction xs generalizing acc with
+  | nil =&gt; rfl
+  | cons x xs ih =&gt;
+    simp [drain, ih, List.reverse_cons, List.append_assoc]
+
+example : drain [1, 2, 3] [] = [3, 2, 1] := rfl</code></pre></figure>
+<p>Read the equation in <code>drain_spec</code> from right to left. The old accumulator survives as a suffix. Moving <code>x</code> onto it before the recursive call has the same effect as appending <code>x</code> to the reversed tail and then joining the old suffix. Associativity is what makes these descriptions agree.</p><p>The phrase <code>generalizing acc</code> keeps that suffix arbitrary in the induction hypothesis. Chapter 1 uses the same move with a sorted accumulator. There, preserving its order creates an additional proof obligation at every step.</p><h3><strong>Sources and editions</strong></h3><p>The chapter sequence follows Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest and Clifford Stein, Introduction to Algorithms, third edition, MIT Press, 2009. This companion presents selected developments from AItoBit’s repository. The linked projects document the rest of their coverage.</p><p><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/main/book/Algorithms.pdf">Read the PDF</a> or <a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/main/book">build the Verso edition</a>. For background, see <a href="https://lean-lang.org/theorem_proving_in_lean4/">Theorem Proving in Lean 4</a> and <a href="https://github.com/leanprover/verso">Verso</a>.</p>
+<footer><a href="#contents">Contents ↑</a><a href="#ch01">Begin chapter 1 →</a></footer>
+
+<article id="ch01">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/01%20-%20The%20Role%20of%20Algorithms%20in%20Computing">01 &nbsp; The Role of Algorithms in Computing</a></div>
+  <h2>When has a sort finished?</h2>
+  <p class="lead">A sorter returns the empty list on every input. Which part of the usual sorting contract catches the bug?</p>
+  <p>Every pair of entries in an empty list is in the right order. To rule out that answer on nonempty inputs, ask for a permutation as well. This accounts for each occurrence, so a sorter cannot quietly drop a duplicate. The chapter packages these two tests in <code>SortingProblem</code>, a relation between an input and a proposed output.</p><p>A relation lets us describe the answer before choosing a procedure. To describe execution, give a machine a state and a deterministic step. Each step either produces the next state or returns an answer. The interpreter <code>run</code> spends one unit of fuel to inspect each step. Exhausting the budget yields <code>none</code>. A successful return yields <code>some</code> of the answer, even when the answer itself is an empty list.</p>
+  <h3>Three insertions and a return</h3>
+  <p>Start with pending keys <code>[3, 1, 3]</code> and an empty accumulator. Each step takes the first pending key and merges its singleton list into the ordered accumulator. The accumulator becomes <code>[3]</code>, then <code>[1, 3]</code>, then <code>[1, 3, 3]</code>. Both copies of the largest key survive the last merge.</p><p>After three steps the pending list is empty. The interpreter still needs a fourth step to inspect that state and return the accumulator. With only three units of fuel it reports <code>none</code> even though the data are already in final order. The check below isolates the last merge, where a careless implementation might discard an equal key.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example :
+  List.merge [3] [1, 3] (fun a b =&gt; decide (a ≤ b)) =
+    [1, 3, 3] := by simp [List.merge]</code></pre></figure>
+  <h3>Induct on the work still pending</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/01%20-%20The%20Role%20of%20Algorithms%20in%20Computing/Role/Algorithms.lean#L109">Source · insertionRun ↗</a></figcaption><pre><code>theorem insertionRun (pending done : List α) (hs : done.Pairwise (· ≤ ·)) :
+    ∃ ys, run insertionStep (pending.length + 1) (pending, done) = some ys ∧
+      SortingProblem (pending ++ done) ys</code></pre></figure>
+  <p>For a linearly ordered element type, the theorem allows any already ordered accumulator. It promises a successful run with one more unit of fuel than the length of the pending list. Its sorting contract covers the pending list concatenated with the accumulator. This stronger claim lets the induction hypothesis apply after the accumulator changes.</p><p>In the empty case the machine returns the accumulator immediately. Otherwise a singleton merge preserves order, so the recursive claim applies to the remaining keys. Its permutation guarantee accounts for the new accumulator. Compose that permutation with the merge permutation and move the inserted key back across the pending tail to recover the original input.</p>
+  <p class="scope"><strong>Scope.</strong> Fuel counts machine transitions. A single transition can compare a key against many entries, so the linear fuel allowance gives no linear bound on comparisons.</p>
+  <h3>Practice</h3>
+  <p>With pending keys <code>[2]</code> and accumulator <code>[1, 4]</code>, what do budgets of one and two return? Which precondition would fail for <code>[4, 1]</code>?</p>
+  <details><summary>Show solution</summary><p>One unit produces <code>none</code>. Two return <code>some [1, 2, 4]</code>. The alternative accumulator violates the required pairwise order before the first step.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch02">Next · Getting Started →</a></footer>
+</article>
+<article id="ch02">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/02%20-%20Getting%20Started">02 &nbsp; Getting Started</a></div>
+  <h2>Count shifts before sorting</h2>
+  <p class="lead">How much work will insertion sort spend moving records if two of the records have the same key?</p>
+  <p>Imagine sliding a new record left through an ordered prefix until it reaches the last key less than or equal to its own. Each larger record moves right by one position. Equal keys stay in arrival order. This convention makes insertion stable, a useful guarantee when the records carry information beyond their keys.</p><p>An inversion is a pair of positions in the original input whose earlier key strictly exceeds the later one. Each shift during insertion resolves one such pair. The earlier record must move past the new record, and the two will keep their corrected relative order through all later insertions. The input therefore contains enough information to predict the total shift count.</p>
+  <h3>Follow two records with key three</h3>
+  <p>Label the records <code>[3a, 1, 3b, 2]</code>. Inserting 1 shifts 3a once. Inserting 3b leaves 3a where it is. Inserting 2 shifts 3b and then 3a, stopping at 1. The result is <code>[1, 2, 3a, 3b]</code> after three shifts. The letters are labels for our eyes and play no role in the comparison.</p><p>Count again by the earlier endpoint of each inversion. The record 3a sees two smaller keys to its right, 1 sees none, and 3b sees just 2. The check below computes the two nonzero contributions. Grouping the same pairs by later endpoint gives the insertion trace instead.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example :
+    ([1, 3, 2].filter (fun y =&gt; decide (y &lt; 3))).length +
+    ([2].filter (fun y =&gt; decide (y &lt; 3))).length = 3 :=
+  by decide</code></pre></figure>
+  <h3>Grow the input at the right edge</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/02%20-%20Getting%20Started/GettingStarted/Inversions.lean#L179">Source · insertionShiftCount_eq_inversions ↗</a></figcaption><pre><code>theorem insertionShiftCount_eq_inversions {κ : Type*} [LinearOrder κ]
+    (key : α → κ) (xs : List α) :
+    insertionShiftCount key xs = inversionCount (xs.map key)</code></pre></figure>
+  <p>The theorem accepts a function from records to keys in any linear order. It equates <code>insertionShiftCount</code> on the records with <code>inversionCount</code> on their mapped keys. Ordinary induction peels the first element off a list. Here <code>List.reverseRecOn</code> peels the last one off, matching the point at which the algorithm receives a new record.</p><p>For an appended singleton, split the inversion count into pairs within the prefix, within the singleton and across the boundary. The singleton has no internal pairs. The induction hypothesis handles the prefix. Filtering the old records for keys larger than the new key counts exactly the crossing pairs and yields the extra shifts.</p>
+  <p class="scope"><strong>Scope.</strong> A comparison that stops the scan may move nothing. An already ordered list has zero shifts even though insertion still inspects earlier keys.</p>
+  <h3>Practice</h3>
+  <p>Append a record with key 1 to the original four records. How many shifts does it add? Where does it finish relative to the old 1?</p>
+  <details><summary>Show solution</summary><p>It passes 2 and both records with key 3, adding three shifts for a total of six. It lands immediately after the earlier 1.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch03">Next · Growth of Functions →</a></footer>
+</article>
+<article id="ch03">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/03%20-%20Growth%20of%20Functions">03 &nbsp; Growth of Functions</a></div>
+  <h2>One bound for two costs</h2>
+  <p class="lead">Two stages alternate as the most expensive part of a program. Can one expression still describe their total growth?</p>
+  <p>Write <code>f n</code> and <code>g n</code> for the two costs at input size n. Their sum charges both stages. Their maximum charges just the more expensive stage at that size. The identity of that stage might depend on the parity of n, the shape of an input or a threshold built into the algorithm.</p><p>To compare growth rates, the chapter defines <code>BigTheta</code> using two fixed positive constants. For every sufficiently large input, the first function must lie between the corresponding multiples of the second, with a nonnegative lower bound. You may discard a finite initial stretch. Once the bounds start to hold, the constants must serve every remaining size.</p>
+  <h3>The expensive stage switches places</h3>
+  <p>At even sizes let the first stage cost n squared and the second n. At odd sizes swap the two formulas. For n equal to 8 the costs are 64 and 8. Their sum is 72 and their maximum is 64. At size 9 the costs are 9 and 81. The sum is 90 and the maximum is 81.</p><p>In both cases the maximum sits between half the sum and the whole sum. We can check the lower bound using integer arithmetic by doubling the maximum. This avoids division and keeps the check meaningful when the sum is odd. Try the same inequalities with two equal costs to see where the factor of two comes from.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 64 + 8 ≤ 2 * max 64 8 ∧ max 64 8 ≤ 64 + 8 ∧
+    9 + 81 ≤ 2 * max 9 81 ∧ max 9 81 ≤ 9 + 81 := by decide</code></pre></figure>
+  <h3>Find constants that survive every switch</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/03%20-%20Growth%20of%20Functions/Growth/Notation.lean#L69">Source · max_theta_sum ↗</a></figcaption><pre><code>theorem max_theta_sum (hf : ∀ᶠ n in atTop, 0 ≤ f n)
+      (hg : ∀ᶠ n in atTop, 0 ≤ g n) :
+    BigTheta (fun n =&gt; max (f n) (g n)) (fun n =&gt; f n + g n)</code></pre></figure>
+  <p>The Lean theorem takes two real-valued functions on natural numbers and assumes each is eventually nonnegative. It chooses one half and one as its witnesses. The proof combines the two eventual hypotheses so it can reason about a single arbitrary input beyond both thresholds.</p><p>Each cost is at most the maximum. Adding those inequalities proves that the sum is at most twice the maximum. For the other direction, adding a nonnegative second cost can only increase the first. The symmetric observation bounds the second as well, hence their maximum is at most the sum. Neither step requires knowing which stage wins.</p>
+  <p class="scope"><strong>Scope.</strong> Allow persistent negative contributions and cancellation becomes possible. The functions n and minus n have sum zero while their maximum grows without bound.</p>
+  <h3>Practice</h3>
+  <p>Three stages have nonnegative costs. What replaces one half as a uniform lower factor for their maximum relative to their sum? Can you increase it?</p>
+  <details><summary>Show solution</summary><p>One third works because every term is at most the maximum. Three equal positive costs attain that ratio, so any larger factor fails.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch04">Next · Divide-and-Conquer →</a></footer>
+</article>
+<article id="ch04">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/04%20-%20Divide-and-Conquer">04 &nbsp; Divide-and-Conquer</a></div>
+  <h2>What crosses the midpoint?</h2>
+  <p class="lead">The best run of gains can start in one recursive call and finish in another. What information must survive the split?</p>
+  <p>Given a sequence of signed changes, find a nonempty contiguous segment with the largest sum. Use half-open endpoints so that the segment from i to j contains the change at i and stops just before j. Subtracting the prefix sum at i from the prefix sum at j gives its weight. Adjacent segments then add without double counting.</p><p>Split the range at an interior index m. Every admissible segment lies wholly on the left, wholly on the right or strictly across m. The two recursive answers settle the first two classes. For the third, any suffix ending at m can meet any prefix beginning there. That freedom lets us maximize the two contributions separately.</p>
+  <h3>A loss worth keeping</h3>
+  <p>Split the changes <code>[-5, 4, -1, 3, -6, 2]</code> just before 3. The best segment confined to the left is <code>[4]</code>, worth 4. On the right <code>[3]</code> wins with 3. Concatenating those two local winners would skip the loss between them and violate contiguity.</p><p>The left suffixes, starting with the shortest, have sums of minus one, three and minus two. The right prefixes have sums of three, minus three and minus one. Combining the two maxima yields <code>[4, -1, 3]</code> with weight 6. The small loss buys access to both gains. The Lean calculation uses signed integers so that every partial sum has its intended value.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example :
+    max (-1 : Int) (max 3 (-2)) + max 3 (max (-3) (-1)) =
+    6 := by decide</code></pre></figure>
+  <h3>Combine three certificates</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/04%20-%20Divide-and-Conquer/Divide/Subarray.lean#L234">Source · solve_correct ↗</a></figcaption><pre><code>theorem solve_correct (cutoff : ℕ) (A : ℕ → R) (hl : l &lt; h) :
+    Optimal A l h (solve cutoff A l h)</code></pre></figure>
+  <p>The theorem assumes a nonempty range and permits any natural cutoff for switching to exhaustive search. Its conclusion includes legal endpoints, agreement of the stored score with their weight and a comparison against every legal alternative. The proof uses strong induction on the range length, allowing the starting and ending indices to change.</p><p>A single entry settles the smallest range. Below the cutoff an existing exhaustive-search proof applies. Otherwise the midpoint lies strictly inside, so both recursive calls have smaller ranges. The crossing lemma adds the two boundary optima. The classification of intervals then lets the proof combine the three guarantees into one covering all feasible segments.</p>
+  <p class="scope"><strong>Scope.</strong> The strict inequality between endpoints matters. On an all-negative input an empty segment would score zero and beat every answer allowed by this theorem.</p>
+  <h3>Practice</h3>
+  <p>Replace the central loss of 1 with a loss of 5. What is the best crossing sum, and which segment now wins overall?</p>
+  <details><summary>Show solution</summary><p>The best left suffix is <code>[4, -5]</code>, worth minus one. The right prefix still contributes 3. The crossing score falls to 2, so <code>[4]</code> wins with 4.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch05">Next · Probabilistic Analysis and Randomized Algorithms →</a></footer>
+</article>
+<article id="ch05">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/05%20-%20Probabilistic%20Analysis%20and%20Randomized%20Algorithms">05 &nbsp; Probabilistic Analysis and Randomized Algorithms</a></div>
+  <h2>How often does a record fall?</h2>
+  <p class="lead">A hiring committee replaces its choice whenever a better candidate arrives. Can the average number of hires be fractional?</p>
+  <p>Give each candidate a distinct rank, with larger ranks preferred. A candidate sets a record when every earlier rank is smaller. The committee always hires the first arrival and then hires precisely those who set new records. With a fixed arrival order the count is completely determined. Randomness enters through the choice of order.</p><p>Assume every permutation of the ranks is equally likely. At position i, counting from one, the best among the first i arrivals is equally likely to occupy any of those positions. The probability of a record there is therefore one divided by i. Represent a hire by 1 and a pass by 0. Adding the averages of these indicators gives the average number of hires.</p>
+  <h3>Six orders for three candidates</h3>
+  <p>Use ranks 1, 2 and 3. In order <code>123</code> every arrival improves on the previous best, for three hires. Orders <code>132</code>, <code>213</code> and <code>231</code> each produce two. In <code>312</code> and <code>321</code> the best arrives first, so the committee makes just one hire. The six counts sum to eleven.</p><p>Now group by position. All six orders contribute a hire at the first position, three at the second and two at the last. Dividing by six gives one plus one half plus one third. The mean of eleven sixths describes the whole experiment even though a single run always produces an integer. The check keeps a common denominator of six.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : ([3, 2, 2, 2, 1, 1] : List Nat).sum =
+    6 + 3 + 2 := by decide</code></pre></figure>
+  <h3>Read the same sum in two directions</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/05%20-%20Probabilistic%20Analysis%20and%20Randomized%20Algorithms/Prob/HiringLaw.lean#L133">Source · expected_hires ↗</a></figcaption><pre><code>theorem expected_hires (n : ℕ) :
+    average (fun σ : Ranks n =&gt; (hires σ:ℝ)) = H n</code></pre></figure>
+  <p>The chapter represents arrival orders by permutations of a finite rank type. Its average sums over those permutations and divides by their count. The lemma <code>chance</code> gives the mean of the indicator at each position. Lean numbers positions from zero, so the denominator in that lemma is the index plus one.</p><p>The proof first expresses the real-valued hire count as the sum of the indicators for a fixed order. It then exchanges the finite sum over positions with the finite sum over orders. The result is the harmonic sum <code>H n</code>. No assumption of independence between different hire decisions is needed for this exchange.</p>
+  <p class="scope"><strong>Scope.</strong> The uniform distribution is doing real work. A scheduling rule that always interviews the strongest candidate first gives exactly one hire for every nonempty pool.</p>
+  <h3>Practice</h3>
+  <p>For four uniformly ordered candidates, how many of the 24 orders yield a hire in the last position? What is the new expected total?</p>
+  <details><summary>Show solution</summary><p>The strongest must arrive last. The other three have six possible orders. The expected total rises by six twenty-fourths, from eleven sixths to twenty-five twelfths.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch06">Next · Heapsort →</a></footer>
+</article>
+<article id="ch06">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/06%20-%20Heapsort">06 &nbsp; Heapsort</a></div>
+  <h2>Shrink the heap, grow the answer</h2>
+  <p class="lead">After moving the largest key to the end of an array, how can we prove that no later repair will disturb it?</p>
+  <p>Think of the array as two adjacent regions. The active prefix is a binary max-heap, where each parent dominates its children. The suffix is already in nondecreasing order. A third condition connects the regions. Every active key is at most every key in the suffix. This comparison across the boundary rules out an ordered suffix that contains a key too small for its place.</p><p>The binary model uses positions starting at one. For an active prefix of length k, exchange the root and position k. Declare position k finished and shorten the active prefix by one. Only the new root can initially violate heap order in the shorter prefix. Sifting it down through larger children restores the heap while leaving the suffix alone.</p>
+  <h3>Two extractions from five keys</h3>
+  <p>Start with the valid heap <code>[9, 7, 8, 2, 5]</code>. Exchanging 9 with 5 gives <code>[5, 7, 8, 2]</code> followed by the finished key 9. The larger child of 5 is 8, so the first repair produces <code>[8, 7, 5, 2]</code>. The displaced 5 has no active children.</p><p>Now exchange 8 with 2. The active prefix <code>[2, 7, 5]</code> becomes <code>[7, 2, 5]</code> after one sift. The suffix is <code>[8, 9]</code>. To check separation it suffices here to compare the largest active key with the first finished key. The inequalities below also check the two remaining heap edges and the order within the suffix.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 2 ≤ 7 ∧ 5 ≤ 7 ∧ 7 ≤ 8 ∧ 8 ≤ 9 := by decide</code></pre></figure>
+  <h3>Stop with at most one active key</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/06%20-%20Heapsort/Heap/Sort.lean#L48">Source · heapsort_correct ↗</a></figcaption><pre><code>theorem heapsort_correct (n : ℕ) (A : Arr α) :
+    Permutes n A (heapsort n A) ∧
+    ∀ i j, 1 ≤ i → i ≤ j → j ≤ n → heapsort n A i ≤ heapsort n A j</code></pre></figure>
+  <p>The theorem promises a permutation of the input over the designated range and ordered values at every pair of positions in that range. The proof starts by building a heap over the whole input. With an empty suffix, its ordering and separation conditions hold vacuously. Building the heap also preserves the multiplicity of each key.</p><p>The step lemma applies a transition rule using the correctness and permutation properties of heap repair. Repeated applications leave either zero or one active key. Two ordered positions are then both in the suffix, identical in the prefix or separated by the boundary. The invariant covers every case and still carries the original permutation guarantee.</p>
+  <p class="scope"><strong>Scope.</strong> The theorem allows equal keys. Preserving every occurrence in a permutation leaves open whether records with equal keys retain their arrival order.</p>
+  <h3>Practice</h3>
+  <p>Continue the trace for one more extraction. Which key moves into the suffix, and does the new root have to move down?</p>
+  <details><summary>Show solution</summary><p>The 7 joins <code>[8, 9]</code>. The active prefix becomes <code>[5, 2]</code>. Its only child is smaller than 5, so the repair leaves it unchanged.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch07">Next · Quicksort →</a></footer>
+</article>
+<article id="ch07">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/07%20-%20Quicksort">07 &nbsp; Quicksort</a></div>
+  <h2>Give equal keys their own block</h2>
+  <p class="lead">If every key equals the pivot, how much of the list still needs to be sorted after one partition?</p>
+  <p>Quicksort delegates work to smaller lists. A two-way partition can hand almost the entire input back to the next call when keys repeat. A three-way partition gathers keys strictly below the pivot, keys equal to it and keys strictly above it. The middle block is already ordered and can go straight into the result.</p><p>The chapter separates pivot selection from sorting. A function called a tape supplies a natural number at each choice point. Reducing that number modulo the current list length yields a valid index whenever the list is nonempty. Remove exactly that occurrence, split the rest and put the pivot at the front of the equal block. The two remaining calls are both strictly smaller.</p>
+  <h3>Three fours with one pivot</h3>
+  <p>Take <code>[4, 1, 4, 7, 2, 4]</code> and a tape value of 8. Reducing 8 modulo 6 selects index 2, the second 4 in zero-based indexing. Removing it leaves <code>[4, 1, 7, 2, 4]</code>. The split returns <code>[1, 2]</code> below, <code>[4, 4]</code> equal and <code>[7]</code> above.</p><p>Return the pivot to the middle block and the three block lengths become 2, 3 and 1. Only three keys enter the two recursive calls combined. The check reconstructs the middle block from the remainder. If we repeat the experiment with six identical keys, both outer blocks are empty and the first partition settles every key.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example :
+    4 :: [4, 1, 7, 2, 4].filter (fun x =&gt; x == 4) =
+    [4, 4, 4] := by decide</code></pre></figure>
+  <h3>Prove order across the joins</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/07%20-%20Quicksort/Quick/Equal.lean#L113">Source · quick_spec ↗</a></figcaption><pre><code>theorem quick_spec (tape : ℕ → ℕ) (j : ℕ) (xs : List α) :
+    (quick tape j xs).Perm xs ∧ (quick tape j xs).Pairwise (· ≤ ·)</code></pre></figure>
+  <p>For every tape, starting index and list over a linearly ordered type, the theorem gives both permutation and pairwise order. The recursive permutation proofs extend through concatenation. Composing them with the partition and selection permutations restores the input, including the one occurrence set aside as pivot.</p><p>For order, the proof expands the pairwise condition on a concatenation. Each outer block is ordered by recursion. All middle elements equal the pivot. The outer permutations transfer membership back to the original partition, so its strict inequalities still apply to the recursively sorted keys. These comparisons settle every pair drawn from different blocks.</p>
+  <p class="scope"><strong>Scope.</strong> Correctness for every tape gives no probability distribution over choices. A tape that repeatedly selects the smallest distinct key can still lead to highly uneven recursion.</p>
+  <h3>Practice</h3>
+  <p>On the same six keys, select 1 as pivot instead. How many keys enter each recursive call? How many copies of 4 will those calls receive altogether?</p>
+  <details><summary>Show solution</summary><p>The lower block is empty. The upper block receives five keys, including all three copies of 4. Only the selected 1 stays out of recursion.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch08">Next · Sorting in Linear Time →</a></footer>
+</article>
+<article id="ch08">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/08%20-%20Sorting%20in%20Linear%20Time">08 &nbsp; Sorting in Linear Time</a></div>
+  <h2>Preserve the order inside each bucket</h2>
+  <p class="lead">Two sorted outputs list exactly the same keys. How could you tell which sorter respected the arrival order of tied records?</p>
+  <p>Give every record a key in <code>Fin k</code>, the type of natural numbers strictly below k. With that bound in hand, a sorting procedure can use a key as a bucket index. A vector holds one list per key. Reading the lists in increasing index order places every smaller key before every larger one.</p><p>Stability asks a finer question. Pick a key and filter both input and output to keep only records carrying that key. The two filtered lists must agree entry for entry. This test sees the payload of each record, so it can detect reversed ties that a comparison of key sequences would miss. It also works for keys whose buckets stay empty.</p>
+  <h3>Why the traversal runs backwards</h3>
+  <p>Encode the key as the tens digit of each record in <code>[21, 10, 22, 11, 23]</code>. Gather the tail before processing the head and prepend each record to its bucket. We encounter 23 first, then 11, then 22. At this point bucket 2 holds <code>[22, 23]</code> and bucket 1 holds <code>[11]</code>.</p><p>Prepending 10 and then 21 finishes the two buckets. With three buckets, index 0 contributes nothing. The result is <code>[10, 11, 21, 22, 23]</code>. The check extracts the records with key 2 on both sides. A forward traversal with the same prepend operation would have reversed their order.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example :
+    [10, 11, 21, 22, 23].filter (fun x =&gt; x / 10 == 2) =
+    [21, 10, 22, 11, 23].filter (fun x =&gt; x / 10 == 2) :=
+  by decide</code></pre></figure>
+  <h3>Reduce the whole sort to one bucket</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/08%20-%20Sorting%20in%20Linear%20Time/Linear/Count.lean#L58">Source · filter_sort ↗</a></figcaption><pre><code>theorem filter_sort (key : α → Fin k) (xs : List α) (j : Fin k) :
+    (sort key xs).filter (fun x =&gt; decide (key x = j)) =
+      xs.filter (fun x =&gt; decide (key x = j))</code></pre></figure>
+  <p>The proof starts with <code>gather_eq</code>. For every index the stored list equals the corresponding filter of the input. Induction establishes this fact because adding a record changes just its own bucket and puts it first there. That is exactly how filtering acts on a list with a newly added head.</p><p>Now filter the concatenated output for a chosen key. Every other bucket vanishes because its records have a different key. The increasing enumeration of <code>Fin k</code> visits the chosen bucket once and contains no duplicate indices. Its contents therefore survive unchanged. The argument applies to any record type equipped with the bounded key function.</p>
+  <p class="scope"><strong>Scope.</strong> The chapter charges two passes over the key range and two over the records. Its linear bound in the input length requires k to be at most a fixed multiple of that length.</p>
+  <h3>Practice</h3>
+  <p>Keep the five records but reserve 1,000 buckets. What work does the chapter's unit model charge? How much of it depends on the key range?</p>
+  <details><summary>Show solution</summary><p>Initialization and bucket visits cost 2,000 units together. Dispatch and output cost ten more, giving 2,010 units for the five records.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch09">Next · Medians and Order Statistics →</a></footer>
+</article>
+<article id="ch09">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/09%20-%20Medians%20and%20Order%20Statistics">09 &nbsp; Medians and Order Statistics</a></div>
+  <h2>Pair the keys to find both extremes</h2>
+  <p class="lead">When a comparison reveals which of two keys is smaller, what does it also tell us about the search for the maximum?</p>
+  <p>The minimum and maximum are the two extreme order statistics. Two separate scans of a nonempty list of length n use twice as many comparisons as a single scan for the minimum, for a total of twice n minus two. Pairing the keys lets us reuse information that separate scans throw away.</p><p>Compare two fresh keys with each other. Only their smaller value can improve the current minimum, and only their larger value can improve the current maximum. Comparing those two candidates with the corresponding running extremes brings the total to three comparisons per additional pair. Equal keys cause no difficulty when the goal is to return the extreme values.</p>
+  <h3>Seven keys in three pairs and a singleton</h3>
+  <p>For <code>[8, 3, 6, 2, 9, 4, 5]</code>, the recursive procedure uses the final 5 as both extremes without a comparison. Process the pair <code>(9, 4)</code> next. Ordering that pair and comparing its two candidates with 5 gives the interval from 4 to 9 after three comparisons.</p><p>The pair <code>(6, 2)</code> lowers the minimum to 2 and leaves the maximum at 9. The pair <code>(8, 3)</code> changes neither bound. Each costs another three comparisons, giving nine in all. Two separate scans would have used twelve. The check below verifies the two updates in the last pair and the closed count for seven keys.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : min (min 8 3) 2 = 2 ∧ max (max 8 3) 9 = 9 ∧
+    (3 * 7 + 1) / 2 - 2 = 9 := by decide</code></pre></figure>
+  <h3>Return witnesses as well as bounds</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/09%20-%20Medians%20and%20Order%20Statistics/OrderStats/Extrema.lean#L72">Source · both_spec ↗</a></figcaption><pre><code>theorem both_spec (xs : List α) (hne : xs ≠ []) :
+    ∃ l u, both xs = some (l,u,cost xs.length) ∧ l ∈ xs ∧ u ∈ xs ∧
+      ∀ a ∈ xs, l ≤ a ∧ a ≤ u</code></pre></figure>
+  <p>For a nonempty list over a linearly ordered type, the theorem supplies two values that actually occur in the list. Every input lies between them. Membership is essential because arbitrarily wide bounds could enclose all the data without identifying either extreme. The same theorem specifies the exact comparison count in the returned triple.</p><p>A singleton starts with zero comparisons and a pair with one. For a longer list, apply the recursive result to the tail after removing two keys. Each new extreme is chosen from a tail witness or one of the two keys, preserving membership. The ordering of the pair handles both new bounds. The cost recurrence adds three for the two extra elements.</p>
+  <p class="scope"><strong>Scope.</strong> The cost counts key comparisons. The return type records values and a count, leaving the choice of a particular position among tied extrema unspecified.</p>
+  <h3>Practice</h3>
+  <p>Add an eighth key. Why does the count rise by just one, even though incorporating another full pair usually costs three?</p>
+  <details><summary>Show solution</summary><p>The final singleton becomes a two-key base case costing one comparison. The three earlier pairs still cost nine, giving ten comparisons for eight keys.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch10">Next · Elementary Data Structures →</a></footer>
+</article>
+<article id="ch10">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/10%20-%20Elementary%20Data%20Structures">10 &nbsp; Elementary Data Structures</a></div>
+  <h2>The queue with one spare slot</h2>
+  <p class="lead">A circular buffer has five cells and four waiting items. Why might the next enqueue report overflow?</p>
+  <p>Keep two indices. The head points to the next item to remove and the tail points to the next cell to write. Both move forward around a ring. To recover the logical queue, start at the head and stop just before the tail. Equal indices describe an empty queue. A full revolution would also make the indices equal, so this representation reserves one slot.</p><p>The forward distance measures how many items are live. When the head is at or before the tail, subtract the head from the tail. Otherwise count the cells from the head to the end and add the tail index. With both indices in range, the distance is strictly smaller than the number of cells.</p>
+  <h3>Read across the end of the array</h3>
+  <p>Use five cells numbered 0 through 4. With head 3 and tail 1, the live positions are 3, 4 and 0. Suppose they hold 12, 15 and 18. The logical queue reads <code>[12, 15, 18]</code>, even if stale values remain in positions 1 and 2.</p><p>Enqueue 21 at position 1 and advance the tail to 2. The queue now has four items. Advancing the tail once more would reach the head at 3, so the next enqueue must fail. The check computes the physical positions of the four live items by wrapping offsets around the ring. Removing 12 will advance the head to 4 and free room for another insertion.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example :
+    [0, 1, 2, 3].map (fun i =&gt; (3 + i) % 5) =
+    [3, 4, 0, 1] := by decide</code></pre></figure>
+  <h3>Transfer a proof from a deque</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/10%20-%20Elementary%20Data%20Structures/Elementary/Queue.lean#L65">Source · enqueue_spec ↗</a></figcaption><pre><code>theorem enqueue_spec {n : ℕ} (s : State α) (h : Valid n s) (x : α)
+    (ok : advance n s.tail ≠ s.head) :
+    ∃ t, enqueue n s x = .ok t ∧ Valid n t ∧ contents n t = contents n s ++ [x]</code></pre></figure>
+  <p>Assume the head and tail are in range and advancing the tail will miss the head. The theorem supplies a successful new state with valid indices. Its logical contents are exactly the old contents followed by the new item. This list equation captures the order observed by a client.</p><p>The proof views the queue as a deque whose size is the forward distance. The deque already has a verified push at the back. Two arithmetic facts identify the resulting states. Addressing the old head at the old distance reaches the tail, and advancing a permitted tail increases the distance by one. The deque's contents equation now applies directly.</p>
+  <p class="scope"><strong>Scope.</strong> A one-cell queue of this design is always empty and rejects every insertion. The chapter also models a deque with an explicit size that can use every cell.</p>
+  <h3>Practice</h3>
+  <p>After removing 12 from the four-item queue, enqueue 24. Give the new indices, logical contents and next item to leave.</p>
+  <details><summary>Show solution</summary><p>The head is 4. Writing 24 at position 2 advances the tail to 3. The contents are <code>[15, 18, 21, 24]</code>, with 15 next to leave.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch11">Next · Hash Tables →</a></footer>
+</article>
+<article id="ch11">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/11%20-%20Hash%20Tables">11 &nbsp; Hash Tables</a></div>
+  <h2>Why a deleted slot still matters</h2>
+  <p class="lead">Deleting a key can make another key disappear from a search even when the second key never moves.</p>
+  <p>In open addressing, each key has a schedule of table positions to inspect. Lookup succeeds at a matching key and stops unsuccessfully at an empty slot or the end of the schedule. The first empty slot acts as evidence that there is no need to look farther. That evidence must remain valid as the table changes.</p><p>For each stored key, its position must be reachable along its own schedule without first encountering an empty slot. Deletion threatens this invariant because several searches may pass through the same position. A third slot state, <code>deleted</code>, keeps those paths open. Insertion can reuse a deleted slot while lookup knows to continue past it.</p>
+  <h3>Three keys with one starting point</h3>
+  <p>Use five slots and start each search at the key modulo 5. Probe successive slots with wraparound. Keys 7, 12 and 17 all start at 2. Inserting them in that order fills positions 2, 3 and 4. A search for 17 reads all three positions before succeeding.</p><p>Delete 12. Clearing position 3 to <code>empty</code> would make the next search for 17 stop there. Marking it <code>deleted</code> lets the search reach position 4. The check records the shared starting point and the full probe schedule. A later insertion of 22 can reuse position 3 without closing the path to 17.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : [7, 12, 17].map (fun x =&gt; x % 5) = [2, 2, 2] ∧
+    (List.range 5).map (fun i =&gt; (2 + i) % 5) =
+    [2, 3, 4, 0, 1] := by decide</code></pre></figure>
+  <h3>Keep every surviving path open</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/11%20-%20Hash%20Tables/HashTables/OpenAddress.lean#L176">Source · delete_valid ↗</a></figcaption><pre><code>theorem delete_valid [DecidableEq α] (probes : Schedule m α) (T : Table m α)
+    (valid : Valid probes T) (k : α) : Valid probes (delete probes T k).1</code></pre></figure>
+  <p>The theorem assumes decidable key equality and a table satisfying reachability for its given schedules. A failed search leaves the table unchanged. A successful search replaces exactly the found slot with <code>deleted</code>. Any key still present must occupy a different slot, so its old reachability proof is available.</p><p>The useful lemma is monotonicity of reachability. If every formerly nonempty position stays nonempty, any path that reached its target before the update still reaches it now. Induction follows the path one probe at a time. Since a deletion marker counts as nonempty, the update meets the lemma's hypothesis for every surviving key.</p>
+  <p class="scope"><strong>Scope.</strong> Correct lookup can coexist with long searches. A table full of deletion markers contains no keys, yet an unsuccessful lookup can read its entire schedule.</p>
+  <h3>Practice</h3>
+  <p>Immediately after deleting 12 and before inserting 22, how many reads does a search for 27 make? Assume slots 0 and 1 have always been empty.</p>
+  <details><summary>Show solution</summary><p>It reads 7 at position 2, the marker at 3, then 17 at 4. Position 0 is empty and ends the search on the fourth read.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch12">Next · Binary Search Trees →</a></footer>
+</article>
+<article id="ch12">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/12%20-%20Binary%20Search%20Trees">12 &nbsp; Binary Search Trees</a></div>
+  <h2>Delete a node, keep the order</h2>
+  <p class="lead">Two deletion policies choose different replacement roots. How can both operations leave the same ordered collection?</p>
+  <p>Read a binary tree by visiting its left subtree, then its root, then its right subtree. In the chapter's strict search tree, this inorder list must be strictly increasing. The condition tells us where to look for a key and rules out duplicates. It also gives a simple way to compare the contents of trees with different shapes.</p><p>Deleting the root joins its former subtrees. If either is empty, use the other one. With two nonempty subtrees, we can promote the smallest key on the right or the largest key on the left. The promoted key has to leave its old location. Otherwise the operation would duplicate it in the traversal.</p>
+  <h3>Two ways to remove six</h3>
+  <p>Take a root 6, a left subtree rooted at 3 with children 1 and 4, and a right subtree rooted at 9 with children 7 and 11. The inorder list is <code>[1, 3, 4, 6, 7, 9, 11]</code>. The successor policy extracts 7 from beneath 9 and makes 7 the new root.</p><p>The predecessor policy extracts 4 from beneath 3 and makes 4 the new root. Reading the two resulting trees gives the same six keys in the same order. The check compares the concatenation of the original subtree traversals with the list obtained by erasing 6. It makes no reference to the choice of root.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example :
+    [1, 3, 4] ++ [7, 9, 11] =
+    [1, 3, 4, 6, 7, 9, 11].erase 6 := by decide</code></pre></figure>
+  <h3>Turn a tree operation into list erasure</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/12%20-%20Binary%20Search%20Trees/SearchTrees/Update.lean#L279">Source · inorder_delete ↗</a></figcaption><pre><code>theorem inorder_delete (side : Replacement) (x : α) (t : Tree α) (h : Valid t) :
+    inorder (delete side x t) = (inorder t).erase x</code></pre></figure>
+  <p>For a valid tree over a linear order, the theorem states that traversing after deletion agrees with erasing the requested key from the traversal. The proof proceeds by tree induction. At each node it compares the target with the root. A smaller target can occur only on the left, and a larger one only on the right.</p><p>At equality the proof uses <code>inorder_join</code>. Extracting an extreme from a subtree and promoting it preserves the concatenated traversal of the two subtrees. Strict ordering rules out another copy of the root in the left subtree. Erasure therefore removes precisely the root. Since erasure yields a sublist, strict order also survives.</p>
+  <p class="scope"><strong>Scope.</strong> Equal traversals do not determine shape. Even when the remaining keys agree, different replacement choices can change the number of comparisons in a later search.</p>
+  <h3>Practice</h3>
+  <p>After removing 6, how many nodes does a successful search for 4 visit under each policy? Count the root.</p>
+  <details><summary>Show solution</summary><p>With successor replacement it visits 7, 3 and 4, for three nodes. With predecessor replacement the new root is already 4, so it visits just one.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch13">Next · Red-Black Trees →</a></footer>
+</article>
+<article id="ch13">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/13%20-%20Red-Black%20Trees">13 &nbsp; Red-Black Trees</a></div>
+  <h2>Why red-black paths stay short</h2>
+  <p class="lead">Two failed searches in the same red-black tree can visit different numbers of keys. How far apart can their costs be?</p>
+  <p>Imagine writing down a letter for every internal node on a search path. In a valid red-black tree the first letter is B, two copies of R never appear consecutively, and every path to an empty subtree has the same number of Bs. These constraints permit quite different shapes on opposite sides of the root.</p><p>The Lean predicate <code>Balanced t n</code> records the common count of black internal nodes. An empty subtree contributes zero. Combining children requires identical counts, and a black parent adds one. A red parent leaves the count unchanged and requires both children to be black at their roots. By indexing the predicate with the count, Lean makes the agreement between children explicit at every construction step.</p>
+  <h3>Two searches under the same root</h3>
+  <p>Start with black root 8 and a black left child 4 with no children. On the right, put a red node 12 with black children 10 and 14. Give 14 a red right child 15. All unmentioned children are empty. Check the color rule first, then trace a few paths. Each crosses exactly two black internal nodes.</p><p>Searching for 1 visits 8 and 4 before reaching an empty subtree. Searching for 16 visits 8, 12, 14 and 15. The longer path uses every available slot for a red node after a black one. The following check counts internal visits on these two paths and shows that the factor of two can be attained.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : [8, 12, 14, 15].length = 2 * [8, 4].length := by
+  decide</code></pre></figure>
+  <h3>Compare both paths to one count</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/13%20-%20Red-Black%20Trees/RedBlack/Properties.lean#L57">Source · any_path_within_twice ↗</a></figcaption><pre><code>theorem any_path_within_twice {t : Tree α} {n : ℕ} (h : Balanced t n)
+    {d e : ℕ} (hd : d ∈ leafDepths t) (he : e ∈ leafDepths t) : d ≤ 2 * e</code></pre></figure>
+  <p>The theorem accepts two members of <code>leafDepths t</code>, the list of depths of empty subtrees. One application of <code>depth_bounds</code> bounds the first depth by the height. Another puts the second depth at least at the black count, with an extra unit if this subtree starts red.</p><p>The height bound uses the same correction. For black roots the height is at most twice the black count. For red roots it may be one greater, but the lower bound on the second path has gained a whole unit too. These inequalities suffice to compare the two paths even in the middle of a larger tree.</p>
+  <p class="scope"><strong>Scope.</strong> The proof needs no ordering on keys. An incorrectly ordered tree can satisfy the same depth inequality and still give wrong search answers.</p>
+  <h3>Practice</h3>
+  <p>Recolor node 12 black without changing anything else. Which requirement fails, even though there are still no adjacent red nodes?</p>
+  <details><summary>Show solution</summary><p>The left path still has two black nodes. Every right path now has three. The two child counts at 8 can no longer be combined.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch14">Next · Augmenting Data Structures →</a></footer>
+</article>
+<article id="ch14">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/14%20-%20Augmenting%20Data%20Structures">14 &nbsp; Augmenting Data Structures</a></div>
+  <h2>Selecting a key by its position</h2>
+  <p class="lead">A sorted list makes the fourth smallest key easy to describe. How can a tree find it without constructing that list?</p>
+  <p>Attach a natural number to each node. The number counts the keys in its whole subtree, including the node itself. Empty trees have size zero. When rebuilding a node, add its two child summaries and one. The invariant <code>Sound</code> requires that equation to hold throughout the tree.</p><p>Imagine the inorder list split into three consecutive pieces. First come all the left keys, then the root key, then all the right keys. The cached left size is exactly the zero-based position of the root. A single comparison tells us which piece contains the requested position. Only a move to the right changes the requested index.</p>
+  <h3>The fourth key takes a right turn</h3>
+  <p>Put 7 at the root, with keys 2 and 5 in the left subtree. The right subtree has root 13 and children 11 and 17. The fourth smallest key has index 3. At 7 the left size is 2, so the query skips two keys and the root. The remaining index is zero.</p><p>At 13 the left size is 1. Go left without changing the index. At 11 the left size is zero and the requested position matches it. The search returns 11 after three node visits. We can check the change of coordinates by comparing two ordinary list lookups.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : [2, 5, 7, 11, 13, 17][3]? =
+    [11, 13, 17][3 - (2 + 1)]? := by decide</code></pre></figure>
+  <h3>Turn a cache into a list equation</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/14%20-%20Augmenting%20Data%20Structures/Augment/OrderStatistics.lean#L52">Source · select_correct ↗</a></figcaption><pre><code>theorem select_correct (t : OTree α) (h : Sound t) (i : ℕ) :
+    (select t i).1 = (contents t)[i]?</code></pre></figure>
+  <p>The result of <code>select</code> pairs an optional key with a visit count. The theorem identifies its first component with safe indexing into the inorder list. The key step is <code>size_length</code>, which turns the cached size of the left child into the actual length of its list. This replacement is justified by the soundness hypothesis.</p><p>Induction on the tree now has three cases at a node. Equality selects the head after the left list. A smaller index stays in that list. A larger index crosses the list boundary and skips the head as well. The induction hypothesis has to accept any index because the right branch changes it. Empty trees return <code>none</code>, covering out-of-range queries too.</p>
+  <p class="scope"><strong>Scope.</strong> Cache consistency suffices for inorder lookup. To interpret the answer as an order statistic we need sorted contents. A logarithmic visit bound additionally needs a height bound.</p>
+  <h3>Practice</h3>
+  <p>Suppose the left subtree under 7 incorrectly reports size 3. What happens to the original query?</p>
+  <details><summary>Show solution</summary><p>The root sees equality and returns 7 immediately. Its visit count improves while its answer becomes wrong, which explains the separate correctness and cost theorems.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch15">Next · Dynamic Programming →</a></footer>
+</article>
+<article id="ch15">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/15%20-%20Dynamic%20Programming">15 &nbsp; Dynamic Programming</a></div>
+  <h2>Rod cutting with a witness</h2>
+  <p class="lead">A buyer asks for a cutting plan that earns the best price. A table of maximum revenues answers only half the request.</p>
+  <p>Give every positive piece length an integer price. The entire rod must be used. A row for length <code>n</code> holds both the best revenue and a list of positive lengths summing to <code>n</code>. The zero row stores an empty list and revenue zero. These choices let us represent an uncut rod in exactly the same way as a rod split into many pieces.</p><p>To fill a positive row, choose a shorter remaining length <code>j</code>. Prepend a piece of length <code>n - j</code> to the stored list for <code>j</code> and add its price to that row’s revenue. The shorter list can be shared because prepending never changes its contents. Compare all the resulting rows, carrying the winning list along with its price.</p>
+  <h3>Selling four units in two pieces</h3>
+  <p>Suppose lengths 1 through 4 fetch 2, 6, 7 and 11 coins respectively. The first two positive rows earn 2 and 6. For length 3 the whole piece earns 7, while a unit and a pair earn 8. Either ordering of those two pieces witnesses the same value.</p><p>For length 4, try first pieces of lengths 1, 2, 3 and 4. The totals are 2 + 8, 6 + 6, 7 + 2 and 11 + 0. The two pairs win. This small check verifies both the amount of material used and the comparison against every candidate total in this row.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 2 + 2 = 4 ∧
+    6 + 6 = max (2 + 8) (max (6 + 6) (max (7 + 2) 11)) := by
+  decide</code></pre></figure>
+  <h3>Compare with an arbitrary cutting plan</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/15%20-%20Dynamic%20Programming/DynamicProgramming/Rod.lean#L98">Source · choose_spec ↗</a></figcaption><pre><code>theorem choose_spec (p : ℕ → ℤ) (n : ℕ) (a : Array Row)
+    (ih : ∀ j ≤ n, Optimal p j (get a j)) : Optimal p (n+1) (choose p n a)</code></pre></figure>
+  <p>Assume every shorter row satisfies <code>Optimal</code>. First show that each candidate uses the right length and earns its recorded value. A lemma about the maximum fold says the winner actually occurs among the candidates. This passes both properties to the chosen row.</p><p>For optimality, take any feasible plan for the new length. Its first piece is positive, so the tail is shorter and the table already contains an optimal plan for its length. Replacing that tail can only improve the revenue. The resulting candidate was compared by the fold, so the chosen row earns at least as much. The argument covers every feasible competitor in one step.</p>
+  <p class="scope"><strong>Scope.</strong> The recurrence assumes additive piece prices. A charge per cut changes the value of a split and needs a separate recurrence.</p>
+  <h3>Practice</h3>
+  <p>At what nonnegative charge per cut does the whole four-unit piece first tie the best split?</p>
+  <details><summary>Show solution</summary><p>One coin. The two pairs need one cut, bringing 12 down to 11. All other split plans already earned at most 10 before fees.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch16">Next · Greedy Algorithms →</a></footer>
+</article>
+<article id="ch16">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/16%20-%20Greedy%20Algorithms">16 &nbsp; Greedy Algorithms</a></div>
+  <h2>The first job in a greedy schedule</h2>
+  <p class="lead">A meeting room can host a short workshop now or a longer event later. Which choice leaves room for the greatest number of bookings?</p>
+  <p>Give each job a start and a finish time. Two consecutive jobs can meet at an endpoint. Sort by increasing finish time and scan once, keeping the time <code>t</code> at which the room becomes free. Skip any job that starts before <code>t</code>. Accept the first remaining job and advance <code>t</code> to its finish.</p><p>The crucial comparison involves the first job in a competing schedule. If the greedy job ends no later than that first job, every later booking in the competitor still fits after the greedy choice. This lets us compare two shorter schedules with a shared starting time. Ties in finish time cause no trouble because either choice leaves the same room availability.</p>
+  <h3>A change of opening booking</h3>
+  <p>The requests are A from 0 to 5, B from 1 to 3, C from 3 to 4, D from 4 to 7 and E from 7 to 8. Starting at time zero, the scan sees B and accepts it. C begins exactly when B ends. A is now too early, and both D and E fit.</p><p>A competitor could book A and E. Replacing A with B preserves E because B finishes by 5. It also exposes enough space for C and D. The proof only needs the preservation step. The following check compares the two finish times and verifies each boundary in the longer schedule.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 3 ≤ 5 ∧
+    ([3, 4, 7].zip [3, 4, 7]).all
+      (fun p =&gt; decide (p.1 ≤ p.2))
+      = true := by decide</code></pre></figure>
+  <h3>Induct on the remaining requests</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/16%20-%20Greedy%20Algorithms/Greedy/Activity.lean#L56">Source · opt ↗</a></figcaption><pre><code>theorem opt (t : ℕ) (xs ys : List Job)
+    (hs : FinishSorted xs) (hy : ys.Sublist xs) (hc : Compatible ys)
+    (he : Eligible t ys) : ys.length ≤ (select t xs).length</code></pre></figure>
+  <p>The input to <code>opt</code> is sorted by finish time. The competing list must be a sublist, be pairwise compatible in chronological order and start no earlier than the current threshold. If the first request is too early, eligibility excludes it from the competitor as well. The induction hypothesis applies with the original threshold.</p><p>If the scan accepts the head, the competitor may use it, skip it or be empty. When it skips the head but uses a later job, sortedness supplies the finish-time comparison needed for the exchange. The competitor’s tail remains eligible at the new threshold. Adding one job back to both lengths proves the desired inequality.</p>
+  <p class="scope"><strong>Scope.</strong> The conclusion compares counts. A separate feasibility lemma uses positive job lengths. A weighted objective can reward one long booking more than several short ones.</p>
+  <h3>Practice</h3>
+  <p>Let A pay 10 and every other job pay 2. Which schedule maximizes revenue?</p>
+  <details><summary>Show solution</summary><p>A and E pay 12. A overlaps B, C and D. Omitting A allows at most four jobs, worth only 8 in total.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch17">Next · Amortized Analysis →</a></footer>
+</article>
+<article id="ch17">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/17%20-%20Amortized%20Analysis">17 &nbsp; Amortized Analysis</a></div>
+  <h2>Paying for a table resize</h2>
+  <p class="lead">The fifth insertion into a growing table can cost five units by itself. How can a budget of three units per update cover every sequence?</p>
+  <p>Use a table that doubles its capacity on insertion into a full nonempty table. An ordinary insertion costs one unit. A growing insertion also copies each existing entry. Deletion shrinks the table only after occupancy falls below one quarter, leaving room between expansion and contraction. The last deletion returns to zero capacity.</p><p>The proof assigns a potential to each state. With <code>n</code> entries and capacity <code>c</code>, the doubled potential is the larger of <code>4*n - 2*c</code> and <code>c - 2*n</code>, using natural subtraction. Doubling avoids fractions. A half-full table has zero potential. Toward either extreme the potential rises, storing credit for a future copy.</p>
+  <h3>A costly fifth insertion</h3>
+  <p>Starting empty, five successive insertions produce capacities 1, 2, 4, 4 and 8. Their actual costs are 1, 2, 3, 1 and 5. Together they cost 12. The budget of 15 leaves three units, even though the final insertion by itself exceeds its allowance.</p><p>Immediately before that insertion the state is four entries in four slots. Its doubled potential is 8. The next state has five entries in eight slots and doubled potential 4. Spending five units of work releases two units of potential, leaving exactly three to charge. The arithmetic below uses the doubled values throughout.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 2 * 5 + max (4 * 5 - 2 * 8) (8 - 2 * 5) =
+    max (4 * 4 - 2 * 4) (4 - 2 * 4) + 6 := by decide</code></pre></figure>
+  <h3>Cancel the intermediate balances</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/17%20-%20Amortized%20Analysis/Amortized/DynamicTables.lean#L108">Source · initially_empty ↗</a></figcaption><pre><code>theorem initially_empty (ops : List Op) : (run ⟨0,0⟩ ops).2 ≤ 3*ops.length</code></pre></figure>
+  <p>For a valid state the entry count fits in capacity, and capacity is at most four times the count. Each move preserves validity. The local charge inequality says twice the actual work plus the next potential is bounded by the current potential plus six. A deletion even admits four in place of six.</p><p>Induct over the list of moves, allowing any valid starting state. The potential produced by the first move is the initial potential in the bound for the remaining moves. It cancels on combining the two inequalities. Starting empty removes the initial term. Dropping the nonnegative final term and dividing by two gives the claimed budget.</p>
+  <p class="scope"><strong>Scope.</strong> This bound counts the modeled table operations. It permits costly individual updates and makes no assumption about a probability distribution over requests.</p>
+  <h3>Practice</h3>
+  <p>After the five insertions, how many deletions first trigger a contraction, and what does that deletion cost?</p>
+  <details><summary>Show solution</summary><p>Four deletions. Two entries in eight slots still meet the threshold. Removing one more halves capacity to four and costs two units, one for removal and one for copying.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch18">Next · B-Trees →</a></footer>
+</article>
+<article id="ch18">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/18%20-%20B-Trees">18 &nbsp; B-Trees</a></div>
+  <h2>How many levels can a B-tree afford?</h2>
+  <p class="lead">A page can hold many keys. How few keys would it take to allow a third page visit along a root-to-leaf search?</p>
+  <p>Let <code>t</code> be the minimum degree of a B-tree. Each page holds at most <code>2*t - 1</code> keys. A nonroot page needs at least <code>t - 1</code> keys, while a nonempty root may hold just one. An internal page with <code>k</code> keys has exactly <code>k + 1</code> children. Every leaf lies at the same depth.</p><p>These rules are strong enough to bound height before we even assign keys to pages. The Lean type <code>Shape</code> stores a key count and a list of child shapes. Its validity predicate takes a flag for the root and a height in edges. At height zero it requires no children. A positive height passes the same smaller height to every child.</p>
+  <h3>Seventeen keys at degree three</h3>
+  <p>Take <code>t = 3</code> and aim for height two. Use the smallest possible root, with one key and two children. Each child needs at least two keys and therefore at least three children of its own. This gives six leaves, each holding at least two keys.</p><p>The minimum total is 1 + 4 + 12, or 17 keys. A search reaching a leaf visits three pages in this shape. Sixteen keys cannot sustain that height. Seventeen keys permit it, although a denser arrangement can still be shorter. The check compares the level count with the closed expression for the minimum.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 1 + 2 * 2 + 6 * 2 = 2 * 3 ^ 2 - 1 := by decide</code></pre></figure>
+  <h3>Add one to the subtree count</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/18%20-%20B-Trees/BTrees/Bounds.lean#L125">Source · height_bound ↗</a></figcaption><pre><code>theorem height_bound (t : ℕ) (ht : 2 ≤ t) (h : ℕ) (s : Shape)
+    (valid : Valid t true h s) :
+    h ≤ Nat.log t ((s.count+1)/2)</code></pre></figure>
+  <p>The useful quantity is the number of keys plus one. At an internal page that quantity equals the sum of the same quantity over its children. The extra ones contributed by the children exactly account for the parent’s keys plus one. This identity removes a subtraction at each induction step.</p><p>The lemma <code>lower</code> proves that a nonroot subtree of height <code>h</code> contributes at least <code>t^(h+1)</code> in this accounting. The root needs only two children, giving at least <code>2*t^h</code> for the entire tree. When <code>t</code> is at least two, applying the logarithm to base <code>t</code> and rounding down converts the exponential inequality into a height bound.</p>
+  <p class="scope"><strong>Scope.</strong> The height theorem assumes a valid nonempty shape. It gives a bound on levels, leaving in-page comparisons and the effect of caching to separate models.</p>
+  <h3>Practice</h3>
+  <p>At minimum degree 4, how many keys are necessary to reach height three?</p>
+  <details><summary>Show solution</summary><p>The minimum is <code>2 * 4^3 - 1</code>, or 127 keys. A root with two children and minimum occupancy everywhere below it attains the bound.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch19">Next · Fibonacci Heaps →</a></footer>
+</article>
+<article id="ch19">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/19%20-%20Fibonacci%20Heaps">19 &nbsp; Fibonacci Heaps</a></div>
+  <h2>Why Fibonacci numbers appear in heaps</h2>
+  <p class="lead">A root in a Fibonacci heap has five children. What can we deduce about its descendants from the order in which those children arrived?</p>
+  <p>When two roots of equal degree are linked, one becomes the youngest child of the other. A nonroot can lose one child and remain attached. A second loss triggers a cut under the usual marking rule. So a child’s current degree tells us something about the degree its parent had at the moment of linking.</p><p>List the surviving children from oldest to youngest, starting at index zero. A child at index <code>i</code> had at least <code>i</code> older siblings when it arrived. Its own degree then matched the parent’s degree. Even after one loss it must have at least <code>i - 1</code> children, interpreting subtraction at zero as zero.</p>
+  <h3>Counting below a root of degree five</h3>
+  <p>The five children have minimum degrees 0, 0, 1, 2 and 3. A child with degree zero contributes at least itself. One with degree one contributes at least two nodes. One with degree two needs itself and two children, giving three. Degree three needs itself and subtrees of at least one, one and two nodes, giving five.</p><p>The original root therefore accounts for at least 1 + 1 + 1 + 2 + 3 + 5 nodes. That total is 13, the seventh Fibonacci number when the sequence starts at zero. Here the seven in the index is the degree plus two. We can see why by adding the child contributions in order.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 1 + [1, 1, 2, 3, 5].sum = 13 := by decide</code></pre></figure>
+  <h3>Read the history one edge at a time</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/19%20-%20Fibonacci%20Heaps/FibHeap/Degree.lean#L98">Source · fib_size ↗</a></figcaption><pre><code>theorem fib_size (s : Shape) (v : Valid 2 s) : Nat.fib (s.degree+2) ≤ s.size</code></pre></figure>
+  <p>The premise <code>Valid 2 s</code> gives linkage evidence at each edge and the same invariant for each child. The local lemma <code>child_degree</code> gives <code>i + 1 ≤ d + 2</code> for current child degree <code>d</code>. The inductive bound on that child is at least the Fibonacci number at index <code>d + 2</code>.</p><p>Monotonicity lets us use the smaller index <code>i + 1</code> for every child. A summation lemma combines those bounds, with one additional node for the root. This proves the lower size bound at index two beyond the root degree. Exponential growth of the Fibonacci numbers then limits degree logarithmically.</p>
+  <p class="scope"><strong>Scope.</strong> This result assumes the linkage invariant. Its preservation across every executable heap update remains open in the chapter. Even trees of small degree may have linear height.</p>
+  <h3>Practice</h3>
+  <p>Could a valid subtree with 20 nodes have degree six?</p>
+  <details><summary>Show solution</summary><p>No. The next child must contribute at least eight nodes. The lower bound becomes 13 + 8 = 21.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch20">Next · van Emde Boas Trees →</a></footer>
+</article>
+<article id="ch20">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/20%20-%20van%20Emde%20Boas%20Trees">20 &nbsp; van Emde Boas Trees</a></div>
+  <h2>Finding the next key in a vEB tree</h2>
+  <p class="lead">In a set of four-bit integers, how can we jump directly from 7 to 13 without probing every number in between?</p>
+  <p>Split a key into its high and low bits. With four bits, each high part identifies a cluster of four consecutive numbers, and the low part gives a position inside it. A van Emde Boas tree caches the minimum and maximum of a nonempty set. It stores the minimum separately and organizes the remaining keys into clusters. A summary tree stores precisely the indices of nonempty clusters.</p><p>A strict successor must exceed the query. A query below the minimum is easy. Otherwise, compare its low part with the maximum of its cluster, if present. If a larger local key exists, search that cluster. If none exists, ask the summary for the next occupied cluster and read its minimum.</p>
+  <h3>Across an empty cluster</h3>
+  <p>Store 2, 4, 7, 13 and 14. Set aside the minimum 2. Cluster 1 holds low parts 0 and 3. Cluster 3 holds 1 and 2. The summary contains 1 and 3. For query 5 the low part is 1, so the larger low part 3 in cluster 1 gives the answer 7.</p><p>For query 7 the local maximum equals the query’s low part. The summary’s strict successor of 1 is 3, skipping empty cluster 2. The minimum low part at cluster 3 is 1. Recombining the two pieces gives 13. The following calculation checks the split and reconstruction.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 7 / 4 = 1 ∧ 7 % 4 = 3 ∧ 3 * 4 + 1 = 13 := by
+  decide</code></pre></figure>
+  <h3>Exclude every smaller candidate</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/20%20-%20van%20Emde%20Boas%20Trees/VEB/TreeSuccessor.lean#L134">Source · successor_correct ↗</a></figcaption><pre><code>theorem successor_correct (w : ℕ) (t : Tree) (x : ℕ) (v : Valid w t) :
+    Success w t x (successor w t x)</code></pre></figure>
+  <p>Under recursive validity, <code>Success</code> requires a returned key to belong to the set, exceed the query and be no larger than any other qualifying key. Returning <code>none</code> requires every key to be at most the query. The proof recurses on a smaller bit width.</p><p>In the branch using the summary, any qualifying key must lie in a later cluster. The summary chooses the least such index. Within that cluster the cached minimum wins. Beyond it, even the lowest possible position gives a larger number. These two comparisons establish minimality across the entire universe.</p>
+  <p class="scope"><strong>Scope.</strong> The sparse implementation searches an association list for a cluster. A bound on recursive descents does not include the full cost of those dictionary lookups.</p>
+  <h3>Practice</h3>
+  <p>What are the successors of 1, 12 and 14 in the same tree?</p>
+  <details><summary>Show solution</summary><p>The first query returns the cached minimum 2. The second finds 13 locally in cluster 3. The third exhausts that cluster and the summary, giving <code>none</code>.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch21">Next · Data Structures for Disjoint Sets →</a></footer>
+</article>
+<article id="ch21">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/21%20-%20Data%20Structures%20for%20Disjoint%20Sets">21 &nbsp; Data Structures for Disjoint Sets</a></div>
+  <h2>Whose representative should change?</h2>
+  <p class="lead">When two disjoint sets merge, a direct pointer to the representative makes future lookups cheap. How many pointers have to change today?</p>
+  <p>Give each group a list of members and a cached size. A second table maps each element to its group representative. If two elements already have the same representative, union leaves the state alone. Otherwise one list joins the other and every member of the absorbed list must receive a new representative.</p><p>Always absorb the smaller list. On a tie, the implementation retains the first operand’s representative. The reason for this policy becomes clear if we follow a single element. Whenever its pointer changes, its new group has at least twice the size of its old group. Between changes its group may grow even further.</p>
+  <h3>Follow the last element through three merges</h3>
+  <p>Start with eight singletons numbered 0 through 7. Merge consecutive pairs, keeping the smaller representative in each tie. The four merges rewrite four pointers in total. Merge the groups of 0 and 2, then those of 4 and 6. Those two operations rewrite two pointers each.</p><p>Finally merge the two groups of four, retaining representative 0. Four pointers change again. The total is twelve rewrites. Element 7 accounts for three of them, moving from 7 to 6 to 4 to 0 as its group grows through sizes 1, 2, 4 and 8. Element 0 never changes representative.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 4 * min 1 1 + 2 * min 2 2 + min 4 4 = 12 := by
+  decide</code></pre></figure>
+  <h3>Give each merge a numerical budget</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/21%20-%20Data%20Structures%20for%20Disjoint%20Sets/DisjointSets/WeightedList.lean#L112">Source · charge ↗</a></figcaption><pre><code>theorem charge (a b : ℕ) (ha : 0 &lt; a) (hb : 0 &lt; b) :
+    a*Nat.log 2 a + b*Nat.log 2 b + min a b ≤ (a+b)*Nat.log 2 (a+b)</code></pre></figure>
+  <p>A group of positive size <code>a</code> receives a budget equal to <code>a</code> times the floor of its base-two logarithm. For positive sizes <code>a</code> and <code>b</code> with <code>a ≤ b</code>, the merged size is at least twice <code>a</code>. The rounded logarithm for that side rises by at least one. For the other side it cannot decrease.</p><p>Multiplying those comparisons by the corresponding sizes covers the two former budgets plus the smaller size. This is the local inequality in <code>charge</code>. Induction on a binary history of singleton creations and merges then bounds the total rewrite count by the final group’s budget. The eight-element history has budget 24, leaving considerable slack.</p>
+  <p class="scope"><strong>Scope.</strong> The exact rewrite count for an executable merge assumes valid group lookups and accurate cached sizes. The history bound charges representative rewrites and omits the cost of rebuilding persistent lists.</p>
+  <h3>Practice</h3>
+  <p>Instead, grow one group by attaching seven singletons in succession. How many pointers change under the smaller-list rule?</p>
+  <details><summary>Show solution</summary><p>Seven. Every merge absorbs a singleton, so each rewrites one pointer. The first tie can change which representative survives without changing the cost.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch22">Next · Elementary Graph Algorithms →</a></footer>
+</article>
+<article id="ch22">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/22%20-%20Elementary%20Graph%20Algorithms">22 &nbsp; Elementary Graph Algorithms</a></div>
+  <h2>When a BFS layer proves a distance</h2>
+  <p class="lead">Two neighbors discover the same vertex during one round of breadth-first search. Does the duplicate tell us anything about its distance?</p>
+  <p>Breadth-first search keeps two lists. The seen list remembers every vertex reached so far. The active list, or frontier, contains only the most recent discoveries. Initially both lists contain the source. Expand all outgoing adjacency lists of the frontier, discard vertices already seen and remove duplicates to make the next frontier.</p><p>The useful invariant describes the seen list after round <code>k</code>. A vertex belongs to it exactly when some directed walk from the source uses at most <code>k</code> edges to reach it. Taking the difference between consecutive seen lists then reveals which vertices have shortest distance exactly <code>k</code>.</p>
+  <h3>A diamond with a return edge</h3>
+  <p>From vertex 0 there are edges to 1 and 2. Vertex 1 leads to 3. Vertex 2 leads to 3 and back to 0. Finally, 3 leads to 4. The first frontier after the source is the list containing 1 and 2. Expanding it produces 3, 3 and 0.</p><p>Remove 0 because it was already seen. The two occurrences of 3 now collapse to one discovery. Vertex 3 has a two-edge walk through either predecessor and no one-edge walk from 0. One more round reaches 4. The following check performs the filtering and duplicate removal for the middle round.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : (([3, 3, 0].filter fun x =&gt; x != 0).eraseDups)
+    = [3] := by decide</code></pre></figure>
+  <h3>Subtract the previous round</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/22%20-%20Elementary%20Graph%20Algorithms/GraphAlgorithms/BFS.lean#L131">Source · active_iff ↗</a></figcaption><pre><code>theorem active_iff (g : Adj n) (s v : Fin n) (k : ℕ) :
+    v ∈ (stage g s k).active ↔ Walk g s v k ∧ ∀ d &lt; k, ¬Walk g s v d</code></pre></figure>
+  <p>The supporting theorem <code>visited_iff</code> proves the seen-list invariant by induction. A new discovery extends a walk by one edge. Conversely, if a walk ends with an edge from a previously seen vertex, that edge’s destination must be seen by the next round. This holds even for an older predecessor because discoveries persist.</p><p>For a positive round, <code>first_seen</code> translates frontier membership into membership now and absence one round earlier. Apply the invariant twice. A walk within the current budget must use the whole budget, since a shorter one would contradict earlier absence. Conversely, a shortest walk of that length puts its endpoint on the frontier. The source at round zero gives the base case.</p>
+  <p class="scope"><strong>Scope.</strong> The theorem measures distance in edges. Duplicate removal preserves membership while losing information about how many shortest walks reach a vertex.</p>
+  <h3>Practice</h3>
+  <p>Add a direct edge from 0 to 3. Which frontier first contains 4, and what becomes of the two later discoveries of 3?</p>
+  <details><summary>Show solution</summary><p>Vertex 3 now appears in round one, so 4 appears in round two. Both later occurrences of 3 are removed by the seen filter.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch23">Next · Minimum Spanning Trees →</a></footer>
+</article>
+<article id="ch23">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/23%20-%20Minimum%20Spanning%20Trees">23 &nbsp; Minimum Spanning Trees</a></div>
+  <h2>A safe edge across a cut</h2>
+  <p class="lead">Two equally cheap edges connect opposite sides of a network. Can either be chosen without giving up an optimal spanning tree?</p>
+  <p>Suppose the edges selected so far all belong to some minimum spanning tree. The algorithm need not know which tree witnesses this fact. Draw a cut by assigning each vertex to one of two sides. A cut respects the selection if no selected edge crosses it. A light edge has minimum weight among the graph edges that do cross.</p><p>Safety means that at least one minimum spanning tree contains the enlarged selection. That wording matters when weights tie. Different choices can require different witnesses. The proof can change the witnessing tree along the way as long as every earlier commitment survives.</p>
+  <h3>Two ways to connect four towns</h3>
+  <p>Four towns A, B, C and D have roads AB and CD costing one each, AC and BC costing three each, and BD costing five. Choose AB and CD. The cut separating A and B from C and D respects both selections. The cheapest crossing roads are AC and BC.</p><p>A spanning tree on four towns uses three roads. The two cheapest roads together cost two and every connection across the cut costs at least three. The tree with AB, CD and AC attains five. If we prefer BC instead, remove AC from that tree and insert BC. The new tree retains both selected roads for the same total.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 1 + 1 + min 3 (min 3 5) = 5 ∧
+    5 - 3 + 3 = 5 := by decide</code></pre></figure>
+  <h3>Find a removable edge on the path</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/23%20-%20Minimum%20Spanning%20Trees/SpanningTrees/Cut.lean#L75">Source · safe_cut ↗</a></figcaption><pre><code>theorem safe_cut {ends : E → V × V} {w : E → ℤ}
+      {G A T : Finset E} {side : V → Prop}
+    {e : E} (opt : Optimal ends w G T) (part : A ⊆ T)
+    (respect : Respects ends side A) (light : Light ends w G side e) :
+    Safe ends w G A e</code></pre></figure>
+  <p>Start with the optimal tree supplied in the hypotheses. If it contains the proposed edge, it already witnesses safety. Otherwise the tree path between the proposed endpoints must cross the cut. The lemma <code>cut_exchange</code> finds a crossing edge on that path whose removal allows insertion of the proposed edge while preserving the tree property.</p><p>Since the cut respects the selected set, the removed edge cannot be a prior choice. Lightness bounds the inserted weight by the removed weight. The new total is therefore no larger than the old optimum, so it is at most the weight of every competing tree. This supplies the required new witness.</p>
+  <p class="scope"><strong>Scope.</strong> The theorem assumes a partial selection already contained in an optimum. A cheap crossing edge cannot repair an earlier choice that rules out every optimum.</p>
+  <h3>Practice</h3>
+  <p>Suppose BC now costs four. Can any optimum still contain BC?</p>
+  <details><summary>Show solution</summary><p>No. Even pairing BC with the two cheapest other roads costs six. The tree using AC still costs five.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch24">Next · Single-Source Shortest Paths →</a></footer>
+</article>
+<article id="ch24">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/24%20-%20Single-Source%20Shortest%20Paths">24 &nbsp; Single-Source Shortest Paths</a></div>
+  <h2>When Bellman-Ford can stop</h2>
+  <p class="lead">A full pass over the edges leaves every distance label unchanged. Could another pass through the same edges discover a cheaper route?</p>
+  <p>Represent a tentative distance by an optional integer. The source starts at zero. Other vertices start with <code>none</code>, meaning that no route has yet supplied a finite label. Relaxing an edge extends the source endpoint’s label by the edge weight and keeps the smaller available value at the destination.</p><p>Within a pass, each edge sees the effects of earlier relaxations. This makes edge order important for the speed of convergence. A watched pass carries one extra Boolean recording whether any relaxation changed a destination. Once set, the flag remains true until the end of that pass.</p>
+  <h3>The same edges in two orders</h3>
+  <p>Take an edge from S to A of weight 4, an edge from A to B of weight <code>-2</code> and a direct edge from S to B of weight 7. Scan the edge from A first, then the two edges from S. The first scan ends with A at 4 and B at 7 because A had no label when its edge was processed.</p><p>The second scan improves B to 2. The third changes nothing. With the edge from S to A first, followed by A to B and the direct edge, B reaches 2 in the very first scan. The next scan confirms stability. The small calculation checks the improvement and its repetition.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : min (7 : Int) (4 + (-2)) = 2 ∧
+    min (2 : Int) (4 + (-2)) = 2 := by decide</code></pre></figure>
+  <h3>Prove that every skipped pass is idle</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/24%20-%20Single-Source%20Shortest%20Paths/ShortestPaths/BellmanEarly.lean#L45">Source · early_first ↗</a></figcaption><pre><code>theorem early_first (es : List (Arc n)) (d : Labels n) (m : ℕ) :
+    (early es m d).1 = (List.replicate m ()).foldl (fun x _ =&gt; pass es x) d</code></pre></figure>
+  <p>The theorem compares the final labels from early stopping with those from a fixed number of complete passes, starting from arbitrary labels. Induct on the allowed number of scans. A watched pass computes exactly the ordinary pass’s labels. If the flag is true, apply the induction hypothesis to those new labels.</p><p>If the flag is false, no edge changed its destination. The lemma <code>watched_false_stable</code> derives stability for every edge against the original labels. A stable pass returns those labels unchanged, so induction shows that any number of additional passes also returns them. This justifies skipping the entire remaining budget.</p>
+  <p class="scope"><strong>Scope.</strong> Equality with a fixed scan budget alone gives no guarantee that the budget suffices for shortest paths. Reachable negative cycles and the final improvement test require separate arguments.</p>
+  <h3>Practice</h3>
+  <p>With the slower ordering and a budget of ten scans, how many scans does early stopping save?</p>
+  <details><summary>Show solution</summary><p>Seven. Two scans change labels, a third confirms stability, and the remaining seven would repeat the same labels.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch25">Next · All-Pairs Shortest Paths →</a></footer>
+</article>
+<article id="ch25">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/25%20-%20All-Pairs%20Shortest%20Paths">25 &nbsp; All-Pairs Shortest Paths</a></div>
+  <h2>One more stop on the route</h2>
+  <p class="lead">A ticket from A to D costs 11. How much could you save if you were allowed to change trains at B and C?</p>
+  <p>Floyd-Warshall answers the same question for every ordered pair of stations. Start with direct fares and a zero cost for staying put. Admit one transfer station at a time. After each round, an entry describes journeys whose intermediate stops all come from the stations admitted so far. Both endpoints remain unrestricted.</p><p>The code stores an optional integer in each cell. A missing journey has value <code>none</code>. Joining two legs requires both to exist, while choosing the cheaper of two offers needs only one. This distinction lets negative fares coexist with unavailable routes. A large integer standing in for infinity would be dangerous here because a discount could turn it into an apparently affordable fare.</p>
+  <h3>The second transfer</h3>
+  <p>Take four directed fares. The direct A to D fare is 11. Going from A to B costs 5, B to C costs −2, and C to D costs 4. All other direct journeys between different stations are unavailable. Admit B first. This creates an A to C journey for 3 but leaves A to D unchanged because B has no direct connection to D.</p><p>Now admit C. The A to C entry already includes the discount, so the candidate for A to D costs 3 + 4. Taking the smaller of 11 and 7 saves 4. In the implementation the pivot list is folded from the right. The list <code>[C, B]</code> therefore gives precisely this order.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : min (11 : Int) ((5 + (-2)) + 4) = 7 := by decide</code></pre></figure>
+  <h3>Why one split suffices</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/25%20-%20All-Pairs%20Shortest%20Paths/AllPairs/Floyd.lean#L145">Source · recurrence_correct ↗</a></figcaption><pre><code>theorem recurrence_correct [DecidableEq α] (w : Weights α)
+      (nonneg : NoNegativeClosed w)
+    (ps : List α) (a b : α) (d : ℤ) :
+    AtMost (recurrence w ps a b) d ↔ Lower w ps a b d</code></pre></figure>
+  <p>Fix an integer budget. The theorem says that the stored cost fits the budget exactly when some allowed walk does. This formulation also handles missing entries. No integer budget can make a missing route affordable. For the empty pivot list, the only possibilities are a single edge and the empty walk.</p><p>Induct on the pivot list. An allowed walk may visit the new station several times. Under the hypothesis that every closed walk has nonnegative weight, deleting the portion between two visits can only improve the fare. The remaining walk either uses the old stations alone or splits into two old journeys at the new station. The induction hypothesis applies separately to both legs. Conversely, joining those legs constructs an allowed walk.</p>
+  <p class="scope"><strong>Scope.</strong> If a negative closed walk lies on the route, repeated visits can drive the cost below every integer. The deletion step then fails.</p>
+  <h3>Practice</h3>
+  <p>Admit C first in the same network. Which new journey makes the final fare of 7 possible?</p>
+  <details><summary>Show solution</summary><p>C gives B a route to D for −2 + 4 = 2. Admitting B then joins the fare of 5 to this fare of 2.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch26">Next · Maximum Flow →</a></footer>
+</article>
+<article id="ch26">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/26%20-%20Maximum%20Flow">26 &nbsp; Maximum Flow</a></div>
+  <h2>A cut that proves a flow is best</h2>
+  <p class="lead">A network carries five units per hour. Can you prove that a sixth unit is impossible without testing any other routing?</p>
+  <p>Draw a boundary around a set of vertices containing the source and excluding the sink. The capacity of this cut is the sum of the capacities pointing out of the set. Any feasible routing must respect that budget, even if its individual paths cross the boundary many times.</p><p>To see why, keep two columns in a ledger for each vertex. Record outgoing flow in one and incoming flow in the other. A feasible flow obeys the capacity of every directed arc, stays nonnegative and balances the two columns at every intermediate vertex. Adding the differences over the source side of the cut leaves only the source's net contribution.</p>
+  <h3>Five units through two gates</h3>
+  <p>Let the source send 3 units to A and 2 to B along arcs of capacity 4 each. A sends its 3 units straight to the sink over an arc of capacity 3. B sends its 2 over another arc of capacity 2. These are the only arcs. The two intermediate ledgers balance, and the source has net outflow 5.</p><p>Placing the boundary around the source alone gives a capacity of 8, which leaves room for doubt. Move it past A and B. Both outgoing arcs now carry their full capacities. Nothing flows back across the boundary. The resulting upper bound is 5, exactly the value already achieved.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : (3 + 2 : Nat) = 5 ∧ 5 &lt; 4 + 4 := by decide</code></pre></figure>
+  <h3>Use the same equality twice</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/26%20-%20Maximum%20Flow/MaximumFlow/Network.lean#L109">Source · saturated_certificate ↗</a></figcaption><pre><code>theorem saturated_certificate {c f : Matrix V R} {s t : V}
+      (h : Feasible c f s t)
+    {S : Finset V} (hs : s ∈ S) (ht : t ∉ S)
+    (forward : ∀ u ∈ S, ∀ v ∉ S, f u v = c u v)
+    (backward : ∀ u ∈ S, ∀ v ∉ S, f v u = 0) :
+    value f s = cutCapacity c S ∧ Maximum c f s t ∧
+      ∀ T : Finset V, s ∈ T → t ∉ T → cutCapacity c S ≤ cutCapacity c T</code></pre></figure>
+  <p>The formal proof works with a finite vertex type and an ordered additive commutative group of flow values. When summing net outflow, every arc internal to the cut appears once with a plus sign and once with a minus sign. Swapping the order of the two finite sums cancels these contributions. Conservation then identifies the remaining sum with the flow value.</p><p>Each outward term is bounded by its capacity, and each inward term is subtracted. Saturated outward arcs and zero inward flow turn the bound into equality. Compare any other feasible flow with this particular cut to obtain maximality. Compare this particular flow with any other terminal cut to obtain minimality. The same equality certifies both claims.</p>
+  <p class="scope"><strong>Scope.</strong> A full outward arc can coexist with an inward return flow. Checking the outward capacities alone misses that subtraction.</p>
+  <h3>Practice</h3>
+  <p>Raise the capacity from B to the sink to 4 and leave the other capacities unchanged. What is the new maximum flow?</p>
+  <details><summary>Show solution</summary><p>Route 4 through B and keep 3 through A. The cut around the source, A and B now has capacity 7, so the new flow is optimal.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch27">Next · Multithreaded Algorithms →</a></footer>
+</article>
+<article id="ch27">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/27%20-%20Multithreaded%20Algorithms">27 &nbsp; Multithreaded Algorithms</a></div>
+  <h2>Where the idle processors go</h2>
+  <p class="lead">Three processors are available, but the next round contains only one ready task. What can that idle time tell us about progress?</p>
+  <p>Model a computation as a finite set of unit tasks ordered by precedence. A task becomes ready when all of its predecessors have finished. Two quantities give different lower bounds on completion time. Work counts all tasks. With <code>p</code> processors, the number of rounds is at least the work divided by <code>p</code>, rounded up. Span counts the tasks on a longest chain of dependencies, where even an unlimited supply of processors can finish only one member per round.</p><p>A greedy schedule fills all processor slots whenever possible. If it leaves any free, it must run every ready task. This second rule controls wasted capacity. The first member of every longest remaining chain is ready, since any unfinished predecessor would extend that chain. An underfilled round therefore shortens every longest chain.</p>
+  <h3>A four-way fork and a join</h3>
+  <p>Start with a single task A. Once A finishes, B, C, D and E can run independently. A final task F requires all four. On three processors, one possible greedy run executes A, then B with C and D, then E, then F. There are six tasks and the longest chain has three members.</p><p>Four rounds offer twelve processor slots. Six do useful work. The other six arise in three underfilled rounds, with two idle slots in each. Here the bound is exact. Finishing in three rounds would require all four middle tasks to share the second round, exceeding the processor count.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 3 * 4 = 6 + (3 - 1) * 3 := by decide</code></pre></figure>
+  <h3>Charge each round to work or span</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/27%20-%20Multithreaded%20Algorithms/Multithreaded/Schedule.lean#L173">Source · greedy_bound ↗</a></figcaption><pre><code>theorem greedy_bound {p t : ℕ} {S : Finset V} (h : Greedy p S t) :
+    p*t ≤ S.card + (p-1)*span S</code></pre></figure>
+  <p>Write <code>p</code> for the processor count and <code>t</code> for elapsed rounds. The theorem bounds <code>p * t</code> by the work plus <code>p - 1</code> times the span. The integer form avoids rounding fractions of a round. Its proof follows the inductive description of the schedule, beginning with zero rounds for the empty task set.</p><p>A full batch removes exactly <code>p</code> tasks, and removing tasks cannot lengthen a chain. That pays for all slots in the round. A smaller batch is nonempty by the greedy rule and removes every ready task. The work decreases by at least one and the span by at least one. Together these changes pay for at least <code>1 + (p - 1)</code> slots. Apply the induction hypothesis to the remaining computation.</p>
+  <p class="scope"><strong>Scope.</strong> Each vertex takes one round in this model. Waiting for memory or moving data between processors requires separate costs if those effects matter.</p>
+  <h3>Practice</h3>
+  <p>Use four processors on the same six tasks. What makes the new completion time optimal?</p>
+  <details><summary>Show solution</summary><p>Run A, all four middle tasks, then F. Three rounds attain the span bound, so adding more processors cannot improve the time.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch28">Next · Matrix Operations →</a></footer>
+</article>
+<article id="ch28">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/28%20-%20Matrix%20Operations">28 &nbsp; Matrix Operations</a></div>
+  <h2>The price of moving away from a fit</h2>
+  <p class="lead">If one constant must stand in for three measurements, how much squared error do you add by moving that constant one unit away from the mean?</p>
+  <p>A matrix turns a vector of parameters into a vector of predictions. Subtract those predictions from the observed data to get the residual. The function <code>energy</code> measures a vector by taking its dot product with itself. Finding a least-squares fit means choosing parameters that minimize the energy of the residual.</p><p>The normal equations identify a candidate by testing the residual against every column of the matrix. If all those dot products vanish, the residual is perpendicular to every change in the predictions that a parameter adjustment could produce. This is enough to compare the candidate with every competing choice at once.</p>
+  <h3>Three measurements and one column</h3>
+  <p>Take the measurements 1, 4 and 7. Use a single column of three ones, so the model predicts the same number in every row. The normal equation says that three times this number equals 12. With the resulting prediction of 4 the residual is (−3, 0, 3). Its entries sum to zero, and its energy is 18.</p><p>Change the prediction to 5. The residual becomes (−4, −1, 2), with energy 21. Each prediction moved by one unit, so the change vector has energy 3. The increase from 18 to 21 is precisely that amount. The same calculation works for any displacement, including a negative one.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : (-4 : Int)^2 + (-1)^2 + 2^2 =
+    ((-3)^2 + 0^2 + 3^2) + 3 * 1^2 := by decide</code></pre></figure>
+  <h3>Make both cross terms vanish</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/28%20-%20Matrix%20Operations/MatrixOperations/LeastSquares.lean#L37">Source · least_squares_identity ↗</a></figcaption><pre><code>theorem least_squares_identity {A : Matrix m n K} {b : m → K} {x : n → K}
+    (h : (Aᵀ * A) *ᵥ x = Aᵀ *ᵥ b) (y : n → K) :
+    energy (residual A b y) =
+      energy (residual A b x) + energy (A *ᵥ (y-x))</code></pre></figure>
+  <p>The identity is stated for finite row and column types over an ordered field. Assume <code>x</code> solves the normal equations. For arbitrary parameters <code>y</code>, linearity expresses the new residual as the old residual minus the matrix applied to <code>y - x</code>. Thus the proof only needs to expand one dot product of a difference with itself.</p><p>The expansion has two square terms and two cross terms. Move the matrix in a cross term to the other side of the dot product by transposing it. The normal equations make the transposed matrix times the old residual zero. Symmetry handles the second cross term. What remains is the original energy plus a sum of squares, which is always nonnegative.</p>
+  <p class="scope"><strong>Scope.</strong> Two different parameter vectors can make identical predictions. The energy identity still proves optimality in that case, while uniqueness needs an additional condition.</p>
+  <h3>Practice</h3>
+  <p>What is the energy for a constant prediction of 2? Find it without recomputing the residual entries.</p>
+  <details><summary>Show solution</summary><p>The prediction moves by −2 in each of three rows. Add three times its square to 18, giving 18 + 12 = 30.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch29">Next · Linear Programming →</a></footer>
+</article>
+<article id="ch29">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/29%20-%20Linear%20Programming">29 &nbsp; Linear Programming</a></div>
+  <h2>Put a price on every constraint</h2>
+  <p class="lead">A workshop earns 3 per chair and 2 per stool. How can the manager prove that a plan earning 10 is unbeatable?</p>
+  <p>A linear program describes production amounts by nonnegative variables. Each row of its constraint matrix records how much of one resource each product consumes. The objective assigns a reward to each product. With a budget for every resource, the workshop wants a feasible combination with the greatest total reward.</p><p>The dual problem asks for nonnegative prices on resources. For each product, the priced value of what it consumes must cover the reward it earns. If those tests pass, the value of all available resources bounds the earnings of every feasible plan. A price vector can therefore serve as a short, independently checkable certificate.</p>
+  <h3>Labor and timber</h3>
+  <p>Let <code>x</code> count chairs and <code>y</code> count stools. Each item needs one labor hour. A chair needs two boards and a stool needs one. Four hours and six boards are available. The plan with two chairs and two stools uses exactly four hours and six boards, earning 3 times 2 plus 2 times 2, or 10.</p><p>Price an hour at 1 and a board at 1. A chair consumes resources worth 3 and a stool consumes resources worth 2, covering their respective rewards. The entire resource stock is worth 4 + 6 = 10. This proves optimality even if the workshop were allowed to sell fractional items.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 2 + 2 = 4 ∧ 2 * 2 + 2 = 6 ∧
+    3 * 2 + 2 * 2 = 1 * 4 + 1 * 6 := by decide</code></pre></figure>
+  <h3>From prices to a universal bound</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/29%20-%20Linear%20Programming/LinearProgramming/Standard.lean#L62">Source · certificates ↗</a></figcaption><pre><code>theorem certificates {P : Program m n K} {x : n → K} {y : m → K}
+    (hx : P.Feasible x) (hy : P.DualFeasible y) (eq : P.c ⬝ᵥ x = y ⬝ᵥ P.b) :
+    P.Optimal x ∧ ∀ z, P.DualFeasible z → y ⬝ᵥ P.b ≤ z ⬝ᵥ P.b</code></pre></figure>
+  <p>The formal model uses finite sets of products and resources over an ordered field. Multiply each product's price inequality by its production amount and sum. Nonnegative amounts preserve the inequality. Exchanging the two finite sums groups consumption by resource instead of product. Multiply each resource constraint by its nonnegative price to bound the result by the total value available.</p><p>This argument gives weak duality for any feasible pair. Now assume one pair achieves equal values. Keep its prices fixed and vary production to see that no plan earns more. Then keep production fixed and vary the prices to see that no valid prices give a smaller upper bound. The theorem returns both conclusions.</p>
+  <p class="scope"><strong>Scope.</strong> The equality certificate needs two feasible inputs. It does not establish that a search procedure always finds them or that equal values exist for every instance.</p>
+  <h3>Practice</h3>
+  <p>Are prices of 2 per hour and 1 per board valid? Can they certify the same plan by equality?</p>
+  <details><summary>Show solution</summary><p>They value each chair at 4 and each stool at 3, so they are valid. The total budget is priced at 14, leaving a gap of 4.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch30">Next · Polynomials and the FFT →</a></footer>
+</article>
+<article id="ch30">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/30%20-%20Polynomials%20and%20the%20FFT">30 &nbsp; Polynomials and the FFT</a></div>
+  <h2>Two Fourier outputs for one product</h2>
+  <p class="lead">Why can one multiplication contribute to two different entries of a discrete Fourier transform?</p>
+  <p>Read the input as polynomial coefficients in increasing order of degree. Entry <code>k</code> of the transform evaluates the polynomial at the <code>k</code>th power of a chosen root <code>w</code>. The chapter uses positive exponents. This convention determines which entries acquire a positive or negative imaginary part.</p><p>Group the even powers of the variable into one polynomial and the odd powers into another. At an input <code>z</code>, the result is the even polynomial at <code>z²</code> plus <code>z</code> times the odd polynomial at <code>z²</code>. Replacing <code>z</code> by its negative leaves both smaller evaluations unchanged and reverses just the sign on the odd contribution. The paired sum and difference form a butterfly.</p>
+  <h3>Four samples on the unit circle</h3>
+  <p>Use coefficients <code>[1, 2, 3, 4]</code> and the imaginary unit <code>i</code> as the fourth root. The even polynomial has coefficients <code>[1, 3]</code>, while the odd polynomial has coefficients <code>[2, 4]</code>. At the squared input 1 they yield 4 and 6. One butterfly gives 10 at the original input 1 and −2 at the input −1.</p><p>At the squared input −1 the smaller polynomials both yield −2. Multiplying the odd result by <code>i</code> gives −2i. The paired outputs are −2 − 2i at <code>i</code> and −2 + 2i at <code>−i</code>. In index order, the first butterfly fills positions 0 and 2, and the second fills 1 and 3. The check below isolates the real pair.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : (4 + 6 : Int) = 10 ∧ (4 - 6 : Int) = -2 := by
+  decide</code></pre></figure>
+  <h3>The sign change in the upper half</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/30%20-%20Polynomials%20and%20the%20FFT/PolynomialFFT/Radix.lean#L141">Source · radixFFT_correct ↗</a></figcaption><pre><code>theorem radixFFT_correct (d : ℕ) (w : R) (a : Fin (2^d) → R)
+    (root : ∀ t, d = t+1 → w^(2^t) = -1) (k : Fin (2^d)) :
+    (radixFFT d w a).get k = dft w a k.val</code></pre></figure>
+  <p>For a length that is a power of two, the proof inducts on the exponent. A single coefficient needs no arithmetic. At a larger length <code>2n</code>, assume <code>w</code> raised to <code>n</code> equals −1 in the commutative ring of coefficients. Squaring the root supplies the matching condition for the recursive transforms whenever their length exceeds one.</p><p>Split the defining sum by parity. The induction hypotheses identify the two stored arrays with the smaller transforms. For an index below <code>n</code>, substitution immediately gives the sum branch. For an index <code>j + n</code>, the smaller transforms repeat because the squared root raised to <code>n</code> is 1. The remaining power of <code>w</code> changes sign, giving the difference branch.</p>
+  <p class="scope"><strong>Scope.</strong> The proof uses exact ring identities. Floating-point implementations need a separate error analysis, especially when nearly equal terms cancel.</p>
+  <h3>Practice</h3>
+  <p>Change only the first coefficient from 1 to 2. Which outputs change?</p>
+  <details><summary>Show solution</summary><p>All four increase by 1. The constant term contributes the same amount at every evaluation point.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch31">Next · Number-Theoretic Algorithms →</a></footer>
+</article>
+<article id="ch31">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/31%20-%20Number-Theoretic%20Algorithms">31 &nbsp; Number-Theoretic Algorithms</a></div>
+  <h2>Two Fibonacci numbers at a time</h2>
+  <p class="lead">The fifth Fibonacci number is 5. If a function returns only that number, what information has it lost for the next step?</p>
+  <p>The recurrence begins with zero and one. Each later value is the sum of the preceding two. Translating that sentence directly into a function gives two recursive calls for most inputs. Asking for the fifth number requires the fourth and third, and asking for the fourth requires the third all over again.</p><p>A change to the return type makes one recursive call enough. Define the result at index <code>n</code> to be a pair containing the value at <code>n</code> and its immediate successor. The first component answers the original question. The second supplies the piece of information that the next call would otherwise have to recover. A stronger specification has led to a simpler program.</p>
+  <h3>Advance the pair</h3>
+  <p>Start at (0, 1). Each step moves the second entry to the front and writes the sum of the old entries at the back. The first three updates produce (1, 1), (1, 2) and (2, 3). Two more yield (3, 5) and (5, 8). Read 5 from the first position and 8 from the second.</p><p>One more step gives (8, 13). Both new entries depend only on the old pair, so the earlier pairs may be discarded when evaluating the updates in order. In the check below, a fold uses one list element per update. Its values are immaterial. The length of the list supplies the number of steps.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : (List.range 5).foldl
+    (fun (p : Nat × Nat) _ =&gt; (p.2, p.1 + p.2)) (0, 1) =
+    ((5, 8) : Nat × Nat) := by decide</code></pre></figure>
+  <h3>Strengthen the induction hypothesis</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/31%20-%20Number-Theoretic%20Algorithms/NumberTheoryAlgorithms/Fibonacci.lean#L37">Source · rolling_correct ↗</a></figcaption><pre><code>theorem rolling_correct (n : ℕ) : rolling n = (Nat.fib n,Nat.fib (n+1))</code></pre></figure>
+  <p>The repository defines <code>rolling</code> by recursion on a natural number. At zero the pair is definitionally equal to the first two values of <code>Nat.fib</code>. Assume that the function returns the expected two entries at index <code>n</code>. Unfold just one recursive step at the successor, then substitute that entire pair using the induction hypothesis.</p><p>The first component now agrees with the target just by projection. The second is the sum of two consecutive Fibonacci numbers, which the recurrence identifies with the value two indices ahead. If the induction hypothesis described only the first component, even the new first component would still be unknown. Proving both at once closes the step.</p>
+  <p class="scope"><strong>Scope.</strong> The pair contains two natural numbers of growing size. Counting one addition per step says little about the bit cost of adding them or the call stack of the recursive implementation.</p>
+  <h3>Practice</h3>
+  <p>How can you use the same update to generate a sequence beginning with 2 and 1? Find its pair at index 4.</p>
+  <details><summary>Show solution</summary><p>Change the initial pair to (2, 1). Four updates give (1, 3), (3, 4), (4, 7) and (7, 11).</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch32">Next · String Matching →</a></footer>
+</article>
+<article id="ch32">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/32%20-%20String%20Matching">32 &nbsp; String Matching</a></div>
+  <h2>Keep the overlap after a match</h2>
+  <p class="lead">The pattern <code>aba</code> occurs twice in <code>ababa</code>. Why would restarting with an empty match after the first success lose the second occurrence?</p>
+  <p>A streaming search sees one symbol at a time. Before taking another symbol, the Knuth-Morris-Pratt algorithm keeps a number <code>q</code>. It is the length of the longest proper prefix of the pattern that also ends the text already read. A proper prefix is shorter than the whole pattern and may be empty.</p><p>For a nonempty pattern, advancing one symbol briefly allows a full-length prefix. When that happens the scan reports the end position of the match. It then follows a failure link to restore the proper-prefix condition. The link points to the longest shorter prefix that is also a suffix of the matched pattern. Such a prefix is called a border.</p>
+  <h3>One letter does double duty</h3>
+  <p>Read <code>a</code>, then <code>b</code>. The retained lengths are 1 and 2. The next <code>a</code> raises the length to 3, so the scan records the exclusive end position 3. The proper prefixes of <code>aba</code> are the empty word, <code>a</code> and <code>ab</code>. Only the empty word and <code>a</code> are suffixes. The longest has length 1.</p><p>Retain that last <code>a</code>. The next <code>b</code> extends it to <code>ab</code>, and the final <code>a</code> completes the second occurrence at end position 5. Subtracting the pattern length gives starting shifts 0 and 2. The example encodes the letters as 0 and 1 and checks both slices of the same text.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : [0, 1, 0, 1, 0].take 3 = [0, 1, 0] ∧
+    ([0, 1, 0, 1, 0].drop 2).take 3 = [0, 1, 0] := by decide</code></pre></figure>
+  <h3>What survives the reset</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/32%20-%20String%20Matching/StringMatching/KMPMatch.lean#L10">Source · reset_best ↗</a></figcaption><pre><code>theorem reset_best (p t : List α) (f : ℕ → ℕ) (r : ℕ) (nonempty : 0 &lt; p.length)
+    (ok : TableOK p f p.length) (best : Best p t p.length r) :
+    Best p t (p.length-1) (reset p.length f r)</code></pre></figure>
+  <p>Assume decidable equality on symbols, a nonempty pattern and a correct failure table. The proposition <code>Best</code> combines a bound on the retained length, a suffix witness and a greatest-length property. If the advance fell short of the pattern length, its result already satisfies the tighter bound. The same suffix and maximality facts remain valid.</p><p>After a full match, the table supplies the greatest border of the pattern. This border is a suffix of the text by transitivity. To show maximality, take any other proper prefix ending the text. It is shorter than the full matching suffix, so it must end that suffix as well. The table's greatest-border property now bounds its length.</p>
+  <p class="scope"><strong>Scope.</strong> The empty pattern has no proper prefix. The search handles it separately by returning every boundary, including the final one.</p>
+  <h3>Practice</h3>
+  <p>For pattern <code>aaa</code> and text <code>aaaaa</code>, what length survives each match and what shifts are reported?</p>
+  <details><summary>Show solution</summary><p>The longest proper border is <code>aa</code>, so the retained length is 2. The end positions are 3, 4 and 5, giving shifts 0, 1 and 2.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch33">Next · Computational Geometry →</a></footer>
+</article>
+<article id="ch33">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/33%20-%20Computational%20Geometry">33 &nbsp; Computational Geometry</a></div>
+  <h2>When a point lies on a segment</h2>
+  <p class="lead">A point lies on the line through two endpoints. Which additional test tells you whether it lies on the closed segment between them?</p>
+  <p>Describe a segment by starting at A and moving a fraction <code>t</code> of the displacement from A to B. Fractions between zero and one include both endpoints. This gives a clear mathematical definition of membership, but a program receiving a candidate point P would still have to find an appropriate fraction.</p><p>A second description needs only arithmetic and comparisons. Compute the signed area determinant of the two displacements from A to B and from A to P. Require it to vanish. Then check that each coordinate of P lies between the two endpoint coordinates, allowing either endpoint order. Together these tests capture membership even when the segment has length zero.</p>
+  <h3>An extension beyond the endpoint</h3>
+  <p>Let A be (1, 2) and B be (5, 4). The displacement is (4, 2). For P at (3, 3), the displacement from A is (2, 1). The determinant is 4 times 1 minus 2 times 2, which vanishes. Both coordinates pass the box test. Indeed, taking half the displacement reaches P.</p><p>Now try Q at (7, 5). Its displacement is (6, 3), so the determinant still vanishes. But 7 exceeds the maximum horizontal coordinate of 5. Reaching Q requires a fraction of three halves, outside the permitted interval. The check records the zero determinant together with this failed bound.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : (4 * 3 - 2 * 6 : Int) = 0 ∧ 7 &gt; 5 := by decide</code></pre></figure>
+  <h3>Recover the missing fraction</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/33%20-%20Computational%20Geometry/ComputationalGeometry/Segments.lean#L120">Source · onSegment_iff ↗</a></figcaption><pre><code>theorem onSegment_iff {a b p : Point K} : OnSegment a b p
+      ↔ orient a b p = 0 ∧ InBox a b p</code></pre></figure>
+  <p>Over an ordered field, the forward implication follows by substituting the segment formula. Its determinant expands to zero, and each coordinate is a weighted average of the two endpoint values. For the reverse implication, first look for a coordinate in which the endpoints differ. If their horizontal coordinates differ, divide the horizontal displacement to P by the horizontal displacement to B.</p><p>The box inequality puts that quotient between zero and one. The zero determinant then forces the vertical coordinate to agree with the same parameter. If only the vertical coordinates differ, exchange the roles of the coordinates. If neither differs, the box is a single point. Its bounds force P to equal A, so the parameter zero works.</p>
+  <p class="scope"><strong>Scope.</strong> This equivalence uses exact equality. A tolerance for a nearly zero determinant changes the geometric predicate and needs its own specification.</p>
+  <h3>Practice</h3>
+  <p>A and B both equal (2, 3). Would testing only the determinant ever reject a candidate? What happens to (2, 4)?</p>
+  <details><summary>Show solution</summary><p>The first displacement is zero, so every determinant vanishes. The box requires the vertical coordinate to equal 3 and rejects (2, 4).</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch34">Next · NP-Completeness →</a></footer>
+</article>
+<article id="ch34">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/34%20-%20NP-Completeness">34 &nbsp; NP-Completeness</a></div>
+  <h2>From clique to cover in two complements</h2>
+  <p class="lead">Can a set of three mutually adjacent vertices in a five-vertex graph certify that two vertices suffice to cover a different graph?</p>
+  <p>A clique requires an edge between every two distinct members. An independent set requires the absence of all those edges. Complementing a simple graph exchanges these properties by reversing adjacency for distinct vertices while keeping loops absent. The vertex set stays exactly the same during this first operation.</p><p>Now keep the graph fixed and complement a set of vertices. If the old set is independent, every edge must have at least one endpoint outside it. Those outside vertices therefore form a vertex cover. Conversely, if they cover all edges, no edge can lie entirely inside the old set. Combining the two equivalences turns a large clique into a small cover in the complementary graph.</p>
+  <h3>A triangle with a tail</h3>
+  <p>Take vertices A, B, C, D and E. Draw the triangle AB, AC, BC and add edges CD and DE. The first three vertices form a clique. Of the ten possible unordered pairs, five remain in the complement. They are AD, AE, BD, BE and CE.</p><p>Every remaining edge touches D or E, so these two vertices cover the complement. For the reverse direction, remove D and E from that complementary graph. The remaining vertices have no edges between them. Reverse adjacency again and the triangle reappears. If a different graph on five vertices offered a clique of four, its leftover vertex would meet the same cover budget with room to spare.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example : 3 ≤ 4 ∧ (5 - 4 : Nat) ≤ 5 - 3 := by decide</code></pre></figure>
+  <h3>Why the threshold needs a hypothesis</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/34%20-%20NP-Completeness/NPCompleteness/GraphReductions.lean#L56">Source · clique_to_cover ↗</a></figcaption><pre><code>theorem clique_to_cover (G : Graph V) (k : ℕ) (hk : k ≤ Fintype.card V) :
+    (∃ S, Clique G S ∧ k ≤ S.card) ↔
+      ∃ S, Cover G.complement S ∧ S.card ≤ Fintype.card V-k</code></pre></figure>
+  <p>The theorem assumes a finite vertex type with decidable equality, a symmetric loopless graph and a requested size <code>k</code> at most the vertex count <code>n</code>. Its proof transports a particular witness through the two equivalences. A finite set and its complement have cardinalities summing to <code>n</code>, so a set of size at least <code>k</code> leaves at most <code>n - k</code> vertices.</p><p>For the reverse implication, begin with a cover of the complementary graph within that budget. Its complement is independent there and therefore a clique in the original graph. Taking a set complement twice recovers the starting set. The same cardinality equation supplies the lower bound on the clique size.</p>
+  <p class="scope"><strong>Scope.</strong> This equivalence establishes which instances have witnesses. A polynomial-time reduction also needs a bound on the computation that produces the encoded target instance.</p>
+  <h3>Practice</h3>
+  <p>Why can natural-number subtraction break the statement when <code>k</code> exceeds <code>n</code>? Try a complete graph on two vertices with <code>k</code> equal to 3.</p>
+  <details><summary>Show solution</summary><p>No clique has three members. The complementary graph has no edges and admits the empty cover. Natural subtraction truncates 2 minus 3 to zero, so that cover meets the computed budget.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#ch35">Next · Approximation Algorithms →</a></footer>
+</article>
+<article id="ch35">
+  <div class="label"><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/tree/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/35%20-%20Approximation%20Algorithms">35 &nbsp; Approximation Algorithms</a></div>
+  <h2>A matching pays for a vertex cover</h2>
+  <p class="lead">What can a single pass through an edge list guarantee about the size of the cover it produces?</p>
+  <p>Start with an empty set of vertices and an empty list of chosen edges. When an edge arrives, skip it if either endpoint already belongs to the cover. Otherwise record the edge and add both endpoints to the cover. The first structure is the answer. The second records evidence about how small any answer could possibly be.</p><p>Each chosen edge uses two fresh vertices, so the chosen edges form a matching. Any cover must contain at least one endpoint from each of these edges. Since their endpoints are disjoint, one vertex cannot do that job twice. The algorithm spends two vertices for each unit of this lower bound, giving a factor of two.</p>
+  <h3>The order of a four-vertex path</h3>
+  <p>Present the edges AB, BC and CD in that order. The first edge puts A and B into the cover. The second already touches B, so the scan moves on. The third has two fresh endpoints and puts C and D into the cover. The recorded matching consists of AB and CD.</p><p>The output has four vertices. Every cover needs at least two because of the recorded matching, and B together with C covers the entire path. The ratio is exactly two. Present BC first instead. Its endpoints already meet both outer edges, so this time the algorithm returns an optimal cover. Both scans obey the same guarantee.</p>
+  <figure><figcaption>Checked example · Lean 4</figcaption><pre><code>example :
+  [0, 1, 2, 3].length = 2 * [(0, 1), (2, 3)].length ∧
+    [0, 1, 2, 3].length ≤ 2 * [1, 2].length := by decide</code></pre></figure>
+  <h3>Compare against an arbitrary cover</h3>
+  <figure><figcaption><a href="https://github.com/AItoBit/functional-data-structures-and-algorithms/blob/e5524e72ac9570e4d6be70cb91c6598af8ccc420/chapters/35%20-%20Approximation%20Algorithms/ApproximationAlgorithms/VertexCover.lean#L162">Source · two_approx ↗</a></figcaption><pre><code>theorem two_approx [DecidableEq V] (E : List (Edge V))
+    (simple : ∀ e ∈ E, e.1 ≠ e.2) (C : Finset V) (c : Covers C E) :
+    Covers (compute E).cover E ∧ (compute E).cover.card ≤ 2*C.card</code></pre></figure>
+  <p>The theorem assumes decidable vertex equality and distinct endpoints on each input edge. Induction through the fold maintains three facts. The cover consists exactly of endpoints of chosen edges, the chosen edges are pairwise disjoint, and the cover size equals twice their count. A separate argument shows that every processed edge stays covered as the vertex set grows.</p><p>Take any competing cover. Each chosen edge came from the input, so this competitor also covers the matching. For the first matched edge, select one endpoint in the competitor and erase it. Disjointness ensures that the remaining edges still have representatives. Induction bounds the matching length by the competitor's size. Doubling finishes the comparison without needing to compute an optimum.</p>
+  <p class="scope"><strong>Scope.</strong> The proof counts vertices. With unequal vertex weights, selecting both endpoints of a single edge could include an arbitrarily expensive one.</p>
+  <h3>Practice</h3>
+  <p>On a star with five leaves, how many vertices does the scan choose? Does the input order affect the ratio?</p>
+  <details><summary>Show solution</summary><p>The first edge adds the center and one leaf. All later edges touch the center. The center alone suffices, so every ordering gives ratio two.</p></details>
+  <footer><a href="#contents">Contents ↑</a> <a href="#start">Return to the introduction ↑</a></footer>
+</article>
+</main></div></body></html>

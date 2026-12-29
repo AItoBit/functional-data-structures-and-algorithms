@@ -5,6 +5,10 @@
 
 A chapter-by-chapter formalization of algorithms, data structures, and computational mathematics in **Lean 4**, using Mathlib.
 
+[**Read online**](https://aitobit.github.io/functional-data-structures-and-algorithms/) · [**Verso HTML**](https://aitobit.github.io/functional-data-structures-and-algorithms/verso/) · [**Open the PDF**](book/Algorithms.pdf) · [**Verso source and build instructions**](book/)
+
+The 75-page companion covers all 35 chapters with worked examples, checked Lean snippets, links to the original proofs and exercises with solutions.
+
 This project follows *Introduction to Algorithms*, third edition (CLRS), by Thomas H. Cormen, Charles E. Leiserson, Ronald L. Rivest, and Clifford Stein. Its goal is to turn textbook definitions, algorithms, correctness arguments, complexity bounds, and selected exercises into precise, machine-checkable mathematical developments.
 
 ## Objectives

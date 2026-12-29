@@ -1,0 +1,15 @@
+name = "fdsa"
+defaultTargets = ["Book"]
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso.git"
+rev = "v4.19.0-patch1"
+
+[[lean_lib]]
+name = "Book"
+
+[[lean_exe]]
+name = "manual"
+root = "Main"
+supportInterpreter = true
